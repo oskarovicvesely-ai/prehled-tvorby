@@ -1,0 +1,930 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Přehled</title>
+<style>
+  :root{
+    color-scheme:light dark;
+    --bg:#f4f2fa; --surface:#fff; --surface-alt:#ece8f7; --text:#1d1930;
+    --dim:#5f5878; --border:#ddd6ef; --accent:#7c3aed; --on-accent:#fff;
+    --good:#4d7c0f; --warn:#b45309; --radius:16px;
+  }
+  @media (prefers-color-scheme:dark){
+    :root{ --bg:#12101a; --surface:#1c1929; --surface-alt:#262136; --text:#edeaf6;
+      --dim:#a79fc0; --border:#2e2a44; --accent:#8b5cf6; --good:#a3e635; --warn:#fbbf24; }
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);
+    font-family:"Avenir Next","Segoe UI",system-ui,-apple-system,sans-serif;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
+  main{max-width:1024px;margin:0 auto;padding:24px 16px 40px}
+  h1{font-size:30px;margin:2px 0 0;letter-spacing:-.02em}
+  h2{font-size:22px;margin:0;letter-spacing:-.01em}
+  h3{font-size:13px;margin:0;text-transform:uppercase;letter-spacing:.06em;color:var(--dim)}
+  p{margin:0}
+  .dim{color:var(--dim)} .small{font-size:14px} .tnum{font-variant-numeric:tabular-nums}
+  button,select,input{min-height:36px;font:inherit}
+  .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:20px}
+  .grid2{display:grid;gap:16px}
+  @media(min-width:640px){.grid2{grid-template-columns:1fr 1fr}}
+  .big{font-size:48px;font-weight:800;letter-spacing:-.03em;line-height:1.1}
+  .goal{font-size:20px;font-weight:600;color:var(--dim)}
+  .bar{margin-top:16px;height:12px;border-radius:999px;background:var(--surface-alt);overflow:hidden}
+  .bar>i{display:block;height:100%;border-radius:999px;
+    background:linear-gradient(90deg,var(--accent),#e879f9,#22d3ee,var(--good))}
+  .barwrap{position:relative}
+  .marker{position:absolute;top:-2px;width:2px;height:16px;background:var(--warn)}
+  .mt4{margin-top:16px}.mt2{margin-top:8px}.mt6{margin-top:24px}.mt8{margin-top:32px}
+
+  /* Holo lesk jako na Pokémon kartě */
+  .holo{position:relative;overflow:hidden;isolation:isolate}
+  .holo::before{content:"";position:absolute;inset:-60%;z-index:0;pointer-events:none;
+    background:radial-gradient(circle at var(--mx,30%) var(--my,20%),rgba(255,255,255,.35),transparent 42%),
+    conic-gradient(from 210deg at 50% 50%,rgba(244,114,182,.5),rgba(251,191,36,.45),rgba(163,230,53,.45),rgba(34,211,238,.5),rgba(139,92,246,.55),rgba(244,114,182,.5));
+    background-size:100% 100%,220% 220%;opacity:.16;mix-blend-mode:screen;
+    animation:holo-drift 14s ease-in-out infinite alternate}
+  .holo::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+    background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.22) 48%,transparent 62%);
+    background-size:260% 100%;background-position:120% 0;animation:holo-sweep 7s ease-in-out infinite}
+  .holo>*{position:relative;z-index:1}
+  @media (prefers-color-scheme:light){
+    .holo::before{opacity:.13;mix-blend-mode:multiply}
+    .holo::after{background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.55) 48%,transparent 62%);background-size:260% 100%}
+  }
+  @keyframes holo-drift{from{background-position:0 0,0 20%;transform:rotate(0)}to{background-position:0 0,100% 80%;transform:rotate(6deg)}}
+  @keyframes holo-sweep{0%,55%{background-position:120% 0}85%,100%{background-position:-60% 0}}
+  .holo-text{background:linear-gradient(100deg,var(--text) 20%,#c084fc 38%,#22d3ee 50%,#a3e635 62%,var(--text) 80%);
+    background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
+    animation:holo-text 9s ease-in-out infinite alternate}
+  @keyframes holo-text{from{background-position:0 0}to{background-position:100% 0}}
+  @media (prefers-reduced-motion:reduce){.holo::before,.holo::after,.holo-text{animation:none}}
+
+  .chips{display:flex;flex-wrap:wrap;gap:6px}
+  .chip{border:1px solid var(--border);background:var(--surface);color:var(--dim);
+    border-radius:999px;padding:6px 14px;font-size:14px;font-weight:600;cursor:pointer}
+  .chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+  .badge{background:var(--surface-alt);color:var(--dim);border-radius:999px;
+    padding:3px 10px;font-size:12px;font-weight:700;white-space:nowrap}
+  .badge.hot{background:var(--accent);color:var(--on-accent)}
+  ul,ol{list-style:none;margin:0;padding:0}
+  .row{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;background:var(--surface);
+    border:1px solid var(--border);border-radius:var(--radius);padding:12px 16px}
+  .row+.row{margin-top:8px}
+  .date{font-weight:800;color:var(--accent);white-space:nowrap}
+  .grow{flex:1;min-width:160px;font-weight:600}
+  .calc{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+  @media(min-width:900px){.calc{grid-template-columns:repeat(4,1fr)}}
+  label{font-size:14px;display:block}
+  label span{display:block;margin-bottom:4px;font-weight:600;color:var(--dim)}
+  input[type=number]{width:100%;border:1px solid var(--border);background:var(--bg);color:var(--text);
+    border-radius:12px;padding:8px 12px;font-size:16px}
+  .results{display:grid;gap:12px;margin-top:16px}
+  @media(min-width:640px){.results{grid-template-columns:repeat(2,1fr)}}
+  @media(min-width:900px){.results{grid-template-columns:repeat(4,1fr)}}
+  .result{background:var(--surface-alt);border-radius:12px;padding:12px}
+  .result b{font-size:24px;display:block}
+  .video{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:12px}
+  .video+.video{margin-top:8px}
+  .vhead{display:flex;gap:12px;align-items:flex-start}
+  .thumb{width:96px;height:54px;flex:none;border-radius:8px;display:flex;align-items:center;justify-content:center;
+    color:#fff;font-weight:800;font-size:12px;text-align:center;padding:4px;
+    background:linear-gradient(120deg,#f472b6,#8b5cf6 45%,#22d3ee 80%,#a3e635)}
+  .thumb.short{background:linear-gradient(160deg,#22d3ee,#8b5cf6)}
+  .thumb.live{background:linear-gradient(120deg,#f43f5e,#f59e0b)}
+  .vtitle{font-weight:600;line-height:1.35;color:var(--text);text-decoration:none;
+    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;padding:2px 0}
+  .vtitle:hover{text-decoration:underline}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px;text-align:center}
+  @media(min-width:640px){.stats{grid-template-columns:repeat(6,1fr)}}
+  .stat{background:var(--surface-alt);border-radius:12px;padding:8px 4px}
+  .stat dd{margin:0;font-weight:700}
+  .stat dt{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--dim)}
+  select{border:1px solid var(--border);background:var(--surface);color:var(--text);
+    border-radius:999px;padding:6px 12px;font-weight:600}
+  .flex{display:flex;flex-wrap:wrap;align-items:center;gap:12px;justify-content:space-between}
+  footer{margin-top:40px;font-size:12px;color:var(--dim);display:grid;gap:6px}
+  .chartnum{font-size:32px;font-weight:800}
+  [hidden]{display:none!important}
+
+  /* Odpočet do Stage Castu */
+  .count{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:16px}
+  @media(min-width:640px){.count{gap:12px}}
+  .count>div{background:var(--surface-alt);border-radius:12px;padding:12px 4px;text-align:center}
+  .count b{font-size:30px;line-height:1;display:block}
+  @media(min-width:640px){.count b{font-size:36px}}
+  .count>div>span{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--dim)}
+
+  /* Schodiště milníků, stejné pro odběratele i hodiny */
+  #hero .card{display:flex;flex-direction:column}
+  .stairs{margin-top:auto;padding-top:16px}
+  .stairs-box{background:var(--surface-alt);border-radius:12px;padding:14px}
+  .stairs-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 12px}
+  .stairs-goal{font-size:20px;font-weight:800}
+  .stairs-goal span{font-size:14px;font-weight:600;color:var(--dim)}
+  .stairs-bar{margin-top:10px;height:10px;border-radius:999px;background:var(--surface);overflow:hidden}
+  .stairs-bar>i{display:block;height:100%;border-radius:999px;
+    background:linear-gradient(90deg,#e879f9,var(--accent),#22d3ee);transition:width .7s}
+  .steps{display:flex;align-items:flex-end;gap:3px;height:112px;margin-top:12px;padding-top:24px}
+  .step{position:relative;flex:1}
+  .step-track{position:absolute;inset:0;overflow:hidden;border-radius:6px 6px 0 0;background:var(--surface)}
+  .step.next .step-track{box-shadow:0 0 14px rgba(139,92,246,.55)}
+  .step-fill{position:absolute;left:0;right:0;bottom:0;transition:height .7s;
+    background:linear-gradient(0deg,#d946ef,var(--accent),#22d3ee)}
+  .step.done .step-fill{background:linear-gradient(0deg,var(--accent),var(--good))}
+  .step-check{position:absolute;top:2px;left:0;right:0;text-align:center;
+    font-size:10px;font-weight:800;line-height:1;color:#fff}
+  .step-next{position:absolute;top:-24px;left:50%;transform:translateX(-50%);
+    white-space:nowrap;font-size:12px;font-weight:800}
+  .stairs-axis{position:relative;height:16px;margin-top:6px;font-size:11px;font-weight:600;color:var(--dim)}
+  .stairs-axis span{position:absolute}
+  .stairs-axis .mid{transform:translateX(-50%)}
+  .stairs-axis .end{right:0}
+
+  /* Skrývání sekcí */
+  .toggle{border:1px solid var(--border);background:var(--surface-alt);color:var(--text);
+    border-radius:999px;padding:8px 16px;font-weight:700;cursor:pointer;white-space:nowrap}
+  .sectitle{font-size:18px;font-weight:800;letter-spacing:-.01em;text-transform:none;color:var(--text)}
+  .subhead{font-size:16px;font-weight:800;margin-top:20px}
+
+  /* Kalendář a rezerva materiálu */
+  .calreserve{display:grid;gap:16px;margin-top:16px;align-items:start}
+  @media(min-width:900px){.calreserve{grid-template-columns:2fr 3fr}}
+  .segments{display:flex;gap:6px;margin-top:16px}
+  .segments>i{flex:1;height:16px;border-radius:6px;background:var(--surface-alt)}
+  .segments>i.full{background:linear-gradient(90deg,#e879f9,var(--accent),#22d3ee)}
+  .segments>i.target{outline:1px solid var(--dim);outline-offset:-1px}
+  .reserve-counts{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+  .reserve-counts span{background:var(--surface-alt);border-radius:999px;padding:6px 12px;font-size:14px;font-weight:600}
+  .reserve-list{margin-top:16px;display:grid;gap:8px}
+  .reserve-list li{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;
+    background:var(--surface-alt);border-radius:12px;padding:10px 14px;font-size:14px}
+  .cal-nav{display:flex;gap:6px}
+  .cal-nav button{border:1px solid var(--border);background:var(--surface-alt);color:var(--text);
+    border-radius:999px;padding:6px 14px;font-weight:700;cursor:pointer}
+  .legend{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:12px;font-size:12px;font-weight:600;color:var(--dim)}
+  .legend i{display:inline-block;width:10px;height:10px;border-radius:999px;margin-right:6px}
+  .dot-release{background:var(--accent)} .dot-film{background:#06b6d4}
+  .weekdays{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:12px;
+    text-align:center;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--dim)}
+  .weekdays span{padding:4px 0}
+  .calgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+  .calday{min-height:54px;border:0;border-radius:8px;background:var(--bg);color:var(--text);
+    padding:4px;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:4px;align-items:stretch}
+  @media(min-width:640px){.calday{min-height:74px;padding:6px}}
+  .calday[aria-pressed="true"]{background:var(--surface-alt);box-shadow:inset 0 0 0 2px var(--accent)}
+  .calday.past{opacity:.55}
+  .calday .dnum{font-size:12px;font-weight:600;line-height:1}
+  .calday.today .dnum{font-weight:800;color:var(--accent)}
+  .caldots{display:flex;flex-wrap:wrap;gap:4px}
+  .caldots i{width:8px;height:8px;border-radius:999px}
+  @media(min-width:640px){.caldots{display:none}}
+  .calevents{display:none}
+  @media(min-width:640px){.calevents{display:grid;gap:4px}
+    .calevents span{display:flex;align-items:center;gap:4px;background:var(--surface);
+      border-radius:4px;padding:2px 4px;font-size:11px;font-weight:600;line-height:1.25;
+      white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .calevents i{width:8px;height:8px;border-radius:999px;flex:none}
+    .calevents .more{background:none;color:var(--dim)}}
+  .caldetail{margin-top:16px;border-top:1px solid var(--border);padding-top:12px}
+  .caldetail ul{margin-top:8px;display:grid;gap:8px}
+  .caldetail li{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;
+    background:var(--surface-alt);border-radius:12px;padding:10px 14px;font-size:14px}
+  .kind{border-radius:999px;padding:4px 10px;font-size:12px;font-weight:800;color:#fff}
+  .kind.release{background:var(--accent)} .kind.film{background:#0891b2}
+
+  /* Jak a kdy na zpeněžení */
+  .mono-grid{display:grid;gap:12px;margin-top:16px}
+  @media(min-width:640px){.mono-grid{grid-template-columns:1fr 1fr}}
+  .mono-box{background:var(--surface-alt);border-radius:12px;padding:16px}
+  .scenarios{margin-top:12px;display:grid;gap:8px;font-size:14px}
+  .scenarios li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;
+    border:1px solid var(--border);border-radius:12px;padding:12px 16px}
+  .steps-list{list-style:decimal;margin:8px 0 0;padding-left:20px;display:grid;gap:4px;
+    font-size:14px;color:var(--dim)}
+  .mono-links{margin-top:12px;font-size:12px;color:var(--dim)}
+  .mono-links a{color:var(--accent);font-weight:600}
+</style>
+</head>
+<body>
+<main>
+  <header style="padding-bottom:16px">
+    <p class="small dim" style="font-weight:600">Hradeckej_ · YouTube · přehled</p>
+    <h1>Cesta k monetizaci</h1>
+    <p class="small dim mt2">Poslední aktualizace: <b>18. 12. 2026</b>. Čísla se obnovují jednou denně, hodiny a real views jednou týdně.</p>
+  </header>
+
+  <section class="card holo" aria-label="Odpočet do vydání Stage Castu" id="countdownCard" style="margin-bottom:16px">
+    <div class="flex" style="align-items:flex-start">
+      <div>
+        <p class="small dim" style="font-weight:600" id="cdLabel">Odpočet do vydání</p>
+        <h2 style="font-size:24px;margin-top:2px" id="cdTitle">Stage Cast 1 (host Bestie record)</h2>
+        <p class="small dim mt2" id="cdDate">Vychází 23. 12. 2026</p>
+      </div>
+      <span class="badge hot" id="cdStatus">Ve střihu</span>
+    </div>
+    <div class="count tnum" id="cdUnits" role="timer" aria-label="Odpočet do vydání Stage Castu"></div>
+    <p class="mt4" style="font-size:18px;font-weight:800" id="cdToday" hidden><span class="holo-text">Je to tady — dnes to vychází.</span></p>
+  </section>
+
+  <section class="grid2" aria-label="Postup k monetizaci" id="hero">
+    <div class="card holo">
+      <p class="small dim" style="font-weight:600">Odběratelé</p>
+      <p class="big tnum"><span class="holo-text">192</span> <span class="goal">/ 1 000</span></p>
+      <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="1000" aria-valuenow="192"><i style="width:19.2%"></i></div>
+      <p class="small dim mt2">Ještě 808 odběratelů. Fan funding se odemyká na 500.</p>
+      <div class="stairs" id="stairsSubs"></div>
+    </div>
+    <div class="card holo">
+      <p class="small dim" style="font-weight:600">Hodiny sledování za posledních 365 dní</p>
+      <p class="big tnum"><span class="holo-text">28,1</span> <span class="goal">/ 8 000 h</span></p>
+      <div class="barwrap">
+        <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="8000" aria-valuenow="28"><i style="width:0.7%;min-width:6px"></i></div>
+        <div class="marker" style="left:50%" aria-hidden="true"></div>
+      </div>
+      <p class="small dim mt2">Do 31. 1. 2027 platí 4 000 h (značka na liště), od 1. 2. 2027 pro nové žadatele 8 000 h — s těmi je potřeba počítat. Fan funding chce 3 000 h.</p>
+      <div class="stairs" id="stairsHours"></div>
+    </div>
+  </section>
+
+  <section class="card mt4" aria-label="Kalkulačka scénáře">
+    <h2>Kdy to vyjde?</h2>
+    <p class="small dim mt2">Scénář podle tempa vydávání 2 videa měsíčně. Real views jsou předvyplněné jako průměr z dlouhých videí za posledních 365 dní — přepiš cokoliv a výsledek se hned přepočítá.</p>
+    <div class="calc">
+      <label><span>Videí měsíčně</span><input type="number" id="cVideos" min="0" step="0.5" value="2" inputmode="decimal"></label>
+      <label><span>Real views na video</span><input type="number" id="cViews" min="0" step="10" value="26" inputmode="decimal"></label>
+      <label><span>Prům. doba sledování (min)</span><input type="number" id="cMinutes" min="0" step="0.5" value="2.8" inputmode="decimal"></label>
+      <label><span>Nových odběratelů z videa</span><input type="number" id="cSubs" min="0" step="1" value="0.1" inputmode="decimal"></label>
+    </div>
+    <div class="results tnum">
+      <div class="result"><span class="small dim">Hodin měsíčně</span><b id="rHours">—</b></div>
+      <div class="result"><span class="small dim">Do 4 000 h / 8 000 h</span><b id="rGoal">—</b><span class="small dim" id="rGoalDate"></span></div>
+      <div class="result"><span class="small dim">Do 1 000 odběratelů</span><b id="rSubs">—</b><span class="small dim" id="rSubsDate"></span></div>
+      <div class="result"><span class="small dim">Real views na video pro 8 000 h za rok</span><b id="rViewsNeeded">—</b><span class="small dim">při tomhle tempu vydávání a průměrné době sledování</span></div>
+    </div>
+    <p class="small dim mt2" style="font-size:12px">Zjednodušený odhad: hodiny se počítají klouzavě za 365 dní, takže staré hodiny postupně vypadávají. Dlouhé díly Stage Castu s dobrou průměrnou dobou sledování umí čísla hodně zvednout.</p>
+  </section>
+
+  <section class="card holo mt4" aria-label="Graf vývoje kanálu" id="chartCard">
+    <div class="flex">
+      <h2>Vývoj kanálu</h2>
+      <div class="chips" role="group" aria-label="Metrika grafu" id="metricChips"></div>
+    </div>
+    <p class="chartnum tnum mt2"><span class="holo-text" id="chartValue"></span></p>
+    <svg id="chart" viewBox="0 0 640 190" width="100%" height="190" role="img" aria-label="Graf vývoje, zatím jeden bod z 18. 12. 2026"></svg>
+    <p class="small dim">Zatím je tu první bod z 18. 12. 2026. Křivka poroste s každou denní aktualizací.</p>
+  </section>
+
+  <section class="mt8" aria-label="Kalendář a rezerva materiálu">
+    <h2 style="font-size:24px">Kalendář a rezerva</h2>
+    <p class="small dim mt2">Kdy se co natáčí a kdy co vychází, a kolik materiálu je natočeného dopředu.</p>
+    <div class="calreserve">
+      <div class="card holo" id="reserveCard"></div>
+      <div class="card" id="calendarCard">
+        <div class="flex">
+          <h3 class="sectitle" id="calMonth" style="text-transform:capitalize"></h3>
+          <div class="cal-nav">
+            <button type="button" id="calPrev" aria-label="Předchozí měsíc">←</button>
+            <button type="button" id="calToday">Dnes</button>
+            <button type="button" id="calNext" aria-label="Další měsíc">→</button>
+          </div>
+        </div>
+        <div class="legend">
+          <span><i class="dot-release"></i>Vydání</span>
+          <span><i class="dot-film"></i>Natáčení</span>
+        </div>
+        <div class="weekdays" aria-hidden="true"><span>Po</span><span>Út</span><span>St</span><span>Čt</span><span>Pá</span><span>So</span><span>Ne</span></div>
+        <div class="calgrid" id="calGrid" role="group" aria-label="Kalendář natáčení a vydávání"></div>
+        <div class="caldetail" id="calDetail"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="mt8" aria-label="Plán a nápady">
+    <div class="flex">
+      <div>
+        <h2 style="font-size:24px">Plán a nápady</h2>
+        <p class="small dim mt2 tnum" id="planSectionSummary" hidden></p>
+      </div>
+      <button type="button" class="toggle" data-toggle="planBody" data-label="plán a nápady" data-summary="planSectionSummary" aria-expanded="true" aria-controls="planBody">Skrýt ▲</button>
+    </div>
+    <div id="planBody">
+      <div class="card mt4">
+        <div class="flex">
+          <div>
+            <h3 class="sectitle">Plán vydávání</h3>
+            <p class="small dim mt2 tnum" id="planSummary"></p>
+          </div>
+          <button type="button" class="toggle" data-toggle="plan" data-label="plán vydávání" aria-expanded="true" aria-controls="plan">Skrýt ▲</button>
+        </div>
+        <ol class="mt4" id="plan"></ol>
+      </div>
+      <div class="card mt4">
+        <div class="flex">
+          <div>
+            <h3 class="sectitle">Nápady</h3>
+            <p class="small dim mt2 tnum" id="ideasSummary"></p>
+          </div>
+          <button type="button" class="toggle" data-toggle="ideasBody" data-label="nápady" aria-expanded="false" aria-controls="ideasBody">Otevřít ▼</button>
+        </div>
+        <div id="ideasBody" hidden>
+          <div class="chips mt4" role="group" aria-label="Filtr podle stavu" id="ideaChips"></div>
+          <ul class="mt2" id="ideas"></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card mt8" aria-label="Jak a kdy na zpeněžení" id="monetization">
+    <h2>Jak a kdy na zpeněžení</h2>
+    <div id="monoBody"></div>
+  </section>
+
+  <section class="mt8" aria-label="Statistiky videí">
+    <div class="flex">
+      <div>
+        <h2 style="font-size:24px">Videa</h2>
+        <p class="small dim mt2 tnum" id="videosSummary" hidden></p>
+      </div>
+      <button type="button" class="toggle" data-toggle="videosBody" data-label="videa" data-summary="videosSummary" aria-expanded="true" aria-controls="videosBody">Skrýt ▲</button>
+    </div>
+    <div id="videosBody">
+    <p class="small dim mt2">Nejúspěšnější videa za posledních 365 dní (kanál má celkem 80 videí a 33 755 zhlédnutí). Hodiny z dlouhých videí a live streamů se počítají do monetizace, Shorts ne.</p>
+    <div class="flex mt4">
+      <div class="chips" role="group" aria-label="Filtr podle formátu" id="videoChips"></div>
+      <label><span class="dim" style="display:inline">Řazení</span>
+        <select id="sortSel">
+          <option value="hodiny">Podle hodin</option>
+          <option value="real">Podle real views</option>
+          <option value="views">Podle zhlédnutí</option>
+        </select>
+      </label>
+    </div>
+    <ul class="mt2" id="videos"></ul>
+    </div>
+  </section>
+
+  <footer>
+    <p>Hodiny jsou odhad z YouTube Analytics přes vidIQ (dlouhá videa a live, posledních 365 dní). Kvalifikované hodiny v YouTube Studiu se můžou mírně lišit.</p>
+    <p>Real views = engaged views, jak je počítá Studio. Klasická zhlédnutí od srpna 2026 naskakují už od prvního framu, takže jsou nafouknutá — real views ukazují, kolik lidí fakt koukalo.</p>
+  </footer>
+</main>
+
+<script>
+var nf = new Intl.NumberFormat("cs-CZ");
+var nf1 = new Intl.NumberFormat("cs-CZ",{maximumFractionDigits:1});
+function fmt(n){ return n==null ? "—" : nf.format(Math.round(n)); }
+function fmtH(n){ return n==null ? "—" : nf1.format(n); }
+function fmtDate(iso){
+  var d = new Date(iso.length===10 ? iso+"T00:00:00" : iso);
+  return new Intl.DateTimeFormat("cs-CZ",{day:"numeric",month:"numeric",year:"numeric",timeZone:"Europe/Prague"}).format(d);
+}
+function esc(s){ return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); }
+function plural(v,forms){ return v===1?forms[0]:(v>=2&&v<=4?forms[1]:forms[2]); }
+/* Aktuální čísla k 18. 12. 2026 a Oskarovo tempo vydávání */
+var SUBS=192, HOURS=28.1, VIDEOS_PER_MONTH=2;
+/* Půlnoc daného data (YYYY-MM-DD) v Europe/Prague jako UTC timestamp */
+function pragueMidnight(dateStr){
+  var p=dateStr.split("-").map(Number);
+  var guess=Date.UTC(p[0],p[1]-1,p[2]);
+  var parts=new Intl.DateTimeFormat("en-US",{timeZone:"Europe/Prague",hourCycle:"h23",
+    year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",second:"2-digit"})
+    .formatToParts(new Date(guess));
+  function part(t){ var f=parts.filter(function(i){return i.type===t;})[0]; return f?Number(f.value):0; }
+  var asUtc=Date.UTC(part("year"),part("month")-1,part("day"),part("hour"),part("minute"),part("second"));
+  return guess-(asUtc-guess);
+}
+
+/* Holo odlesk za kurzorem/prstem */
+["countdownCard","hero","chartCard","reserveCard"].forEach(function(id){
+  var el = document.getElementById(id);
+  el.addEventListener("pointermove",function(e){
+    var r = el.getBoundingClientRect();
+    el.style.setProperty("--mx", ((e.clientX-r.left)/r.width*100)+"%");
+    el.style.setProperty("--my", ((e.clientY-r.top)/r.height*100)+"%");
+  });
+});
+
+/* ---- Odpočet do vydání Stage Castu (nejbližší díl z plánu) ---- */
+var STAGE_CAST_NEXT={title:"Stage Cast 1 (host Bestie record)",date:"2026-12-23",status:"Ve střihu"};
+function renderCountdown(){
+  var target=pragueMidnight(STAGE_CAST_NEXT.date), now=Date.now(), diff=target-now;
+  var isToday=diff<=0&&now<target+86400000, isOverdue=diff<=0&&!isToday;
+  document.getElementById("cdLabel").textContent=isToday?"Dnes vychází":(isOverdue?"Mělo vyjít":"Odpočet do vydání");
+  document.getElementById("cdTitle").textContent=STAGE_CAST_NEXT.title;
+  document.getElementById("cdStatus").textContent=STAGE_CAST_NEXT.status;
+  document.getElementById("cdDate").textContent=isOverdue
+    ? "Termín "+fmtDate(STAGE_CAST_NEXT.date)+" už uplynul."
+    : "Vychází "+fmtDate(STAGE_CAST_NEXT.date);
+  var unitsEl=document.getElementById("cdUnits");
+  document.getElementById("cdToday").hidden=!isToday;
+  if(diff<=0){ unitsEl.hidden=true; return; }
+  unitsEl.hidden=false;
+  var totalSec=Math.floor(diff/1000);
+  var units=[
+    {value:Math.floor(totalSec/86400),forms:["den","dny","dní"]},
+    {value:Math.floor((totalSec%86400)/3600),forms:["hodina","hodiny","hodin"]},
+    {value:Math.floor((totalSec%3600)/60),forms:["minuta","minuty","minut"]},
+    {value:totalSec%60,forms:["sekunda","sekundy","sekund"]}
+  ];
+  unitsEl.setAttribute("aria-label","Do vydání zbývá "+units.map(function(u){
+    return u.value+" "+plural(u.value,u.forms);}).join(", "));
+  unitsEl.innerHTML=units.map(function(u,i){
+    var shown=i===0?String(u.value):String(u.value).padStart(2,"0");
+    return '<div aria-hidden="true"><b><span class="holo-text">'+shown+'</span></b><span>'
+      +plural(u.value,u.forms)+'</span></div>';
+  }).join("");
+}
+renderCountdown();
+setInterval(renderCountdown,1000);
+
+/* ---- Schodiště milníků: stejné pro odběratele i hodiny, schody se naplňují ---- */
+function renderStairs(elId,value,milestones,segmentStart,unit,axis,remainingText,doneText){
+  var last=milestones[milestones.length-1];
+  var done=value>=last;
+  var nextIndex=Math.max(0,milestones.findIndex(function(s){return value<s;}));
+  var milestone=done?last:milestones[nextIndex];
+  var prev=nextIndex>0?milestones[nextIndex-1]:segmentStart;
+  var remaining=Math.max(0,milestone-value);
+  var pct=done?100:Math.min(100,Math.max(0,(value-prev)/(milestone-prev)*100));
+  var steps=milestones.map(function(step,i){
+    var reached=value>=step, isNext=!done&&step===milestone;
+    var fill=reached?100:(isNext?pct:0);
+    var h=20+(i/Math.max(1,milestones.length-1))*80;
+    return '<div class="step'+(reached?" done":"")+(isNext?" next":"")+'" title="'+fmt(step)+" "+unit
+      +'" style="height:'+h+'%"><div class="step-track"><div class="step-fill" style="height:'
+      +fill+'%"></div></div>'
+      +(reached?'<span class="step-check">✓</span>':"")
+      +(isNext?'<span class="step-next tnum"><span class="holo-text">'+fmt(step)+'</span></span>':"")
+      +'</div>';
+  }).join("");
+  var axisHtml=axis.map(function(a){
+    var idx=milestones.indexOf(a.step);
+    var pos=idx<0?0:(idx/Math.max(1,milestones.length-1))*100;
+    if(pos===0) return '<span style="left:0">'+esc(a.label)+'</span>';
+    if(pos>=99) return '<span class="end">'+esc(a.label)+'</span>';
+    return '<span class="mid" style="left:'+pos+'%">'+esc(a.label)+'</span>';
+  }).join("");
+  document.getElementById(elId).innerHTML=
+    '<div class="stairs-box"><div class="stairs-head">'
+    +'<p class="small dim" style="font-weight:600">'+(done?"Menší cíle":"Další menší cíl")+'</p>'
+    +'<p class="stairs-goal tnum"><span class="holo-text">'+fmt(milestone)+'</span> <span>'+unit+'</span></p></div>'
+    +'<div class="stairs-bar" role="progressbar" aria-label="Postup k '+fmt(milestone)+" "+unit
+    +'" aria-valuemin="'+prev+'" aria-valuemax="'+milestone+'" aria-valuenow="'+Math.round(value)
+    +'"><i style="width:'+pct+'%"></i></div>'
+    +'<div role="img" aria-label="Schodiště milníků ('+unit+') od '+fmt(milestones[0])+' do '+fmt(last)
+    +(done?", všechny schody dosažené.":". Další schod je "+fmt(milestone)+" a je naplněný z "+fmt(pct)+" %.")
+    +'"><div class="steps" aria-hidden="true">'+steps+'</div>'
+    +'<div class="stairs-axis tnum" aria-hidden="true">'+axisHtml+'</div></div>'
+    +'<p class="small dim mt2 tnum">'+(done?doneText:remainingText(remaining,pct))+'</p></div>';
+}
+renderStairs("stairsSubs",SUBS,
+  Array.from({length:17},function(_,i){return 200+i*50;}),150,"odběratelů",
+  [{step:200,label:"200"},{step:500,label:"500"},{step:1000,label:"1 000"}],
+  function(r,p){return "Už jen "+fmt(r)+" "+plural(r,["odběratel","odběratelé","odběratelů"])
+    +" · schod je naplněný z "+fmt(p)+" %.";},
+  "Celé schodiště až k 1 000 je vyšlapané.");
+renderStairs("stairsHours",HOURS,
+  [100,250,500,750,1000,1500,2000,2500,3000,3500,4000,5000,6000,7000,8000],0,"hodin",
+  [{step:100,label:"100 h"},{step:4000,label:"4 000 h"},{step:8000,label:"8 000 h"}],
+  function(r,p){return "Už jen "+fmtH(r)+" "+plural(Math.ceil(r),["hodina","hodiny","hodin"])
+    +" · schod je naplněný z "+fmt(p)+" %.";},
+  "Celé schodiště až k 8 000 h je vyšlapané.");
+
+/* ---- Skrývání a otevírání sekcí ---- */
+Array.prototype.forEach.call(document.querySelectorAll("[data-toggle]"),function(btn){
+  btn.addEventListener("click",function(){
+    var body=document.getElementById(btn.getAttribute("data-toggle"));
+    var open=body.hidden;
+    body.hidden=!open;
+    btn.setAttribute("aria-expanded",open?"true":"false");
+    btn.setAttribute("aria-label",(open?"Skrýt ":"Otevřít ")+btn.getAttribute("data-label"));
+    btn.innerHTML=open?"Skrýt ▲":"Otevřít ▼";
+    var summaryId=btn.getAttribute("data-summary");
+    if(summaryId) document.getElementById(summaryId).hidden=open;
+    if(body.id==="ideasBody"){
+      document.getElementById("ideasSummary").textContent=
+        IDEAS.length+" "+plural(IDEAS.length,["položka","položky","položek"])+" celkem"
+        +(open?"":" · seznam je skrytý");
+    }
+  });
+});
+
+/* ---- Jak a kdy na zpeněžení (tempo 2 videa měsíčně) ---- */
+(function renderMonetization(){
+  var missingSubs=Math.max(0,1000-SUBS), missingFanSubs=Math.max(0,500-SUBS);
+  var missingHours=Math.max(0,8000-HOURS), missingFanHours=Math.max(0,3000-HOURS);
+  var missingNow=Math.max(0,4000-HOURS);
+  var days=Math.floor((pragueMidnight("2027-02-01")-Date.now())/86400000);
+  var fanPerMonth=3000/12, fullPerMonth=8000/12;
+  function viewsFor(hpm){ return hpm*60/10; }
+  var scenarios=[
+    {label:"Rozjezd",views:500,minutes:8},
+    {label:"Silný rok",views:1000,minutes:10},
+    {label:"Cílové tempo",views:2000,minutes:10}
+  ].map(function(s){
+    var hpm=VIDEOS_PER_MONTH*s.views*s.minutes/60;
+    return {label:s.label,views:s.views,minutes:s.minutes,hpm:hpm,hpy:hpm*12};
+  });
+  var intro=(days>0
+    ? "Upřímně: 4 000 h do 31. 1. 2027 už reálně nestihne — chybí "+fmtH(missingNow)
+      +" h a zbývá "+fmt(days)+" "+plural(days,["den","dny","dní"])
+      +". Jako nový žadatel proto počítá s hranicí 8 000 h od 1. 2. 2027. "
+    : "Jako nový žadatel počítá s hranicí 8 000 h platnou od 1. 2. 2027. ")
+    +"A pozor na hlavní háček: hodiny se počítají jen za posledních 365 dní a starší postupně "
+    +"vypadávají. Nejde je tedy sbírat pomalu roky — v posledním roce před žádostí musí nasbírat celou hranici.";
+  document.getElementById("monoBody").innerHTML=
+    '<p class="small dim mt2">'+esc(intro)+'</p>'
+    +'<div class="mono-grid">'
+    +'<div class="mono-box"><p style="font-weight:800">1. Dřívější meta: fan funding</p>'
+    +'<p class="small dim mt2 tnum">500 odběratelů (chybí '+fmt(missingFanSubs)+') + 3 000 h za 365 dní (chybí '
+    +fmtH(missingFanHours)+' h). Odemyká členství, Super Chat a podobné funkce, ještě ne reklamy.</p>'
+    +'<p class="small mt2 tnum">Tempo: <strong>'+fmt(fanPerMonth)+' h měsíčně</strong> po celý rok. '
+    +'Při průměrné době sledování 10 minut je to asi '+fmt(viewsFor(fanPerMonth))
+    +' real views měsíčně, při '+VIDEOS_PER_MONTH+' videích '
+    +fmt(viewsFor(fanPerMonth)/VIDEOS_PER_MONTH)+' na video.</p></div>'
+    +'<div class="mono-box"><p style="font-weight:800">2. Plné zpeněžení: reklamy a Premium</p>'
+    +'<p class="small dim mt2 tnum">1 000 odběratelů (chybí '+fmt(missingSubs)+') + 8 000 h za 365 dní (chybí '
+    +fmtH(missingHours)+' h). Alternativou je 20 milionů kvalifikovaných zhlédnutí Shorts za 90 dní, '
+    +'hodiny ze Shorts se do 8 000 h nepočítají.</p>'
+    +'<p class="small mt2 tnum">Tempo: <strong>'+fmt(fullPerMonth)+' h měsíčně</strong> po celý rok. '
+    +'Při průměrné době sledování 10 minut je to asi '+fmt(viewsFor(fullPerMonth))
+    +' real views měsíčně, při '+VIDEOS_PER_MONTH+' videích '
+    +fmt(viewsFor(fullPerMonth)/VIDEOS_PER_MONTH)+' na video. Odběratelů k tomu potřebuje asi '
+    +fmt(missingSubs/12)+' nových měsíčně.</p></div></div>'
+    +'<h3 class="subhead">Co to znamená v praxi</h3>'
+    +'<p class="small dim mt2">Příklady při tempu '+VIDEOS_PER_MONTH+' videa měsíčně. Rozhoduje součin '
+    +'zhlédnutí × průměrná doba sledování, proto dlouhé díly Stage Castu umí udělat víc než krátká videa.</p>'
+    +'<ul class="scenarios tnum">'+scenarios.map(function(s){
+        return '<li><span><strong>'+esc(s.label)+':</strong> '+VIDEOS_PER_MONTH+' videa × '
+          +fmt(s.views)+' real views × '+s.minutes+' min</span><span style="font-weight:700">'
+          +fmt(s.hpm)+' h/měs. · '+fmt(s.hpy)+' h/rok'
+          +(s.hpy>=8000?" — stačí na plnou hranici":(s.hpy>=3000?" — stačí na fan funding":" — zatím ani na fan funding"))
+          +'</span></li>';
+      }).join("")+'</ul>'
+    +'<p class="small dim mt4">Takže „kdy“ není datum, které by šlo spočítat z dnešních průměrů — '
+    +'ty jsou z období, kdy kanál stál. Jakmile se dostane na cílové tempo a udrží ho, hranice padne '
+    +'zhruba do 12 měsíců od té chvíle (a odběratelé musí stíhat taky). Vlastní scénář jde přepočítat '
+    +'v kalkulačce výše.</p>'
+    +'<h3 class="subhead">Jak se pak žádá</h3>'
+    +'<ol class="steps-list">'
+    +'<li>Splní obě podmínky zároveň (odběratelé + hodiny za posledních 365 dní) a kanál dodržuje pravidla monetizace.</li>'
+    +'<li>V YouTube Studiu v sekci Vydělávat podá žádost, přijme podmínky a propojí účet AdSense pro YouTube.</li>'
+    +'<li>YouTube kanál zkontroluje, typicky zhruba do měsíce. Po schválení zapne reklamy u videí a začne vydělávat.</li>'
+    +'</ol>'
+    +'<p class="mono-links">Hranice a postup podle oficiálního YouTube Help: '
+    +'<a href="https://support.google.com/youtube/answer/12843009" target="_blank" rel="noreferrer">změny Partner Programu od 1. 2. 2027</a> a '
+    +'<a href="https://support.google.com/youtube/answer/72851?sjid=177197117410199023-AP" target="_blank" rel="noreferrer">podmínky a žádost o Partner Program</a>.</p>';
+})();
+
+/* ---- Graf: jeden snapshot z 18. 12. 2026, cílová čára kde dává smysl ---- */
+var METRICS = [
+  {key:"subs",  label:"Odběratelé",        value:192,   unit:"",   goal:1000, goalLabel:"cíl 1 000"},
+  {key:"views", label:"Zhlédnutí celkem",  value:33755, unit:"",   goal:null},
+  {key:"hours", label:"Hodiny (365 dní)",  value:28.1,  unit:" h", goal:4000, goalLabel:"cíl 4 000 h do 31. 1. 2027"},
+  {key:"real",  label:"Real views (365 dní)", value:4946, unit:"", goal:null}
+];
+var metric = METRICS[0];
+var chipsEl = document.getElementById("metricChips");
+METRICS.forEach(function(m){
+  var b = document.createElement("button");
+  b.type="button"; b.className="chip"; b.textContent=m.label;
+  b.setAttribute("aria-pressed", m===metric ? "true":"false");
+  b.addEventListener("click",function(){
+    metric=m;
+    Array.prototype.forEach.call(chipsEl.children,function(c){c.setAttribute("aria-pressed","false");});
+    b.setAttribute("aria-pressed","true");
+    drawChart();
+  });
+  chipsEl.appendChild(b);
+});
+function drawChart(){
+  document.getElementById("chartValue").textContent =
+    (metric.key==="hours" ? fmtH(metric.value) : fmt(metric.value)) + metric.unit;
+  var W=640,H=190,padL=8,padR=8,padT=26,padB=30;
+  var max = metric.goal ? metric.goal : metric.value*1.25;
+  var y = function(v){ return padT + (1 - v/max)*(H-padT-padB); };
+  var x = padL + 60;
+  var s = "";
+  s += '<defs><linearGradient id="hs" x1="0" y1="0" x2="1" y2="0">'
+     + '<stop offset="0%" stop-color="#f472b6"/><stop offset="40%" stop-color="#8b5cf6"/>'
+     + '<stop offset="75%" stop-color="#22d3ee"/><stop offset="100%" stop-color="#a3e635"/></linearGradient></defs>';
+  for(var i=0;i<=3;i++){
+    var gy = padT + i*(H-padT-padB)/3;
+    s += '<line x1="'+padL+'" x2="'+(W-padR)+'" y1="'+gy+'" y2="'+gy+'" stroke="var(--border)" stroke-dasharray="3 6"/>';
+  }
+  if(metric.goal){
+    s += '<line x1="'+padL+'" x2="'+(W-padR)+'" y1="'+y(metric.goal)+'" y2="'+y(metric.goal)+'" stroke="var(--warn)" stroke-dasharray="6 4" stroke-width="1.5"/>';
+    s += '<text x="'+(W-padR)+'" y="'+(y(metric.goal)-6)+'" text-anchor="end" font-size="12" fill="var(--warn)" font-weight="700">'+esc(metric.goalLabel)+'</text>';
+  }
+  /* čára do budoucna: od dnešního bodu směrem k cíli, zatím jen náznak */
+  s += '<path d="M '+x+' '+y(metric.value)+' L '+(W-padR-10)+' '+y(metric.value)+'" stroke="url(#hs)" stroke-width="3" stroke-dasharray="2 7" stroke-linecap="round" fill="none" opacity="0.55"/>';
+  s += '<circle cx="'+x+'" cy="'+y(metric.value)+'" r="7" fill="var(--accent)"/>';
+  s += '<circle cx="'+x+'" cy="'+y(metric.value)+'" r="13" fill="none" stroke="var(--accent)" opacity="0.35"/>';
+  s += '<text x="'+x+'" y="'+(H-8)+'" text-anchor="middle" font-size="12" fill="var(--dim)">18. 12. 2026</text>';
+  document.getElementById("chart").innerHTML = s;
+}
+drawChart();
+
+/* ---- Kalkulačka ---- */
+function num(id){ var v=parseFloat(document.getElementById(id).value.replace(",",".")); return isFinite(v)&&v>=0 ? v : null; }
+function monthsTo(goal,current,perMonth){
+  if(current==null||perMonth==null||perMonth<=0) return null;
+  if(current>=goal) return 0;
+  return (goal-current)/perMonth;
+}
+function fmtMonths(m){
+  if(m==null) return "—";
+  if(m===0) return "hotovo";
+  if(m<1) return "do měsíce";
+  return nf1.format(m)+" měs.";
+}
+function addMonths(m){
+  var d=new Date(); d.setDate(d.getDate()+Math.round(m*30.44));
+  return fmtDate(d.toISOString());
+}
+function calc(){
+  var videos=num("cVideos"), views=num("cViews"), minutes=num("cMinutes"), subs=num("cSubs");
+  var hoursPerMonth = (videos!=null&&views!=null&&minutes!=null) ? videos*views*minutes/60 : null;
+  var m4000=monthsTo(4000,HOURS,hoursPerMonth), m8000=monthsTo(8000,HOURS,hoursPerMonth);
+  var mSubs=monthsTo(1000,SUBS,(videos!=null&&subs!=null)?videos*subs:null);
+  document.getElementById("rHours").textContent = hoursPerMonth==null ? "—" : fmtH(hoursPerMonth)+" h";
+  document.getElementById("rGoal").textContent = m4000==null ? "—" : fmtMonths(m4000)+" / "+fmtMonths(m8000);
+  document.getElementById("rGoalDate").textContent = (m4000!=null&&m4000>0) ? "4 000 h kolem "+addMonths(m4000) : "";
+  document.getElementById("rSubs").textContent = fmtMonths(mSubs);
+  document.getElementById("rSubsDate").textContent = (mSubs!=null&&mSubs>0) ? "kolem "+addMonths(mSubs) : "";
+  var viewsNeeded=(videos!=null&&videos>0&&minutes!=null&&minutes>0)
+    ? (8000*60)/(12*videos*minutes) : null;
+  document.getElementById("rViewsNeeded").textContent = viewsNeeded==null ? "—" : fmt(viewsNeeded);
+}
+["cVideos","cViews","cMinutes","cSubs"].forEach(function(id){
+  document.getElementById(id).addEventListener("input",calc);
+});
+calc();
+
+/* ---- Nápady (stav k 18. 12. 2026; 5. položka = datum natáčení) ---- */
+var STATUS = {napad:"Nápad",natoceno:"Natočeno",strih:"Ve střihu",naplanovano:"Naplánováno",venku:"Venku"};
+var IDEAS = [
+ ["Stage Cast 1 (host Bestie record)","strih","2026-12-23","Stage Cast · První díl podcastu, 60+ minut."],
+ ["Recenze ovladače","naplanovano","2027-01-05","Recenze · Recenze po používání, ne unboxing.","2027-01-02"],
+ ["Vlog z Polska","natoceno","2027-01-19","Vlog · Natočený, čeká na střih."],
+ ["Stage Cast 2 (host Random)","natoceno","2027-01-26","Stage Cast"],
+ ["Recenze robotického vysavače","napad","2027-02-02","Recenze"],
+ ["Procházíme moje fotky z dětství s mámou 😱","napad","2027-02-16",""],
+ ["Rozbor na ???","napad",null,""],
+ ["Back in 2012 (video sestříhané stylem, jak se stříhalo v roce 2012)","napad",null,""],
+ ["Vznik člověka - vývoj","napad",null,""],
+ ["Irl stream","napad",null,""],
+ ["Hunt na revizory 2","napad",null,""],
+ ["Plnim blaznive ukoly 2","napad",null,""],
+ ["CELEJ DEN MUSÍM ŘÍKAT ANO","napad",null,""],
+ ["Bike vlog w/filip a jeste nekdo","napad",null,""],
+ ["MY DAY","napad",null,""],
+ ["Random pokec v autě w/taly","napad",null,""],
+ ["Den bez elektroniky","napad",null,""],
+ ["Reakce na stará videa","napad",null,""],
+ ["Zkoušíme lifehacky","napad",null,""],
+ ["Učím se nový skill","napad",null,""],
+ ["60 panáků za 60 minut chcipnu","napad",null,""],
+ ["bike vlogy kazdej odber=km 10 like= 2km","napad",null,""],
+ ["2-3 denní půst","napad",null,""],
+ ["Já a focení (v moment co se začnu bavit o přírodě a focení portrétů se přesunu ven)","napad",null,""],
+ ["Monthly news","napad",null,""],
+ ["3 Příbehy (jeden pravdivy dva falesny w/zdenek)","napad",null,""],
+ ["MOJE NEMOCI","napad",null,""],
+ ["Pokoušíme se rozjet byznys","napad",null,""],
+ ["Vyplatinoval jsem grand turismo 5 video/streamy","napad",null,""],
+ ["Best of z jednotlivejch her který jsme hrály na streamu","napad",null,""],
+ ["Chlastací abeceda - od každýho písmena jeden chlast/drink","napad",null,""],
+ ["Recenze sluchátek","napad",null,"Recenze"],
+ ["Snacky / mystery boxy ze spoluprací","napad",null,"Recenze"]
+];
+var plan = IDEAS.filter(function(i){return i[2];}).sort(function(a,b){return a[2]<b[2]?-1:1;});
+document.getElementById("plan").innerHTML = plan.map(function(i){
+  return '<li class="row"><span class="date tnum">'+fmtDate(i[2])+'</span>'
+    + '<span class="grow">'+esc(i[0])+'</span>'
+    + '<span class="badge'+(i[1]==="strih"?" hot":"")+'">'+STATUS[i[1]]+'</span></li>';
+}).join("");
+document.getElementById("planSummary").textContent = plan.length
+  ? plan.length+" "+plural(plan.length,["termín","termíny","termínů"])+" · nejbližší "+fmtDate(plan[0][2])
+  : "Žádný termín zatím není nastavený.";
+document.getElementById("planSectionSummary").textContent =
+  plan.length+" "+plural(plan.length,["termín","termíny","termínů"])+" v plánu · "
+  +IDEAS.length+" "+plural(IDEAS.length,["položka","položky","položek"])+" celkem";
+document.getElementById("ideasSummary").textContent =
+  IDEAS.length+" "+plural(IDEAS.length,["položka","položky","položek"])+" celkem · seznam je skrytý";
+
+var ideaFilter="vse";
+var ideaChips=document.getElementById("ideaChips");
+function renderIdeas(){
+  var list = IDEAS.filter(function(i){return ideaFilter==="vse"||i[1]===ideaFilter;});
+  document.getElementById("ideas").innerHTML = list.length ? list.map(function(i){
+    var meta=[i[3], i[4]?"natáčení "+fmtDate(i[4]):null, i[2]?"vydání "+fmtDate(i[2]):null].filter(Boolean).join(" · ");
+    return '<li class="row"><span class="grow">'+esc(i[0])
+      + (meta?'<br><span class="small dim" style="font-weight:400">'+esc(meta)+'</span>':"")
+      + '</span><span class="badge'+(i[1]==="strih"?" hot":"")+'">'+STATUS[i[1]]+'</span></li>';
+  }).join("") : '<li class="row dim">Tady zatím nic není.</li>';
+}
+[["vse","Vše"]].concat(Object.keys(STATUS).map(function(k){return [k,STATUS[k]];})).forEach(function(pair){
+  var count = pair[0]==="vse" ? IDEAS.length : IDEAS.filter(function(i){return i[1]===pair[0];}).length;
+  var b=document.createElement("button");
+  b.type="button"; b.className="chip"; b.textContent=pair[1]+" ("+count+")";
+  b.setAttribute("aria-pressed", pair[0]==="vse"?"true":"false");
+  b.addEventListener("click",function(){
+    ideaFilter=pair[0];
+    Array.prototype.forEach.call(ideaChips.children,function(c){c.setAttribute("aria-pressed","false");});
+    b.setAttribute("aria-pressed","true");
+    renderIdeas();
+  });
+  ideaChips.appendChild(b);
+});
+renderIdeas();
+
+/* ---- Počítadlo materiálu dopředu: natočeno + ve střihu, cíl 4 videa ---- */
+(function renderReserve(){
+  var TARGET=4;
+  var reserve=IDEAS.filter(function(i){return i[1]==="natoceno"||i[1]==="strih";})
+    .slice().sort(function(a,b){return (a[2]||"9999-12-31")<(b[2]||"9999-12-31")?-1:1;});
+  var total=reserve.length, months=total/VIDEOS_PER_MONTH;
+  var segments=Math.max(TARGET,Math.min(total,8));
+  var segHtml="";
+  for(var k=0;k<segments;k++){
+    segHtml+='<i class="'+(k<total?"full":"")+(k===TARGET-1?" target":"")+'"></i>';
+  }
+  var counts=["natoceno","strih","naplanovano"].map(function(st){
+    return '<span>'+STATUS[st]+': <strong>'
+      +IDEAS.filter(function(i){return i[1]===st;}).length+'</strong></span>';
+  }).join("");
+  var note=total===0 ? "Rezerva je teď na nule — další video musí nejdřív natočit."
+    : total===1 ? "Zbývá poslední kus, je čas něco natočit."
+    : total>=TARGET ? "Má pokryto asi "+nf1.format(months)+" měsíce dopředu, rezerva drží."
+    : "Vydrží asi "+nf1.format(months)+" měsíce, do cíle chybí "+(TARGET-total)+".";
+  document.getElementById("reserveCard").innerHTML=
+    '<p class="small dim" style="font-weight:600">Materiál natočený dopředu</p>'
+    +'<p class="big tnum"><span class="holo-text">'+total+'</span> <span class="goal">'
+    +plural(total,["video","videa","videí"])+'</span></p>'
+    +'<div class="segments" role="img" aria-label="Rezerva '+total+' z cílových '+TARGET+' videí">'+segHtml+'</div>'
+    +'<p class="small dim mt2 tnum">Cíl je '+TARGET+' videa (rámeček), tedy '+(TARGET/VIDEOS_PER_MONTH)
+    +' měsíce při tempu '+VIDEOS_PER_MONTH+' videa měsíčně. '+esc(note)+'</p>'
+    +'<div class="reserve-counts tnum">'+counts+'</div>'
+    +'<p class="dim mt2" style="font-size:12px">Naplánované se do rezervy započítá, až bude natočené.</p>'
+    +(reserve.length
+      ? '<ul class="reserve-list">'+reserve.map(function(i){
+          return '<li><span class="grow" style="min-width:128px">'+esc(i[0])+'</span>'
+            +(i[2]?'<span class="dim tnum">'+fmtDate(i[2])+'</span>':"")
+            +'<span class="badge'+(i[1]==="strih"?" hot":"")+'">'+STATUS[i[1]]+'</span></li>';
+        }).join("")+'</ul>'
+      : '<p class="small dim mt4">Jakmile bude něco natočené, objeví se to tady.</p>');
+})();
+
+/* ---- Kalendář natáčení a vydávání ---- */
+(function renderCalendar(){
+  var todayStr=new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Prague",
+    year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
+  var tp=todayStr.split("-").map(Number);
+  var cursor={year:tp[0],month:tp[1]}, selected=todayStr;
+  var eventsByDate={};
+  function push(date,idea,kind){
+    if(!date) return;
+    (eventsByDate[date]=eventsByDate[date]||[]).push({idea:idea,kind:kind});
+  }
+  IDEAS.forEach(function(i){ push(i[4],i,"nataceni"); push(i[2],i,"vydani"); });
+
+  function draw(){
+    var year=cursor.year, month=cursor.month;
+    var daysInMonth=new Date(Date.UTC(year,month,0)).getUTCDate();
+    var firstOffset=(new Date(Date.UTC(year,month-1,1)).getUTCDay()+6)%7;
+    var label=new Intl.DateTimeFormat("cs-CZ",{month:"long",year:"numeric",timeZone:"UTC"})
+      .format(new Date(Date.UTC(year,month-1,1)));
+    document.getElementById("calMonth").textContent=label;
+    document.getElementById("calGrid").setAttribute("aria-label","Kalendář: "+label);
+    var cells=[], i, d;
+    for(i=0;i<firstOffset;i++) cells.push(null);
+    for(d=1;d<=daysInMonth;d++){
+      cells.push(year+"-"+String(month).padStart(2,"0")+"-"+String(d).padStart(2,"0"));
+    }
+    while(cells.length%7!==0) cells.push(null);
+    document.getElementById("calGrid").innerHTML=cells.map(function(dateStr){
+      if(!dateStr) return '<span aria-hidden="true"></span>';
+      var events=eventsByDate[dateStr]||[];
+      var isToday=dateStr===todayStr, isSel=dateStr===selected, isPast=dateStr<todayStr;
+      var aria=fmtDate(dateStr)+(isToday?", dnes":"")+(events.length
+        ? ": "+events.map(function(e){
+            return (e.kind==="nataceni"?"natáčení":"vydání")+" "+e.idea[0];}).join("; ")
+        : ", nic naplánovaného");
+      return '<button type="button" class="calday'+(isToday?" today":"")+(isPast&&!isToday?" past":"")
+        +'" data-date="'+dateStr+'" aria-pressed="'+(isSel?"true":"false")+'" aria-label="'+esc(aria)+'">'
+        +'<span class="dnum tnum">'+Number(dateStr.slice(8,10))+'</span>'
+        +'<span class="caldots" aria-hidden="true">'+events.slice(0,3).map(function(e){
+            return '<i class="'+(e.kind==="nataceni"?"dot-film":"dot-release")+'"></i>';}).join("")+'</span>'
+        +'<span class="calevents" aria-hidden="true">'+events.slice(0,2).map(function(e){
+            return '<span><i class="'+(e.kind==="nataceni"?"dot-film":"dot-release")+'"></i>'
+              +esc(e.idea[0])+'</span>';}).join("")
+        +(events.length>2?'<span class="more">+'+(events.length-2)+' další</span>':"")
+        +'</span></button>';
+    }).join("");
+    Array.prototype.forEach.call(document.querySelectorAll(".calday"),function(btn){
+      btn.addEventListener("click",function(){ selected=btn.getAttribute("data-date"); draw(); });
+    });
+    var selEvents=eventsByDate[selected]||[];
+    document.getElementById("calDetail").innerHTML=
+      '<p class="tnum" style="font-weight:800;font-size:14px">'+fmtDate(selected)
+      +(selected===todayStr?" · dnes":"")+'</p>'
+      +(selEvents.length
+        ? '<ul>'+selEvents.map(function(e){
+            var kindLabel=e.kind==="nataceni"?"Natáčení":(e.idea[1]==="venku"?"Vyšlo":"Vydání");
+            return '<li><span class="kind '+(e.kind==="nataceni"?"film":"release")+'">'+kindLabel+'</span>'
+              +'<span class="grow" style="min-width:128px">'+esc(e.idea[0])+'</span>'
+              +'<span class="badge'+(e.idea[1]==="strih"?" hot":"")+'">'+STATUS[e.idea[1]]+'</span></li>';
+          }).join("")+'</ul>'
+        : '<p class="small dim mt2">Tenhle den není nic naplánovaného. Klikni na den s tečkou.</p>');
+  }
+  function move(delta){
+    var next=new Date(Date.UTC(cursor.year,cursor.month-1+delta,1));
+    cursor={year:next.getUTCFullYear(),month:next.getUTCMonth()+1};
+    draw();
+  }
+  document.getElementById("calPrev").addEventListener("click",function(){move(-1);});
+  document.getElementById("calNext").addEventListener("click",function(){move(1);});
+  document.getElementById("calToday").addEventListener("click",function(){
+    cursor={year:tp[0],month:tp[1]}; selected=todayStr; draw();
+  });
+  draw();
+})();
+
+/* ---- Videa: nejúspěšnější za 365 dní, čísla z 18. 12. 2026 ---- */
+/* [název, formát, youtubeId, realViews, zhlédnutí, minuty, průmSek, odběratelé, lajky, délka, datum] */
+var VIDEOS = [
+ ["Před Vánoční chill","live","suB0mlblezs",113,113,899,477,2,6,"8:40:50","2025-12-24"],
+ ["Dobrý info 🤣 #fyp #funny #gaming #kick #clip #csgo","short","S84QmEou5UI",1334,2852,405,17,2,35,"0:19","2026-01-20"],
+ ["HÁDÁM KDE JSEM?!","long","ezuY4xuCxug",329,332,319,58,0,4,"28:18","2026-07-25"],
+ ["BYL JSEM V PSYCHÁRNĚ|PNHB","long","V8IHqEaBnvo",46,49,231,301,0,0,"20:32",null],
+ ["Na poslední náboj hochu #gaming #fyp #clutch #kick #clip #csgo","short","XNLHlj6FMsk",512,870,188,21,0,13,"0:37","2026-01-23"],
+ ["Jeden rychlej přes smoke 🤣 #cs2 #gaming #fyp #kick #clip","short","zfkAJsaimgM",615,1434,168,14,0,11,"0:11","2026-01-28"],
+ ["Jumpscare jak zmrd 😭 #kick #fyp #funny #jumpscare #gaming","short","cZQZmIjLkpE",584,1351,143,12,2,9,"0:17","2026-01-06"],
+ ["Pokébal prostě zpěvák no 🤣#fyp #funny #kick #gaming","short","0gWBt0JnmbM",575,1476,139,12,0,9,"0:14","2026-01-10"],
+ ["To je extrém co se děje na těch streamech 🤣 #kick #fyp #funny","short","1n_L14ftYr0",660,1616,130,10,0,16,"0:10","2026-01-03"],
+ ["NEMÁME KDE SPÁT?! | TUNIS VLOG #1","long","ZVImGL_O0ek",10,13,75,449,0,0,"23:03",null],
+ ["ODEZÍRANÍ ZE RTŮ (ale Oskar neumí odezírat!?)","long","5pS1gfyfF5s",18,29,29,98,0,0,"18:17",null],
+ ["CO MÁM V POKOJI?! | ROOM/STUDIO TOUR","long","zdqXwdemdEw",16,17,28,105,0,1,"8:52","2025-03-04"],
+ ["UŽ MÁME SVŮJ HOTEL | TUNIS VLOG #2","long","_CiiY2ApDT0",4,4,22,341,0,1,"9:08",null],
+ ["PEAK ve 3 lidech 🤣","live","AENvg-klc30",1,3,11,685,0,0,"1:46:42","2025-11-14"],
+ ["MÁLEM JSEM NEPROŠEL DO DRUHÁKU? 😱 TAKHLE TO DOPADLO!","long","7ECvtZX6r8g",6,6,11,116,0,0,"9:38",null],
+ ["CO SE DĚJE PO STREAMU?! - VLOG #1","long","-gyinunXzLY",2,2,11,336,0,0,"10:18",null],
+ ["HÁDEJ KDO?! s Filipem | část 1","long","wI2XmCbNeno",2,2,11,340,0,0,"11:35",null],
+ ["Gamesky s kamarády | !dono","live","sfLcYLPDhKY",6,7,6,53,0,0,"3:30",null],
+ ["HUNT NA REVIZORY #1 (tohle se posralo!?)","long","m42j5r2ymp4",8,8,6,46,0,0,"9:13",null],
+ ["NEUVĚŘITELNÉ, KOHO JSME POTKALI?! | vlog","long","Fmsh7RlBVfY",2,2,6,204,0,0,"7:46",null],
+ ["POSLEDNÍ DĚTSKÉ VÁNOCE | VÁNOČNÍ VLOG ❄️","long","leYTbwpOR4U",6,8,5,55,0,0,"8:40",null],
+ ["HLUCHÝ A NĚMÝ VAŘÍ (tohle se zvrtlo!!!)","long","EY6s7rxWFnU",4,4,5,76,0,0,"8:30",null],
+ ["JAK JSEM ZAČAL ČÍST KNIHY?!","long","v7OhQmQI4f4",2,2,5,163,0,0,"6:25",null],
+ ["MOJE PLÁNY NA YOUTUBE | Q&A","long","O_6-c0GNlOQ",7,10,2,19,0,0,"12:57",null]
+];
+var FORMAT={long:"Dlouhé",short:"Short",live:"Live"};
+var videoFilter="vse";
+var videoChips=document.getElementById("videoChips");
+function avgFmt(sec){ return sec<90 ? Math.round(sec)+" s" : nf1.format(sec/60)+" min"; }
+function renderVideos(){
+  var sort=document.getElementById("sortSel").value;
+  var key=function(v){ return sort==="hodiny"?v[5] : sort==="real"?v[3] : v[4]; };
+  var list=VIDEOS.filter(function(v){return videoFilter==="vse"||v[1]===videoFilter;})
+                 .slice().sort(function(a,b){return key(b)-key(a);});
+  document.getElementById("videos").innerHTML = list.length ? list.map(function(v){
+    var meta=[FORMAT[v[1]],v[9],v[10]?fmtDate(v[10]):null].filter(Boolean).join(" · ");
+    return '<li class="video"><div class="vhead">'
+      + '<div class="thumb '+v[1]+'" aria-hidden="true">▶ '+esc(v[9])+'</div>'
+      + '<div style="min-width:0;flex:1"><a class="vtitle" href="https://www.youtube.com/watch?v='+v[2]+'" target="_blank" rel="noreferrer">'+esc(v[0])+'</a>'
+      + '<p class="dim" style="font-size:12px">'+esc(meta)+'</p></div></div>'
+      + '<dl class="stats tnum">'
+      + '<div class="stat"><dd>'+fmt(v[3])+'</dd><dt>Real views</dt></div>'
+      + '<div class="stat"><dd>'+fmt(v[4])+'</dd><dt>Zhlédnutí</dt></div>'
+      + '<div class="stat"><dd>'+fmtH(v[5]/60)+'</dd><dt>Hodiny</dt></div>'
+      + '<div class="stat"><dd>'+avgFmt(v[6])+'</dd><dt>Prům. doba</dt></div>'
+      + '<div class="stat"><dd>'+(v[7]>0?"+"+fmt(v[7]):fmt(v[7]))+'</dd><dt>Odběratelé</dt></div>'
+      + '<div class="stat"><dd>'+fmt(v[8])+'</dd><dt>Lajky</dt></div>'
+      + '</dl></li>';
+  }).join("") : '<li class="row dim">Žádná videa tu zatím nejsou.</li>';
+}
+[["vse","Všechna"],["long","Dlouhé"],["short","Short"],["live","Live"]].forEach(function(pair){
+  var count = pair[0]==="vse" ? VIDEOS.length : VIDEOS.filter(function(v){return v[1]===pair[0];}).length;
+  var b=document.createElement("button");
+  b.type="button"; b.className="chip"; b.textContent=pair[1]+" ("+count+")";
+  b.setAttribute("aria-pressed", pair[0]==="vse"?"true":"false");
+  b.addEventListener("click",function(){
+    videoFilter=pair[0];
+    Array.prototype.forEach.call(videoChips.children,function(c){c.setAttribute("aria-pressed","false");});
+    b.setAttribute("aria-pressed","true");
+    renderVideos();
+  });
+  videoChips.appendChild(b);
+});
+document.getElementById("sortSel").addEventListener("change",renderVideos);
+renderVideos();
+document.getElementById("videosSummary").textContent =
+  VIDEOS.length+" "+plural(VIDEOS.length,["video","videa","videí"])+" · seznam je skrytý";
+</script>
+</body>
+</html>
