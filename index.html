@@ -166,6 +166,33 @@
   .sectitle{font-size:18px;font-weight:800;letter-spacing:-.01em;text-transform:none;color:var(--text)}
   .subhead{font-size:16px;font-weight:800;margin-top:20px}
 
+  /* Střihači: karty připravené na přidání dalších lidí */
+  .editors{display:grid;gap:12px;margin-top:16px}
+  @media(min-width:640px){.editors{grid-template-columns:1fr 1fr}}
+  .editor-card{background:var(--surface);border:1px solid var(--border);
+    border-radius:var(--radius);padding:16px}
+  .editor-head{display:flex;gap:12px;align-items:center}
+  .editor-avatar{width:52px;height:52px;flex:none;border-radius:14px;display:flex;
+    align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:19px;
+    background:linear-gradient(135deg,#f59e0b,#f43f5e)}
+  .editor-name{font-size:19px;font-weight:800;letter-spacing:-.01em}
+  .editor-avatar.av-green{background:linear-gradient(135deg,#22c55e,#0ea5e9)}
+  .editor-avatar.av-pink{background:linear-gradient(135deg,#f472b6,#8b5cf6)}
+  .editor-avatar.av-blue{background:linear-gradient(135deg,#22d3ee,#8b5cf6)}
+  .editor-avatar.av-violet{background:linear-gradient(135deg,#8b5cf6,#a3e635)}
+  .editor-avatar.av-slate{background:linear-gradient(135deg,#64748b,#334155)}
+  .editor-status{display:inline-block;margin-top:12px;background:var(--warn);color:#12101a;
+    border-radius:999px;padding:4px 12px;font-size:13px;font-weight:700;line-height:1.35}
+  .editor-status.is-good{background:var(--good);color:#12101a}
+  .editor-status.is-dim{background:var(--surface-alt);color:var(--dim)}
+  .editor-detail{margin-top:10px;font-size:14px;line-height:1.5;color:var(--dim)}
+  .price-list{margin-top:14px;display:grid}
+  .price-list li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 16px;
+    padding:10px 0;border-top:1px solid var(--border);font-size:15px}
+  .price-list li:first-child{border-top:0;padding-top:2px}
+  .price-list .price{font-weight:800;white-space:nowrap}
+  .price-list .price-unknown{color:var(--dim);font-weight:600;white-space:nowrap}
+
   /* Kalendář a rezerva materiálu */
   .calreserve{display:grid;gap:16px;margin-top:16px;align-items:start}
   @media(min-width:900px){.calreserve{grid-template-columns:2fr 3fr}}
@@ -757,6 +784,141 @@
           <div class="chips mt4" role="group" aria-label="Filtr podle stavu" id="ideaChips"></div>
           <ul class="mt2" id="ideas"></ul>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="mt8" aria-label="Střihači">
+    <div class="flex">
+      <div>
+        <h2 style="font-size:24px">Střihači</h2>
+        <p class="small dim mt2">Stav k 18. 12. 2026 večer.</p>
+        <p class="small dim mt2 tnum" id="editorsSummary" hidden>8 střihačů · seznam je skrytý</p>
+      </div>
+      <button type="button" class="toggle" data-toggle="editorsBody" data-label="střihače" data-summary="editorsSummary" aria-expanded="true" aria-controls="editorsBody">Skrýt ▲</button>
+    </div>
+    <div id="editorsBody">
+      <div class="editors">
+        <article class="editor-card">
+          <div class="editor-head">
+            <div class="editor-avatar av-green" aria-hidden="true">J</div>
+            <div style="flex:1;min-width:0">
+              <p class="editor-name">Jaroslav Tvrz</p>
+              <p class="small dim">@jaroslavtvrz</p>
+            </div>
+          </div>
+          <p><span class="editor-status is-good">Domluveno – předání materiálů zítra</span></p>
+          <p class="editor-detail">Čeká se na upřesnění termínu sestříhání.</p>
+          <ul class="price-list tnum">
+            <li><span>Vlog z Polska</span><span class="price">700 Kč</span></li>
+            <li><span>Díl podcastu</span><span class="price">500 Kč</span></li>
+          </ul>
+          <p class="small dim mt2">Ceny orientační. První zkušební video bez zálohy, u dalších 50% záloha.</p>
+        </article>
+
+        <article class="editor-card">
+          <div class="editor-head">
+            <div class="editor-avatar av-pink" aria-hidden="true">Š</div>
+            <div style="flex:1;min-width:0">
+              <p class="editor-name">Štěpánka Pospíšilová</p>
+            </div>
+          </div>
+          <p><span class="editor-status">Čeká se na její cenu</span></p>
+          <p class="editor-detail">Doptala se na rozsah střihu, Oskar jí poslal detaily. Čeká se na její cenu za vlog a díl podcastu.</p>
+          <ul class="price-list tnum">
+            <li><span>Vlog z Polska</span><span class="price-unknown">zatím neuvedena</span></li>
+            <li><span>Díl podcastu</span><span class="price-unknown">zatím neuvedena</span></li>
+          </ul>
+        </article>
+
+        <article class="editor-card">
+          <div class="editor-head">
+            <div class="editor-avatar" aria-hidden="true">D</div>
+            <div style="flex:1;min-width:0">
+              <p class="editor-name">Daniel Hládek</p>
+              <p class="small dim">@hunger.edit</p>
+            </div>
+          </div>
+          <p><span class="editor-status">Přemýšlím, ozvat se v lednu</span></p>
+          <ul class="price-list tnum">
+            <li><span>Vlog z Polska</span><span class="price">3 000 Kč</span></li>
+            <li><span>Díl podcastu</span><span class="price">1 500 Kč</span></li>
+            <li><span>Statická kamera + b-roll záběry (např. ochutnávka)</span><span class="price">2 000 Kč</span></li>
+          </ul>
+          <p class="small dim mt2">Ceny z nabídky z 18. 12. 2026.</p>
+        </article>
+
+        <article class="editor-card">
+          <div class="editor-head">
+            <div class="editor-avatar av-blue" aria-hidden="true">E</div>
+            <div style="flex:1;min-width:0">
+              <p class="editor-name">Esto Esto</p>
+            </div>
+          </div>
+          <p><span class="editor-status is-dim">Bez odpovědi</span></p>
+          <p class="editor-detail">Osloven 18. 12. 2026, zatím bez odpovědi.</p>
+          <ul class="price-list tnum">
+            <li><span>Cena</span><span class="price-unknown">zatím neznámá</span></li>
+          </ul>
+        </article>
+
+        <article class="editor-card">
+          <div class="editor-head">
+            <div class="editor-avatar av-violet" aria-hidden="true">S</div>
+            <div style="flex:1;min-width:0">
+              <p class="editor-name">Samuel Baláž</p>
+            </div>
+          </div>
+          <p><span class="editor-status is-dim">Bez odpovědi</span></p>
+          <p class="editor-detail">Znovu osloven e-mailem 18. 12. 2026, zatím bez odpovědi.</p>
+          <ul class="price-list tnum">
+            <li><span>Cena</span><span class="price-unknown">zatím neznámá</span></li>
+          </ul>
+        </article>
+
+        <article class="editor-card">
+          <div class="editor-head">
+            <div class="editor-avatar av-blue" aria-hidden="true">P</div>
+            <div style="flex:1;min-width:0">
+              <p class="editor-name">Petr Kakáč</p>
+            </div>
+          </div>
+          <p><span class="editor-status is-dim">Bez odpovědi</span></p>
+          <p class="editor-detail">Osloven 17. 12. 2026, zatím bez odpovědi.</p>
+          <ul class="price-list tnum">
+            <li><span>Cena</span><span class="price-unknown">zatím neznámá</span></li>
+          </ul>
+        </article>
+
+        <article class="editor-card">
+          <div class="editor-head">
+            <div class="editor-avatar av-pink" aria-hidden="true">e</div>
+            <div style="flex:1;min-width:0">
+              <p class="editor-name">enoou_</p>
+            </div>
+          </div>
+          <p><span class="editor-status is-dim">Bez odpovědi</span></p>
+          <p class="editor-detail">Osloven 17. 12. 2026, zatím bez odpovědi.</p>
+          <ul class="price-list tnum">
+            <li><span>Vlog z Polska</span><span class="price-unknown">zatím neznámá</span></li>
+            <li><span>Díl podcastu</span><span class="price-unknown">zatím neznámá</span></li>
+          </ul>
+        </article>
+
+        <article class="editor-card">
+          <div class="editor-head">
+            <div class="editor-avatar av-slate" aria-hidden="true">DF</div>
+            <div style="flex:1;min-width:0">
+              <p class="editor-name">Dneska Facts</p>
+            </div>
+          </div>
+          <p><span class="editor-status is-dim">Pro teď uzavřeno</span></p>
+          <p class="editor-detail">Dveře do budoucna otevřené.</p>
+          <ul class="price-list tnum">
+            <li><span>Vlog z Polska (minimum, standardně od 4 000 Kč)</span><span class="price">3 000 Kč</span></li>
+            <li><span>Díl podcastu</span><span class="price-unknown">neuvedena</span></li>
+          </ul>
+        </article>
       </div>
     </div>
   </section>
