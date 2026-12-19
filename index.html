@@ -678,7 +678,7 @@
       <div class="stairs" id="stairsHours"></div>
     </div>
   </section>
-  <p class="small dim mt2">Poslední aktualizace: <b>18. 12. 2026</b>. Čísla se obnovují jednou denně, hodiny a real views jednou týdně.</p>
+  <p class="small dim mt2">Poslední aktualizace: <b>19. 12. 2026</b>. Čísla se obnovují jednou denně, hodiny a real views jednou týdně.</p>
 
   <section class="card holo lock-gate" id="lockGate" aria-label="Zamčená část stránky">
     <div class="lock-medallion" aria-hidden="true">
@@ -724,8 +724,8 @@
       <div class="chips" role="group" aria-label="Metrika grafu" id="metricChips"></div>
     </div>
     <p class="chartnum tnum mt2"><span class="holo-text" id="chartValue"></span></p>
-    <svg id="chart" viewBox="0 0 640 190" width="100%" height="190" role="img" aria-label="Graf vývoje, dva body z 18. 12. 2026 v 01:34 a 08:51 SEČ"></svg>
-    <p class="small dim">Dva body z 18. 12. 2026 (01:34 a 08:51 SEČ). Křivka poroste s každou denní aktualizací.</p>
+    <svg id="chart" viewBox="0 0 640 190" width="100%" height="190" role="img" aria-label="Graf vývoje, tři body: 18. 12. 2026 v 01:34 a 08:51 a 19. 12. 2026 v 08:51 SEČ"></svg>
+    <p class="small dim">Tři body: 18. 12. 2026 (01:34 a 08:51 SEČ) a 19. 12. 2026 (08:51 SEČ). Křivka poroste s každou denní aktualizací.</p>
   </section>
 
   <section class="mt8" aria-label="Kalendář a rezerva materiálu">
@@ -1081,7 +1081,8 @@ Array.prototype.forEach.call(document.querySelectorAll("[data-toggle]"),function
 /* ---- Graf: historie z hlavního přehledu, cílová čára kde dává smysl ---- */
 var HISTORY = [
   {label:"18. 12. 2026 01:34", subs:192, views:33755, hours:28.1, real:4946},
-  {label:"18. 12. 2026 08:51", subs:192, views:33667, hours:28.1, real:4946}
+  {label:"18. 12. 2026 08:51", subs:192, views:33667, hours:28.1, real:4946},
+  {label:"19. 12. 2026 08:51", subs:192, views:33667, hours:28.1, real:4946}
 ];
 var METRICS = [
   {key:"subs",  label:"Odběratelé",        value:HISTORY[HISTORY.length-1].subs,  unit:"",   goal:1000, goalLabel:"cíl 1 000"},
