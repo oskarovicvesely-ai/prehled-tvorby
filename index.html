@@ -210,7 +210,7 @@
     border-radius:999px;padding:6px 14px;font-weight:700;cursor:pointer}
   .legend{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:12px;font-size:12px;font-weight:600;color:var(--dim)}
   .legend i{display:inline-block;width:10px;height:10px;border-radius:999px;margin-right:6px}
-  .dot-release{background:var(--accent)} .dot-film{background:#06b6d4}
+  .dot-release{background:var(--accent)} .dot-film{background:#06b6d4} .dot-reel{background:#ec4899}
   .weekdays{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:12px;
     text-align:center;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--dim)}
   .weekdays span{padding:4px 0}
@@ -237,7 +237,16 @@
   .caldetail li{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;
     background:var(--surface-alt);border-radius:12px;padding:10px 14px;font-size:14px}
   .kind{border-radius:999px;padding:4px 10px;font-size:12px;font-weight:800;color:#fff}
-  .kind.release{background:var(--accent)} .kind.film{background:#0891b2}
+  .kind.release{background:var(--accent)} .kind.film{background:#0891b2} .kind.reel{background:#be185d}
+  .badge.reel{background:#be185d;color:#fff}
+  .row.reel-row{background:#2b1c2e;border-color:#4a2a44}
+  .row.reel-row .date{color:#f472b6}
+  /* Příprava reelu: obrysový/dashed růžový styl, ať se pozná od vydání reelu */
+  .dot-prep{background:transparent;border:2px solid #ec4899;box-sizing:border-box}
+  .kind.prep{background:transparent;border:1px dashed #ec4899;color:#f9a8d4}
+  .badge.prep{background:transparent;border:1px dashed #ec4899;color:#f9a8d4}
+  .row.prep-row{background:transparent;border-style:dashed;border-color:#6d3355}
+  .row.prep-row .date{color:#f9a8d4}
 
   /* Jak a kdy na zpeněžení */
   .mono-grid{display:grid;gap:12px;margin-top:16px}
@@ -831,7 +840,6 @@ renderStairs("stairsHours",HOURS,
   <section id="editorSection" aria-label="Pro editora: animace do střihu">
     <div class="flex">
       <div>
-        <p class="small dim" style="font-weight:600">Hradeckej_ · animace do videí</p>
         <h1>Pro editora</h1>
         <p class="small dim mt2">Dvě animace do videí Hradeckej_ — odběr se zvonečkem a Instagram banner. Každá se přehrává a stahuje zvlášť jako video soubor do střihu.</p>
       </div>
@@ -910,8 +918,7 @@ renderStairs("stairsHours",HOURS,
     <div class="topbar">
       <a class="back" id="backFromIdeas" href="#prehled">← Zpět na Přehled</a>
     </div>
-    <p class="small dim mt4" style="font-weight:600">Hradeckej_ · tvoje nápady</p>
-    <h1>Nápady a co zlepšit</h1>
+    <h1 class="mt4">Nápady a co zlepšit</h1>
     <p class="small dim mt2" style="max-width:640px;line-height:1.55">Máš nápad na video, hosta do Stage Castu, nebo ti na videích něco vadí a šlo by to líp? Napiš to sem. Můžeš přidat i víc věcí najednou a pak je poslat všechny jedním kliknutím.</p>
   </header>
 
