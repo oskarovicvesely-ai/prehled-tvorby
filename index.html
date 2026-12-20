@@ -678,9 +678,9 @@
   <section class="grid2" aria-label="Postup k 1 000 odběratelům" id="hero">
     <div class="card holo">
       <p class="small dim" style="font-weight:600">Odběratelé</p>
-      <p class="big tnum"><span class="holo-text">192</span> <span class="goal">/ 1 000</span></p>
-      <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="1000" aria-valuenow="192"><i style="width:19.2%"></i></div>
-      <p class="small dim mt2">Ještě 808 odběratelů. Fan funding se odemyká na 500.</p>
+      <p class="big tnum"><span class="holo-text">193</span> <span class="goal">/ 1 000</span></p>
+      <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="1000" aria-valuenow="193"><i style="width:19.3%"></i></div>
+      <p class="small dim mt2">Ještě 807 odběratelů. Fan funding se odemyká na 500.</p>
       <div class="stairs" id="stairsSubs"></div>
     </div>
     <div class="card holo">
@@ -693,7 +693,7 @@
       <div class="stairs" id="stairsHours"></div>
     </div>
   </section>
-  <p class="small dim mt2">Poslední aktualizace: <b>19. 12. 2026</b>. Čísla se obnovují jednou denně, hodiny a real views jednou týdně.</p>
+  <p class="small dim mt2">Poslední aktualizace: <b>20. 12. 2026</b>. Čísla se obnovují jednou denně, hodiny a real views každé dva dny.</p>
 
   <section class="card holo lock-gate" id="lockGate" aria-label="Zamčená část stránky">
     <div class="lock-medallion" aria-hidden="true">
@@ -723,8 +723,8 @@ function fmtDate(iso){
 }
 function esc(s){ return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); }
 function plural(v,forms){ return v===1?forms[0]:(v>=2&&v<=4?forms[1]:forms[2]); }
-/* Aktuální čísla k 18. 12. 2026 a Oskarovo tempo vydávání */
-var SUBS=192, HOURS=28.1, VIDEOS_PER_MONTH=2;
+/* Aktuální čísla k 20. 12. 2026 a Oskarovo tempo vydávání */
+var SUBS=193, HOURS=28.1, VIDEOS_PER_MONTH=2;
 /* Půlnoc daného data (YYYY-MM-DD) v Europe/Prague jako UTC timestamp */
 function pragueMidnight(dateStr){
   var p=dateStr.split("-").map(Number);
