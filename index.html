@@ -87,6 +87,16 @@
     padding:3px 10px;font-size:12px;font-weight:700;white-space:nowrap}
   .badge.hot{background:var(--accent);color:var(--on-accent)}
   .badge.waiting{background:var(--good);color:#12101a}
+  .yt-subscribe{display:inline-flex;flex-wrap:wrap;align-items:center;gap:6px 10px;
+    margin-top:14px;min-height:46px;padding:11px 18px;border-radius:999px;
+    background:#ff0033;color:#fff;font-weight:800;font-size:15px;line-height:1.2;
+    text-decoration:none;box-shadow:0 8px 22px rgba(255,0,51,.28);
+    transition:background .2s,transform .15s}
+  .yt-subscribe:hover{background:#e6002e;transform:translateY(-1px)}
+  .yt-subscribe:focus-visible{outline:3px solid #fff;outline-offset:3px}
+  .yt-subscribe svg{width:24px;height:24px;flex:none;display:block}
+  .yt-subscribe .yt-handle{font-size:13px;font-weight:600;opacity:.88}
+  @media (prefers-reduced-motion:reduce){.yt-subscribe{transition:none}.yt-subscribe:hover{transform:none}}
   ul,ol{list-style:none;margin:0;padding:0}
   .row{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;background:var(--surface);
     border:1px solid var(--border);border-radius:var(--radius);padding:12px 16px}
@@ -705,6 +715,11 @@
       <p class="big tnum"><span class="holo-text">193</span> <span class="goal">/ 1 000</span></p>
       <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="1000" aria-valuenow="193"><i style="width:19.3%"></i></div>
       <p class="small dim mt2">Ještě 807 odběratelů. Fan funding se odemyká na 500.</p>
+      <a class="yt-subscribe" id="ytSubscribe" href="https://www.youtube.com/@hradeckej_?sub_confirmation=1" target="_blank" rel="noopener" aria-label="Odebírat na YouTube – kanál Hradeckej_">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M21.6 7.2a2.8 2.8 0 0 0-2-2C17.9 4.8 12 4.8 12 4.8s-5.9 0-7.6.4a2.8 2.8 0 0 0-2 2A29 29 0 0 0 2 12a29 29 0 0 0 .4 4.8 2.8 2.8 0 0 0 2 2c1.7.4 7.6.4 7.6.4s5.9 0 7.6-.4a2.8 2.8 0 0 0 2-2A29 29 0 0 0 22 12a29 29 0 0 0-.4-4.8ZM10 15.2V8.8L15.5 12Z"/></svg>
+        <span>Odebírat na YouTube</span>
+        <span class="yt-handle">@hradeckej_</span>
+      </a>
       <div class="stairs" id="stairsSubs"></div>
     </div>
     <div class="card holo">
@@ -2756,6 +2771,43 @@ Promise.all([logoReady, fontsReady]).then(boot);
 })();
 </script>
 <script>if(window.bindSectionToggles)window.bindSectionToggles();</script>
+<script>
+/* Odebírat na YouTube: na telefonu rovnou do aplikace, na PC normálně v prohlížeči.
+   Odkaz samotný je univerzální https adresa kanálu (s potvrzením odběru),
+   takže funguje i bez JavaScriptu. Na mobilu klik navíc nasměrujeme do aplikace:
+   Android přes intent s webovým fallbackem, iOS přes youtube:// schéma
+   s návratem na web, když aplikace není nainstalovaná. */
+(function(){
+  var link=document.getElementById("ytSubscribe");
+  if(!link) return;
+  var web="https://www.youtube.com/@hradeckej_?sub_confirmation=1";
+  link.addEventListener("click",function(e){
+    if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey) return;
+    var ua=navigator.userAgent||"";
+    if(/Android/i.test(ua)){
+      e.preventDefault();
+      window.location.assign("intent://www.youtube.com/@hradeckej_?sub_confirmation=1"
+        +"#Intent;scheme=https;package=com.google.android.youtube"
+        +";S.browser_fallback_url="+encodeURIComponent(web)+";end");
+      return;
+    }
+    var isIOS=/iPhone|iPad|iPod/i.test(ua)
+      ||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+    if(isIOS){
+      e.preventDefault();
+      var left=false;
+      function onHide(){ if(document.hidden) left=true; }
+      document.addEventListener("visibilitychange",onHide);
+      window.location.assign("youtube://www.youtube.com/@hradeckej_?sub_confirmation=1");
+      window.setTimeout(function(){
+        document.removeEventListener("visibilitychange",onHide);
+        if(!left&&!document.hidden) window.location.assign(web);
+      },1500);
+    }
+    /* PC a ostatní: necháme proběhnout běžný odkaz do nové záložky. */
+  });
+})();
+</script>
 
 </body>
 </html>
