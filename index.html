@@ -708,15 +708,15 @@
     </div>
     <div class="card holo">
       <p class="small dim" style="font-weight:600">Hodiny sledování za posledních 365 dní</p>
-      <p class="big tnum"><span class="holo-text">28,1</span> <span class="goal">/ 8 000 h</span></p>
+      <p class="big tnum"><span class="holo-text">28,3</span> <span class="goal">/ 8 000 h</span></p>
       <div class="barwrap">
         <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="8000" aria-valuenow="28"><i style="width:0.7%;min-width:6px"></i></div>
       </div>
-      <p class="small dim mt2">Ještě 7 971,9 h do 8 000 h.</p>
+      <p class="small dim mt2">Ještě 7 971,7 h do 8 000 h.</p>
       <div class="stairs" id="stairsHours"></div>
     </div>
   </section>
-  <p class="small dim mt2">Poslední aktualizace: 21. 12. 2026. Veřejná čísla se obnovují automaticky, hodiny a real views každé dva dny.</p>
+  <p class="small dim mt2">Poslední aktualizace: 22. 12. 2026. Veřejná čísla se obnovují automaticky, hodiny a real views každé dva dny.</p>
   </div>
 
   <section class="card holo lock-gate" id="lockGate" aria-label="Zamčená část stránky">
@@ -748,7 +748,7 @@ function fmtDate(iso){
 function esc(s){ return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); }
 function plural(v,forms){ return v===1?forms[0]:(v>=2&&v<=4?forms[1]:forms[2]); }
 /* Aktuální čísla k 20. 12. 2026 a Oskarovo tempo vydávání */
-var SUBS=193, HOURS=28.1, VIDEOS_PER_MONTH=2;
+var SUBS=193, HOURS=28.3, VIDEOS_PER_MONTH=2;
 /* Půlnoc daného data (YYYY-MM-DD) v Europe/Prague jako UTC timestamp */
 function pragueMidnight(dateStr){
   var p=dateStr.split("-").map(Number);
@@ -1049,7 +1049,7 @@ window.bindSectionToggles();
       <a class="back" id="backToPrehled" href="#prehled">← Zpět na Přehled</a>
     </div>
     <h1 class="mt4">Stage <span class="cast-purple">Cast</span></h1>
-    <p class="small dim mt2">Hosté, díly a BeamNG žebříček. Stav k 21. 12. 2026.</p>
+    <p class="small dim mt2">Hosté, díly a BeamNG žebříček. Stav k 22. 12. 2026.</p>
   </header>
 
   <section class="card holo mt6" aria-label="Odpočet do prvního dílu">
