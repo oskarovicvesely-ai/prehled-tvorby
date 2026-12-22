@@ -201,8 +201,16 @@
   /* Kalendář a rezerva materiálu */
   .calreserve{display:grid;gap:16px;margin-top:16px;align-items:start}
   @media(min-width:900px){.calreserve{grid-template-columns:2fr 3fr}}
-  .reserve-counts{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
-  .reserve-counts span{background:var(--surface-alt);border-radius:999px;padding:6px 12px;font-size:14px;font-weight:600}
+  .reserve-segments{display:flex;gap:8px;margin-top:16px}
+  .reserve-segments i{flex:1;height:16px;border-radius:999px;
+    background:linear-gradient(90deg,#e879f9,var(--accent),#22d3ee,var(--good));
+    background-size:300% 100%}
+  .reserve-segments i:nth-child(2){background-position:33% 0}
+  .reserve-segments i:nth-child(3){background-position:66% 0}
+  .reserve-segments i:nth-child(n+4){background-position:100% 0}
+  .reserve-segments i.free{background:transparent;border:1.5px solid #554e75}
+  .reserve-counts{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+  .reserve-counts span{background:var(--surface-alt);border-radius:999px;padding:4px 10px;font-size:13px;font-weight:600}
   .reserve-list{margin-top:16px;display:grid;gap:8px}
   .reserve-list li{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;
     background:var(--surface-alt);border-radius:12px;padding:10px 14px;font-size:14px}
