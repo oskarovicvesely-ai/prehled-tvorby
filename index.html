@@ -693,10 +693,10 @@
     </a>
   </nav>
 
-  <section class="card holo" aria-label="Odpočet do dalšího vydání a Stage Cast #1 je venku" id="countdownCard" style="margin-bottom:16px">
+  <section class="card holo" aria-label="Odpočet do dalšího vydání celkově a Stage Cast #1 je venku" id="countdownCard" style="margin-bottom:16px">
     <div class="flex" style="align-items:flex-start">
       <div>
-        <p class="small dim" style="font-weight:600" id="cdLabel">Odpočet do dalšího vydání</p>
+        <p class="small dim" style="font-weight:600" id="cdLabel">Odpočet do dalšího vydání celkově</p>
         <h2 style="font-size:24px;margin-top:2px" id="cdTitle">Vlog z Polska</h2>
         <p class="small dim mt2" id="cdDate">Vychází 5. 1. 2027 v 18:00</p>
         <p class="small dim mt2"><strong style="color:var(--text)">Stage Cast #1 je venku</strong> — Bestie Record: „Tour jsme začínali v anime baru“ vyšel 23. 12. 2026 v 18:00 na YouTube i Spotify.</p>
@@ -798,19 +798,20 @@ function pragueMidnight(dateStr){
   });
 });
 
-/* ---- Odpočet do dalšího vydání: Vlog z Polska 5. 1. 2027 v 18:00
-   (Europe/Prague), stejný okamžik jako odpočet na stránce Stage Castu.
+/* ---- Odpočet na hlavní stránce do dalšího vydání celkově (nejbližší
+   vydání vůbec): Vlog z Polska 5. 1. 2027 v 18:00 (Europe/Prague).
+   V části Stage Cast je zvlášť odpočet do dalšího dílu Stage Castu.
    Stage Cast #1 vyšel 23. 12. 2026 v 18:00 a je venku. ---- */
-var STAGE_CAST_NEXT={date:"2027-01-05",time:"18:00",status:"Čeká na zveřejnění"};
+var NEXT_RELEASE={date:"2027-01-05",time:"18:00",status:"Čeká na zveřejnění"};
 function renderCountdown(){
-  var dayStart=pragueMidnight(STAGE_CAST_NEXT.date);
+  var dayStart=pragueMidnight(NEXT_RELEASE.date);
   var target=dayStart+18*3600000, now=Date.now(), diff=target-now;
   var isToday=diff<=0&&now<dayStart+86400000, isOverdue=now>=dayStart+86400000;
-  document.getElementById("cdLabel").textContent=isToday?"Dnes vychází":(isOverdue?"Mělo vyjít":"Odpočet do dalšího vydání");
-  document.getElementById("cdStatus").textContent=STAGE_CAST_NEXT.status;
+  document.getElementById("cdLabel").textContent=isToday?"Dnes vychází":(isOverdue?"Mělo vyjít":"Odpočet do dalšího vydání celkově");
+  document.getElementById("cdStatus").textContent=NEXT_RELEASE.status;
   document.getElementById("cdDate").textContent=isOverdue
-    ? "Termín "+fmtDate(STAGE_CAST_NEXT.date)+" v "+STAGE_CAST_NEXT.time+" už uplynul."
-    : "Vychází "+fmtDate(STAGE_CAST_NEXT.date)+" v "+STAGE_CAST_NEXT.time;
+    ? "Termín "+fmtDate(NEXT_RELEASE.date)+" v "+NEXT_RELEASE.time+" už uplynul."
+    : "Vychází "+fmtDate(NEXT_RELEASE.date)+" v "+NEXT_RELEASE.time;
   var unitsEl=document.getElementById("cdUnits");
   document.getElementById("cdToday").hidden=!isToday;
   if(diff<=0){ unitsEl.hidden=true; return; }
@@ -1080,12 +1081,12 @@ window.bindSectionToggles();
     <p class="small dim mt2">Hosté, díly a BeamNG žebříček. Stav k 23. 12. 2026.</p>
   </header>
 
-  <section class="card holo mt6" aria-label="Stage Cast #1 je venku a odpočet do dalšího vydání">
+  <section class="card holo mt6" aria-label="Stage Cast #1 je venku a odpočet do dalšího dílu Stage Castu">
     <div class="flex">
       <h2>Bestie Record: „Tour jsme začínali v anime baru“ | rozhovor | Stage <span class="cast-purple">Cast</span> #1</h2>
       <span style="display:flex;flex-wrap:wrap;align-items:center;gap:8px">
         <span class="badge ok">je venku · vyšlo 23. 12. 2026 v 18:00</span>
-        <button type="button" class="toggle" data-toggle="scCountdownBody" data-label="odpočet do dalšího vydání" aria-expanded="true" aria-controls="scCountdownBody">Skrýt ▲</button>
+        <button type="button" class="toggle" data-toggle="scCountdownBody" data-label="odpočet do dalšího dílu Stage Castu" aria-expanded="true" aria-controls="scCountdownBody">Skrýt ▲</button>
       </span>
     </div>
     <div id="scCountdownBody">
@@ -1094,7 +1095,7 @@ window.bindSectionToggles();
           <a class="yt" href="https://youtu.be/OzCXUeMxrPQ" target="_blank" rel="noopener noreferrer">Pustit Stage Cast #1 na YouTube</a>
           <a class="sp" href="https://open.spotify.com/show/5Wgc2rWIEyeA2mlpzpUmYC" target="_blank" rel="noopener noreferrer">Poslechnout na Spotify</a>
         </div>
-    <p class="small dim mt4" id="countLabel">Další vydání: Vlog z Polska vychází v úterý 5. 1. 2027 v 18:00.</p>
+    <p class="small dim mt4" id="countLabel">Další díl: Stage Cast #2 s Randomem vychází v úterý 26. 1. 2027 v 18:00.</p>
     <div class="count tnum" aria-hidden="true">
       <div><b id="cd">–</b><span>dní</span></div>
       <div><b id="ch">–</b><span>hodin</span></div>
@@ -1269,10 +1270,11 @@ window.bindSectionToggles();
 (function(){
   "use strict";
 
-  /* Odpočet do dalšího vydání: Vlog z Polska 5. 1. 2027 18:00 v Praze
-     (CET = UTC+1, tedy 17:00 UTC) — stejný okamžik jako odpočet v Přehledu,
-     bez ohledu na časové pásmo návštěvníka. Stage Cast #1 je venku od 23. 12. 2026. */
-  var target = new Date(Date.UTC(2027, 0, 5, 17, 0, 0));
+  /* Odpočet do dalšího dílu Stage Castu: Stage Cast #2 s Randomem
+     26. 1. 2027 18:00 v Praze (CET = UTC+1, tedy 17:00 UTC), bez ohledu
+     na časové pásmo návštěvníka. Na hlavní stránce je zvlášť odpočet do
+     dalšího vydání celkově. Stage Cast #1 je venku od 23. 12. 2026. */
+  var target = new Date(Date.UTC(2027, 0, 26, 17, 0, 0));
   var cd=document.getElementById('cd'), ch=document.getElementById('ch'),
       cm=document.getElementById('cm'), cs=document.getElementById('cs'),
       label=document.getElementById('countLabel');
@@ -1281,7 +1283,7 @@ window.bindSectionToggles();
     var diff = target - new Date();
     if(diff<=0){
       cd.textContent='0'; ch.textContent='00'; cm.textContent='00'; cs.textContent='00';
-      label.textContent='Vlog z Polska už je venku. Mrkni na YouTube Hradeckej_.';
+      label.textContent='Stage Cast #2 už je venku.';
       return;
     }
     var s=Math.floor(diff/1000);
