@@ -231,6 +231,25 @@
   .reserve-list{margin-top:16px;display:grid;gap:8px}
   .reserve-list li{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;
     background:var(--surface-alt);border-radius:12px;padding:10px 14px;font-size:14px}
+  /* Levý sloupec vedle kalendáře: rezerva + pod ní karta cíle */
+  .calreserve-side{display:grid;gap:16px;align-content:start}
+  .goal-title{font-size:24px;font-weight:800;letter-spacing:-.01em;line-height:1.2;margin-top:2px}
+  .goal-months{margin-top:16px;display:grid;gap:8px}
+  .goal-months li{display:flex;align-items:center;justify-content:space-between;gap:12px;
+    background:var(--surface-alt);border-radius:12px;padding:10px 14px}
+  .goal-month{font-weight:700}
+  .goal-dots{display:flex;gap:10px}
+  .goal-dot{width:28px;height:28px;border-radius:999px;flex:none}
+  .goal-dot.done{background:linear-gradient(135deg,#ab53ff,var(--accent))}
+  .goal-dot.waiting{background:var(--good)}
+  .goal-dot.empty{background:transparent;border:2px solid #554e75}
+  .goal-legend{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:14px;
+    font-size:12px;font-weight:600;color:var(--dim)}
+  .goal-legend span{display:inline-flex;align-items:center;gap:6px}
+  .goal-legend i{width:12px;height:12px;border-radius:999px;flex:none}
+  .goal-legend i.done{background:linear-gradient(135deg,#ab53ff,var(--accent))}
+  .goal-legend i.waiting{background:var(--good)}
+  .goal-legend i.empty{background:transparent;border:2px solid #554e75}
   .cal-nav{display:flex;gap:6px}
   .cal-nav button{border:1px solid var(--border);background:var(--surface-alt);color:var(--text);
     border-radius:999px;padding:6px 14px;font-weight:700;cursor:pointer}
