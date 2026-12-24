@@ -237,30 +237,46 @@
      Karta cíle se roztáhne na zbytek výšky sloupce, aby její spodní
      hrana lícovala se spodní hranou kalendáře. */
   .calreserve-side{display:grid;gap:16px;align-content:start;grid-template-rows:auto 1fr;min-height:0}
-  #goalCard{display:flex;flex-direction:column;min-height:0}
-  #goalCard .goal-months{flex:1;grid-auto-rows:1fr}
-  #goalCard .goal-months li{min-height:48px}
-  .goal-title{font-size:24px;font-weight:800;letter-spacing:-.01em;line-height:1.2;margin-top:2px}
-  .goal-months{margin-top:16px;display:grid;gap:8px}
-  .goal-months li{display:flex;align-items:center;justify-content:space-between;gap:12px;
-    background:var(--surface-alt);border-radius:12px;padding:10px 14px}
-  .goal-month{font-weight:700}
-  .goal-dots{display:flex;align-items:center;gap:10px;flex:none}
-  .goal-dot{display:block;width:28px;height:28px;min-width:28px;max-width:28px;
-    min-height:28px;max-height:28px;aspect-ratio:1/1;border-radius:50%;
-    flex:0 0 28px;align-self:center;border:2px solid transparent}
+  /* Karta cíle podle náhledu (stav „todo“, ne „empty“ — ta třída
+     jinde na stránce znamená prázdný seznam a má velký padding): fialový rámeček, tmavě fialové pozadí,
+     4 sloupce měsíců (pilulka, název, dvě malá kulatá kolečka). */
+  #goalCard{display:flex;flex-direction:column;min-height:0;
+    background:linear-gradient(160deg,#2a1e4a,#211840);
+    border:2px solid var(--accent);border-radius:20px}
+  .goal-kicker{font-size:15px;font-weight:700;color:#c4b5fd}
+  .goal-title{font-size:28px;font-weight:800;letter-spacing:-.01em;line-height:1.18;margin-top:4px}
+  .goal-sub{margin-top:6px;font-size:15px;font-weight:600;color:#c4b5fd}
+  .goal-months{margin-top:18px;display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+  .goal-months li{text-align:center;min-width:0}
+  .goal-pill{display:block;height:14px;border-radius:999px;
+    background:#2e2450;border:1px solid #554e75}
+  .goal-pill.done{background:linear-gradient(90deg,#ab53ff,var(--accent));
+    border-color:var(--accent)}
+  .goal-month{display:block;margin-top:8px;font-size:14px;font-weight:600;color:#c9c2e0}
+  .goal-dots{display:flex;align-items:center;justify-content:center;gap:8px;
+    margin-top:10px;flex:none}
+  .goal-dot{display:block;width:18px;height:18px;min-width:18px;max-width:18px;
+    min-height:18px;max-height:18px;aspect-ratio:1/1;border-radius:50%;
+    flex:0 0 18px;align-self:center;border:2px solid transparent}
   .goal-dot.done{background:linear-gradient(135deg,#ab53ff,var(--accent))}
   .goal-dot.waiting{background:var(--good)}
-  .goal-dot.empty{background:transparent;border-color:#554e75}
-  .goal-legend{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:14px;
-    font-size:12px;font-weight:600;color:var(--dim)}
-  .goal-legend span{display:inline-flex;align-items:center;gap:6px}
+  .goal-dot.todo{background:transparent;border-color:#a78bfa}
+  .goal-legend{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;
+    margin-top:auto;padding-top:16px;
+    font-size:12px;font-weight:600;color:#c9c2e0}
+  .goal-legend span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
   .goal-legend i{display:block;width:12px;height:12px;min-width:12px;max-width:12px;
     min-height:12px;max-height:12px;aspect-ratio:1/1;border-radius:50%;
     flex:0 0 12px;align-self:center;border:2px solid transparent}
   .goal-legend i.done{background:linear-gradient(135deg,#ab53ff,var(--accent))}
   .goal-legend i.waiting{background:var(--good)}
-  .goal-legend i.empty{background:transparent;border-color:#554e75}
+  .goal-legend i.todo{background:transparent;border-color:#a78bfa}
+  .goal-foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;
+    margin-top:8px;font-size:15px;font-weight:800;color:#d6bcfa}
+  @media(max-width:480px){.goal-legend{font-size:11px;gap:4px 8px}
+    .goal-legend span{gap:4px}
+    .goal-legend i{width:10px;height:10px;min-width:10px;max-width:10px;
+      min-height:10px;max-height:10px;flex-basis:10px}}
   .cal-nav{display:flex;gap:6px}
   .cal-nav button{border:1px solid var(--border);background:var(--surface-alt);color:var(--text);
     border-radius:999px;padding:6px 14px;font-weight:700;cursor:pointer}
