@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hradeckej_ — odkazy</title>
-<!-- landing: bez snehu, ohnostroj v2, nahledy efektu ?effect=aurora|gradient|sakura (liquid-glass-glossy-v3) -->
+<!-- landing: sezonni temata podle data (seasonal-auto-v1), liquid-glass-glossy-v3, nahledy ?effect=fireworks|aurora|sakura|gradient|leaves -->
 <meta name="description" content="Stage Cast, videa a streamy. Všechny odkazy Hradeckej_ na jednom místě.">
 <meta property="og:title" content="Hradeckej_ — odkazy">
 <meta property="og:description" content="Stage Cast, videa a streamy. Všechny odkazy na jednom místě.">
@@ -194,10 +194,11 @@
   var forced = new URLSearchParams(location.search).get("effect");
   var effect;
   if (forced) effect = forced;
-  else if ((m===12 && d===31) || (m===1 && d===1)) effect = "fireworks";   // Silvestr
-  else if (m>=9 && m<=11) effect = "leaves";                                  // podzim
-  else if (m>=3 && m<=5) effect = "petals";                                   // jaro
-  else effect = "none";                                                       // zima i léto: čisté pozadí
+  else if ((m===12 && d===31) || (m===1 && d===1)) effect = "fireworks";   // Silvestr (má přednost)
+  else if (m===12 || m<=2) effect = "aurora";                                 // zima: polární záře
+  else if (m>=3 && m<=5) effect = "sakura";                                   // jaro: sakura
+  else if (m>=6 && m<=8) effect = "gradient";                                 // léto: gradient
+  else effect = "leaves";                                                     // podzim: listí
 
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var canvas = document.getElementById("fx"), ctx = canvas.getContext("2d");
