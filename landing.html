@@ -23,7 +23,7 @@
   *{box-sizing:border-box;margin:0;padding:0}
   html{color-scheme:dark}
   body{
-    min-height:100svh;
+    height:100svh;height:100dvh;
     font-family: system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
     color:var(--text);
     background:
@@ -36,18 +36,18 @@
     background-size: cover,auto,auto,auto,auto,auto;
     background-position: center;
     display:flex;align-items:center;justify-content:center;
-    padding:54px 16px 36px;
-    overflow-x:hidden;
+    padding:40px 14px 14px;
+    overflow:hidden;
   }
   /* Efekt (sníh / ohňostroj / listí / lístky) běží JEN v pozadí, za boxem */
   #fx{position:fixed;inset:0;z-index:0;pointer-events:none}
   .box{
     position:relative;z-index:1;
-    width:100%;max-width:430px;
+    width:100%;max-width:430px;height:100%;max-height:860px;display:flex;flex-direction:column;align-items:center;
     background:var(--glass);
     border:1px solid var(--glass-border);
     border-radius:34px;
-    padding:38px 22px 26px;
+    padding:20px 18px 16px;
     backdrop-filter: blur(18px) saturate(1.25);
     -webkit-backdrop-filter: blur(18px) saturate(1.25);
     box-shadow:0 24px 70px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.14);
@@ -58,16 +58,16 @@
     pointer-events:auto;touch-action:none;cursor:grab}
   .snowcap:active{cursor:grabbing}
   body.winter .snowcap{display:block}
-  .logo{width:118px;height:118px;border-radius:50%;object-fit:cover;
+  .logo{width:min(84px,11dvh);height:min(84px,11dvh);flex:0 0 auto;border-radius:50%;object-fit:cover;
     border:3px solid rgba(255,255,255,.85);
     box-shadow:0 10px 34px rgba(124,58,237,.55);background:#1b1638}
-  h1{font-size:2rem;font-weight:800;letter-spacing:.2px;margin-top:16px}
+  h1{font-size:1.6rem;font-weight:800;letter-spacing:.2px;margin-top:8px;line-height:1.1}
   .sub{color:#ddd6fe;margin-top:6px;font-size:1rem}
-  .links{display:flex;flex-direction:column;gap:13px;margin-top:28px;text-align:left}
+  .links{display:flex;flex-direction:column;gap:8px;margin-top:14px;text-align:left;width:100%;flex:1 1 auto;min-height:0}
   .btn{
     --c:#7c3aed;
     display:flex;align-items:center;gap:15px;
-    padding:13px 16px;border-radius:20px;text-decoration:none;color:var(--text);
+    padding:6px 14px;border-radius:18px;flex:1 1 0;min-height:0;text-decoration:none;color:var(--text);
     background:rgba(12,10,26,.62);
     border:2px solid var(--c);
     box-shadow:0 6px 22px rgba(0,0,0,.35), 0 0 0 rgba(0,0,0,0);
@@ -76,10 +76,10 @@
   .btn:hover,.btn:focus-visible{transform:translateY(-2px);background:rgba(20,16,42,.78);
     box-shadow:0 12px 28px rgba(0,0,0,.45),0 0 22px color-mix(in srgb,var(--c) 55%,transparent)}
   .btn:active{transform:translateY(0) scale(.99)}
-  .icon{flex:0 0 52px;width:52px;height:52px;min-width:52px;max-width:52px;overflow:hidden;border-radius:50%;display:grid;place-items:center;background:var(--c)}
-  .icon svg{width:30px;height:30px;display:block}
-  .btn .t{font-size:1.16rem;font-weight:750;line-height:1.15}
-  .btn .s{color:var(--muted);font-size:.92rem;margin-top:2px}
+  .icon{flex:0 0 44px;width:44px;height:44px;min-width:44px;max-width:44px;overflow:hidden;border-radius:50%;display:grid;place-items:center;background:var(--c)}
+  .icon svg{width:26px;height:26px;display:block}
+  .btn .t{font-size:1.05rem;font-weight:750;line-height:1.15}
+  .btn .s{color:var(--muted);font-size:.84rem;margin-top:2px}
   .btn .chev{margin-left:auto;color:var(--c);font-size:1.7rem;font-weight:700;line-height:1}
   .yt{--c:#ff0033}.cast{--c:#8b5cf6}.ig{--c:#e1306c}.tt{--c:#00c2cb}.kick{--c:#53fc18}.kofi{--c:#13c3ff}
   .ig .icon{background:linear-gradient(45deg,#f9ce34,#ee2a7b 55%,#6228d7)}
@@ -88,17 +88,17 @@
   .kick .icon{background:#000;border:2px solid #53fc18;border-radius:16px}
   .kofi .icon{background:linear-gradient(135deg,#13c3ff,#29abe0)}
   .cast .icon{background:#1ed760}
-  .cast .icon svg{width:52px;height:52px;flex:0 0 52px}
+  .cast .icon svg{width:44px;height:44px;flex:0 0 44px}
   .continue{
-    display:block;margin-top:24px;padding:16px 18px;border-radius:999px;
+    display:block;width:100%;margin-top:12px;padding:13px 18px;flex:0 0 auto;border-radius:999px;
     background:#fff;color:#1e1b37;text-decoration:none;
-    font-size:1.12rem;font-weight:800;
+    font-size:1.05rem;font-weight:800;
     box-shadow:0 12px 30px rgba(255,255,255,.18);
     transition:transform .16s ease, box-shadow .16s ease;
   }
   .continue:hover,.continue:focus-visible{transform:translateY(-2px);box-shadow:0 16px 36px rgba(255,255,255,.26)}
   .note{margin-top:12px;color:rgba(203,213,225,.75);font-size:.82rem}
-  @media (min-width:760px){ .box{max-width:460px;padding:44px 30px 30px} }
+  @media (min-width:760px){ .box{max-width:460px;padding:24px 26px 18px} }
   @media (prefers-reduced-motion: reduce){
     .btn,.continue{transition:none}
     .btn:hover,.continue:hover{transform:none}
