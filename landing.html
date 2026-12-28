@@ -197,8 +197,8 @@
   else if ((m===12 && d===31) || (m===1 && d===1)) effect = "fireworks";   // Silvestr (má přednost)
   else if (m===12 || m<=2) effect = "aurora";                                 // zima: polární záře
   else if (m>=3 && m<=5) effect = "sakura";                                   // jaro: sakura
-  else if (m>=6 && m<=8) effect = "gradient";                                 // léto: gradient
-  else effect = "leaves";                                                     // podzim: listí
+  else if (m>=9 && m<=11) effect = "leaves";                                  // podzim: listí
+  else effect = "none";                                                       // léto: čisté glossy pozadí
 
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var canvas = document.getElementById("fx"), ctx = canvas.getContext("2d");
