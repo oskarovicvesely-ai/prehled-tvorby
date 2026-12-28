@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hradeckej_ — odkazy</title>
-<!-- landing: bez snehu, ohnostroj v2 (fireworks-v2-nosnow) -->
+<!-- landing: bez snehu, ohnostroj v2, nahledy efektu ?effect=aurora|gradient|sakura (effects-preview-v1) -->
 <meta name="description" content="Stage Cast, videa a streamy. Všechny odkazy Hradeckej_ na jednom místě.">
 <meta property="og:title" content="Hradeckej_ — odkazy">
 <meta property="og:description" content="Stage Cast, videa a streamy. Všechny odkazy na jednom místě.">
@@ -55,6 +55,18 @@
     text-align:center;
   }
   body.fireworks .box{background:rgba(16,13,32,.34);backdrop-filter:blur(9px) saturate(1.3);-webkit-backdrop-filter:blur(9px) saturate(1.3)}
+  body.aurora,body.gradient,body.sakura{background-attachment:fixed}
+  body.aurora{background:
+      radial-gradient(620px 420px at 15% 0%, rgba(30,27,75,.65), transparent 65%),
+      radial-gradient(560px 420px at 88% 22%, rgba(12,42,67,.55), transparent 65%),
+      linear-gradient(170deg,#070b1e 0%,#05060f 55%,#0a0718 100%)}
+  body.sakura{background:
+      radial-gradient(620px 420px at 12% 0%, rgba(157,23,77,.42), transparent 65%),
+      radial-gradient(560px 420px at 90% 18%, rgba(124,58,237,.40), transparent 65%),
+      radial-gradient(640px 460px at 18% 95%, rgba(112,26,117,.42), transparent 65%),
+      linear-gradient(165deg,#1b0f24 0%,#0d0a1a 55%,#140a20 100%)}
+  body.aurora .box,body.gradient .box{background:rgba(16,13,32,.34);backdrop-filter:blur(9px) saturate(1.3);-webkit-backdrop-filter:blur(9px) saturate(1.3)}
+  body.sakura .box{background:rgba(20,12,28,.22);backdrop-filter:blur(1.2px) saturate(1.25);-webkit-backdrop-filter:blur(1.2px) saturate(1.25)}
   .logo{width:min(84px,11dvh);height:min(84px,11dvh);flex:0 0 auto;border-radius:50%;object-fit:cover;
     border:3px solid rgba(255,255,255,.85);
     box-shadow:0 10px 34px rgba(124,58,237,.55);background:#1b1638}
@@ -154,7 +166,7 @@
 (function(){
   "use strict";
   var now = new Date(), m = now.getMonth()+1, d = now.getDate();
-  // Ruční přepnutí pro náhled/test: ?effect=fireworks|leaves|petals|none
+  // Ruční přepnutí pro náhled/test: ?effect=fireworks|aurora|gradient|sakura|leaves|petals|none
   var forced = new URLSearchParams(location.search).get("effect");
   var effect;
   if (forced) effect = forced;
@@ -174,7 +186,7 @@
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
   resize(); addEventListener("resize", resize);
-  if (effect === "fireworks") document.body.classList.add("fireworks");
+  if (["fireworks","aurora","gradient","sakura"].indexOf(effect) >= 0) document.body.classList.add(effect);
   if (reduced || effect === "none") return;
 
   var rnd = function(a, b){ return a + Math.random() * (b - a); };
@@ -341,7 +353,242 @@
     raf = requestAnimationFrame(tickFireworks);
   }
 
-  if (effect === "fireworks"){
+
+  /* ---------- jemne hvezdy + polarni zare (zima po Silvestru) ---------- */
+  var stars = [];
+  for (var si = 0; si < 260; si++)
+    stars.push({x: Math.random(), y: Math.random(), r: .5 + Math.random()*1.6,
+                ph: Math.random()*6.28, sp: .4 + Math.random()*1.1,
+                warm: Math.random() < .18});
+  function auroraBand(t, baseY, amp, thick, colTop, colBot, phase, speed){
+    // jeden zaves polarni zare: horni hrana vlnita, dolu se rozplyva
+    var grad = ctx.createLinearGradient(0, baseY - amp - thick*.2, 0, baseY + thick);
+    grad.addColorStop(0, colTop);
+    grad.addColorStop(1, colBot);
+    ctx.fillStyle = grad;
+    ctx.beginPath();
+    var step = Math.max(14, W/36);
+    for (var x = -step; x <= W + step; x += step){
+      var u = x / W;
+      var y = baseY
+        + Math.sin(u*5.1 + t*speed + phase) * amp
+        + Math.sin(u*11.3 - t*speed*1.7 + phase*2.1) * amp*.38
+        + Math.sin(u*2.2 + t*speed*.45) * amp*.7;
+      if (x === -step) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    }
+    for (var x2 = W + step; x2 >= -step; x2 -= step){
+      var u2 = x2 / W;
+      var y2 = baseY + thick
+        + Math.sin(u2*5.1 + t*speed + phase) * amp
+        + Math.sin(u2*11.3 - t*speed*1.7 + phase*2.1) * amp*.38
+        + Math.sin(u2*2.2 + t*speed*.45) * amp*.7;
+      ctx.lineTo(x2, y2);
+    }
+    ctx.closePath(); ctx.fill();
+  }
+  function tickAurora(t){
+    ctx.clearRect(0, 0, W, H);
+    var ts = t / 1000;
+    // hvezdy s jemnym blikanim, nahore hustejsi viditelnost
+    for (var i = 0; i < stars.length; i++){
+      var s = stars[i];
+      var tw = .45 + .55 * (0.5 + 0.5*Math.sin(ts*s.sp*2 + s.ph));
+      var fade = 1 - s.y*.45;
+      ctx.globalAlpha = tw * fade * .95;
+      ctx.fillStyle = s.warm ? "#ffe9c9" : "#eaf2ff";
+      ctx.beginPath(); ctx.arc(s.x*W, s.y*H, s.r, 0, 6.283); ctx.fill();
+      if (s.r > 1.55){ // par vetsich hvezd ma jemnou zaru
+        ctx.globalAlpha = tw * fade * .22;
+        ctx.beginPath(); ctx.arc(s.x*W, s.y*H, s.r*3.4, 0, 6.283); ctx.fill();
+      }
+    }
+    ctx.globalAlpha = 1;
+    ctx.globalCompositeOperation = "lighter";
+    // tri vrstvy zare: zelena hlavni, tyrkysova a fialovy okraj
+    auroraBand(ts, H*.08, H*.04, H*.42, "rgba(52,255,170,.55)", "rgba(52,255,170,0)", 0, .16);
+    auroraBand(ts, H*.20, H*.05, H*.44, "rgba(45,212,191,.38)", "rgba(45,212,191,0)", 2.4, .11);
+    auroraBand(ts, H*.02, H*.03, H*.28, "rgba(167,139,250,.42)", "rgba(124,58,237,0)", 4.6, .20);
+    // svisle paprsky v zari (jemne, pomalu se posouvaji)
+    for (var r = 0; r < 26; r++){
+      var u = r / 25;
+      var rx = u*W + Math.sin(ts*.14 + r*1.7)*14;
+      var topY = H*.07 + Math.sin(u*5.1 + ts*.16)*H*.035;
+      var len = H*(.24 + .14*(0.5+0.5*Math.sin(ts*.23 + r*2.3)));
+      var rg = ctx.createLinearGradient(0, topY, 0, topY + len);
+      rg.addColorStop(0, "rgba(140,255,205,.18)");
+      rg.addColorStop(1, "rgba(140,255,205,0)");
+      ctx.fillStyle = rg;
+      ctx.fillRect(rx, topY, 5 + 4*Math.sin(r*3.1), len);
+    }
+    ctx.globalCompositeOperation = "source-over";
+    raf = requestAnimationFrame(tickAurora);
+  }
+
+
+  /* ---------- vlnici se gradient v barvach loga (fialovo-modra) ---------- */
+  var blobs = [
+    {c:"124,58,237",  r:.85, sx:.16, sy:.10, ax:.20, ay:.10, sp:.11, ph:0},    // fialova
+    {c:"37,99,235",   r:.80, sx:.88, sy:.26, ax:.16, ay:.14, sp:.09, ph:2.1},  // modra
+    {c:"168,85,247",  r:.72, sx:.20, sy:.92, ax:.22, ay:.09, sp:.13, ph:4.2},  // svetle fialova
+    {c:"29,78,216",   r:.78, sx:.90, sy:.96, ax:.18, ay:.12, sp:.10, ph:1.3},  // tmave modra
+    {c:"217,70,239",  r:.52, sx:.55, sy:.52, ax:.28, ay:.20, sp:.07, ph:5.4}   // magenta akcent uprostred
+  ];
+  function tickGradient(t){
+    ctx.clearRect(0, 0, W, H);
+    var ts = t / 1000;
+    ctx.globalCompositeOperation = "lighter";
+    for (var i = 0; i < blobs.length; i++){
+      var b = blobs[i];
+      var x = (b.sx + Math.sin(ts*b.sp + b.ph) * b.ax) * W;
+      var y = (b.sy + Math.cos(ts*b.sp*.83 + b.ph*1.7) * b.ay) * H;
+      var rad = b.r * Math.max(W, H) * (0.92 + 0.10*Math.sin(ts*b.sp*1.4 + b.ph));
+      var g = ctx.createRadialGradient(x, y, 0, x, y, rad);
+      g.addColorStop(0, "rgba(" + b.c + ",.50)");
+      g.addColorStop(.55, "rgba(" + b.c + ",.20)");
+      g.addColorStop(1, "rgba(" + b.c + ",0)");
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, W, H);
+    }
+    // jemne vlnite pruhy pres gradient, pomaly pohyb do strany
+    for (var w = 0; w < 3; w++){
+      ctx.beginPath();
+      var baseY = H * (.28 + w*.24);
+      var amp = H * .045;
+      var step = Math.max(16, W/30);
+      for (var x2 = -step; x2 <= W + step; x2 += step){
+        var u = x2 / W;
+        var y2 = baseY
+          + Math.sin(u*4.4 + ts*.22 + w*2.2) * amp
+          + Math.sin(u*9.1 - ts*.15 + w) * amp*.35;
+        if (x2 === -step) ctx.moveTo(x2, y2); else ctx.lineTo(x2, y2);
+      }
+      ctx.strokeStyle = w === 1 ? "rgba(147,197,253,.13)" : "rgba(196,181,253,.12)";
+      ctx.lineWidth = H * .055;
+      ctx.lineCap = "round";
+      ctx.stroke();
+    }
+    ctx.globalCompositeOperation = "source-over";
+    raf = requestAnimationFrame(tickGradient);
+  }
+
+
+  /* ---------- sakura (kvetouci vetev) + padajici listky (jaro) ---------- */
+  var branchCanvas = document.createElement("canvas");
+  var petalParts = [];
+  function blossom(bctx, x, y, r, rot, shade){
+    // jeden kvet: 5 okvetnich listku + svetly stred
+    var cols = ["#f9a8d4", "#f472b6", "#fbcfe8", "#fda4af"];
+    bctx.save(); bctx.translate(x, y); bctx.rotate(rot);
+    for (var i = 0; i < 5; i++){
+      bctx.save(); bctx.rotate(i * 1.2566);
+      bctx.fillStyle = cols[(shade + i) % 4];
+      bctx.globalAlpha = .92;
+      bctx.beginPath();
+      bctx.ellipse(0, -r*.62, r*.46, r*.68, 0, 0, 6.283);
+      bctx.fill(); bctx.restore();
+    }
+    bctx.globalAlpha = 1;
+    bctx.fillStyle = "#fff1f2";
+    bctx.beginPath(); bctx.arc(0, 0, r*.30, 0, 6.283); bctx.fill();
+    bctx.fillStyle = "#f59e0b";
+    bctx.beginPath(); bctx.arc(0, 0, r*.13, 0, 6.283); bctx.fill();
+    bctx.restore();
+  }
+  function drawBranch(bctx, x, y, angle, len, width, depth, seed){
+    // rekurzivni vetev; deterministicky pseudo-random podle seedu
+    var rndS = function(n){ var v = Math.sin(seed*127.1 + n*311.7) * 43758.5453; return v - Math.floor(v); };
+    var segs = 5, cx = x, cy = y, a = angle;
+    bctx.strokeStyle = "#2a1a22"; bctx.lineCap = "round";
+    for (var i = 0; i < segs; i++){
+      var nx = cx + Math.cos(a) * (len/segs);
+      var ny = cy + Math.sin(a) * (len/segs);
+      bctx.lineWidth = Math.max(1, width * (1 - i/segs*.55));
+      bctx.beginPath(); bctx.moveTo(cx, cy); bctx.lineTo(nx, ny); bctx.stroke();
+      cx = nx; cy = ny;
+      a += (rndS(i) - .5) * .34;
+      // kvety podel vetve, hustsi ke konci
+      var nBl = depth >= 2 ? 3 : 2;
+      for (var b = 0; b < nBl; b++){
+        if (rndS(i*10+b) < .25) continue;
+        var bx = cx + (rndS(i*20+b)-.5) * 34;
+        var by = cy + (rndS(i*30+b)-.5) * 30;
+        blossom(bctx, bx, by, 9 + rndS(i*40+b)*11, rndS(i*50+b)*6.28, (i+b)%4);
+      }
+    }
+    if (depth <= 0){
+      for (var e = 0; e < 5; e++)
+        blossom(bctx, cx + (rndS(e*7)-.5)*40, cy + (rndS(e*11)-.5)*36,
+                10 + rndS(e*13)*11, rndS(e*17)*6.28, e%4);
+      return;
+    }
+    drawBranch(bctx, cx, cy, a - .38 - rndS(1)*.3, len*.68, width*.62, depth-1, seed+3);
+    drawBranch(bctx, cx, cy, a + .30 + rndS(2)*.34, len*.62, width*.58, depth-1, seed+7);
+    if (depth >= 2) drawBranch(bctx, cx, cy, a + (rndS(3)-.5)*.3, len*.55, width*.5, depth-1, seed+13);
+  }
+  function renderBranches(){
+    var dpr = Math.min(window.devicePixelRatio || 1, 1.6);
+    branchCanvas.width = W * dpr; branchCanvas.height = H * dpr;
+    var bctx = branchCanvas.getContext("2d");
+    bctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    bctx.clearRect(0, 0, W, H);
+    // hlavni vetev z leveho horniho rohu, mensi z praveho
+    drawBranch(bctx, -W*.08, H*.01, .48, W*.78, 17, 3, 5);
+    drawBranch(bctx, W*1.06, H*.005, Math.PI - .62, W*.58, 13, 3, 23);
+    // par volnych kvetu u horni hrany
+    for (var i = 0; i < 14; i++){
+      var fx = (Math.sin(i*91.7)*.5+.5) * W;
+      var fy = (Math.sin(i*47.3)*.5+.5) * H*.16;
+      blossom(bctx, fx, fy, 8 + (i%4)*3, i*1.3, i%4);
+    }
+  }
+  if (effect === "sakura"){ renderBranches(); addEventListener("resize", renderBranches); }
+  function spawnPetal(fromTop){
+    // listky padaji hlavne z oblasti vetvi nahore
+    var fromLeft = Math.random() < .62;
+    petalParts.push({
+      x: fromLeft ? Math.random()*W*.75 : W*.35 + Math.random()*W*.7,
+      y: fromTop ? Math.random()*-H*.25 : Math.random()*H,
+      r: 6 + Math.random()*6.5,
+      s: .55 + Math.random()*1.0,
+      ph: Math.random()*6.28, sw: .8 + Math.random()*1.5,
+      rot: Math.random()*6.28, vr: (Math.random()-.5)*.045,
+      flip: Math.random()*6.28, vf: .02 + Math.random()*.035,
+      col: ["#f9a8d4","#fbcfe8","#f472b6","#fff1f2"][Math.floor(Math.random()*4)]
+    });
+  }
+  for (var pi = 0; pi < 75; pi++) spawnPetal(false);
+  function tickSakura(t){
+    ctx.clearRect(0, 0, W, H);
+    ctx.drawImage(branchCanvas, 0, 0, W, H);
+    if (petalParts.length < 90) spawnPetal(true);
+    var wind = Math.sin(t/6000)*.5 + Math.sin(t/1900)*.2;
+    petalParts = petalParts.filter(function(p){
+      p.y += p.s;
+      p.x += Math.sin(t/780 + p.ph)*p.sw*.55 + wind*.45;
+      p.rot += p.vr; p.flip += p.vf;
+      if (p.y > H + 16 || p.x < -24 || p.x > W + 24) return false;
+      // okvetni listek: elipsa s preklapenim (flip meni sirku)
+      ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot);
+      ctx.globalAlpha = .95;
+      ctx.fillStyle = p.col;
+      ctx.beginPath();
+      ctx.ellipse(0, 0, Math.max(1.2, p.r*.55*Math.abs(Math.cos(p.flip))), p.r, 0, 0, 6.283);
+      ctx.fill();
+      ctx.restore();
+      return true;
+    });
+    ctx.globalAlpha = 1;
+    raf = requestAnimationFrame(tickSakura);
+  }
+
+
+  if (effect === "aurora"){
+    raf = requestAnimationFrame(tickAurora);
+  } else if (effect === "gradient"){
+    raf = requestAnimationFrame(tickGradient);
+  } else if (effect === "sakura"){
+    raf = requestAnimationFrame(tickSakura);
+  } else if (effect === "fireworks"){
     for (var i = 0; i < 5; i++) (function(i){
       setTimeout(function(){ launch(W * (.15 + i * .18)); }, i * 220);
     })(i);
@@ -352,7 +599,7 @@
   }
   document.addEventListener("visibilitychange", function(){
     if (document.hidden) cancelAnimationFrame(raf);
-    else raf = requestAnimationFrame(effect === "fireworks" ? tickFireworks : tickLeaves);
+    else raf = requestAnimationFrame(effect === "fireworks" ? tickFireworks : effect === "aurora" ? tickAurora : effect === "gradient" ? tickGradient : effect === "sakura" ? tickSakura : tickLeaves);
   });
 })();
 </script>
