@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hradeckej_ — odkazy</title>
-<!-- landing: sezonni temata podle data (seasonal-auto-v1), liquid-glass-glossy-v3, citelny horni text (readable-top-v1), nahledy ?effect=fireworks|aurora|sakura|gradient|leaves -->
+<!-- landing: sezonni temata podle data (seasonal-auto-v1), liquid-glass-glossy-v3, citelny horni text (readable-top-v1), polarni zare stejna jako na /web (aurora-match-web-v1), nahledy ?effect=fireworks|aurora|sakura|gradient|leaves -->
 <meta name="description" content="Stage Cast, videa a streamy. Všechny odkazy Hradeckej_ na jednom místě.">
 <meta property="og:title" content="Hradeckej_ — odkazy">
 <meta property="og:description" content="Stage Cast, videa a streamy. Všechny odkazy na jednom místě.">
@@ -58,10 +58,36 @@
   }
   body.fireworks .box{background:linear-gradient(165deg,rgba(255,255,255,.12),rgba(16,13,32,.28) 55%,rgba(255,255,255,.04));backdrop-filter:blur(9px) saturate(1.5) brightness(1.06);-webkit-backdrop-filter:blur(9px) saturate(1.5) brightness(1.06)}
   body.aurora,body.gradient,body.sakura{background-attachment:fixed}
+  /* aurora-match-web-v1: pozadi a zare presne jako na /web (liquid-glass-web-v2) */
   body.aurora{background:
-      radial-gradient(620px 420px at 15% 0%, rgba(30,27,75,.65), transparent 65%),
-      radial-gradient(560px 420px at 88% 22%, rgba(12,42,67,.55), transparent 65%),
-      linear-gradient(170deg,#070b1e 0%,#05060f 55%,#0a0718 100%)}
+      radial-gradient(1100px 600px at 85% -10%, rgba(139,92,246,.35), transparent 60%),
+      radial-gradient(900px 550px at -10% 25%, rgba(45,212,191,.20), transparent 60%),
+      radial-gradient(800px 600px at 50% 115%, rgba(59,130,246,.22), transparent 60%),
+      linear-gradient(180deg,#0a0b1e 0%,#070812 55%,#05060f 100%)}
+  .lg-bg{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+  .lg-aurora{position:absolute;inset:-25% -15% auto -15%;height:68vh;filter:blur(42px);
+    opacity:0;transition:opacity 1.2s ease;will-change:transform;
+    background:
+      radial-gradient(42% 92% at 22% 42%, rgba(52,255,190,.50), transparent 70%),
+      radial-gradient(38% 92% at 52% 30%, rgba(86,204,242,.44), transparent 70%),
+      radial-gradient(42% 92% at 82% 46%, rgba(167,139,250,.52), transparent 70%);
+    animation:lg-aurora-move 17s ease-in-out infinite alternate}
+  .lg-aurora.b{inset:-30% -20% auto -5%;height:56vh;filter:blur(58px);
+    background:
+      radial-gradient(36% 90% at 34% 40%, rgba(45,255,170,.40), transparent 70%),
+      radial-gradient(34% 90% at 66% 34%, rgba(192,132,252,.42), transparent 70%),
+      radial-gradient(30% 90% at 90% 48%, rgba(56,189,248,.36), transparent 70%);
+    animation:lg-aurora-move2 26s ease-in-out infinite alternate}
+  body.aurora .lg-aurora{opacity:.95}
+  body.aurora .lg-aurora.b{opacity:.8}
+  @keyframes lg-aurora-move{
+    0%{transform:translateX(-4%) translateY(0) skewX(-7deg) scaleY(.9) rotate(-1.5deg)}
+    50%{transform:translateX(1%) translateY(3.5vh) skewX(2deg) scaleY(1.06) rotate(.5deg)}
+    100%{transform:translateX(4.5%) translateY(-1vh) skewX(6deg) scaleY(1.12) rotate(1.8deg)}}
+  @keyframes lg-aurora-move2{
+    0%{transform:translateX(4%) translateY(2vh) skewX(5deg) scaleY(1.1)}
+    50%{transform:translateX(-1%) translateY(-2vh) skewX(-2deg) scaleY(.94)}
+    100%{transform:translateX(-5%) translateY(3vh) skewX(-7deg) scaleY(1.04)}}
   body.sakura{background:
       radial-gradient(620px 420px at 12% 0%, rgba(157,23,77,.42), transparent 65%),
       radial-gradient(560px 420px at 90% 18%, rgba(124,58,237,.40), transparent 65%),
@@ -144,12 +170,14 @@
   .note{margin-top:12px;color:rgba(203,213,225,.75);font-size:.82rem}
   @media (min-width:760px){ .box{max-width:460px;padding:24px 26px 18px} }
   @media (prefers-reduced-motion: reduce){
+    .lg-aurora{animation:none}
     .btn,.continue{transition:none}
     .btn:hover,.continue:hover{transform:none}
   }
 </style>
 </head>
 <body>
+<div class="lg-bg" aria-hidden="true"><div class="lg-aurora"></div><div class="lg-aurora b"></div></div>
 <canvas id="fx" aria-hidden="true"></canvas>
 
 <main class="box">
@@ -390,128 +418,23 @@
   }
 
 
-  /* ---------- hvezdy + polarni zare v2 (jasna, ziva, paprsky, padajici hvezda) ---------- */
-  var stars = [];
-  for (var si = 0; si < 320; si++)
-    stars.push({x: Math.random(), y: Math.random(), r: .5 + Math.random()*1.8,
-                ph: Math.random()*6.28, sp: .4 + Math.random()*1.4,
-                warm: Math.random() < .16, cross: Math.random() < .05});
-  var meteor = null, nextMeteor = 2600;
-  function auroraEdge(u, t, baseY, amp, phase, speed){
-    // dolni (nejjasnejsi) hrana zavesu: nekolik vln pres sebe, znatelny pohyb
-    return baseY
-      + Math.sin(u*4.6 + t*speed + phase) * amp
-      + Math.sin(u*9.7 - t*speed*1.55 + phase*2.1) * amp*.42
-      + Math.sin(u*2.1 + t*speed*.5 + phase*.7) * amp*.85
-      + Math.sin(u*17.0 + t*speed*2.3) * amp*.16;
-  }
-  function auroraCurtain(t, baseY, amp, thick, phase, speed, strength, hueShift){
-    // zaves: nahore pruhledny fialovy, pres tyrkysovou az po jasne zelenou dolni hranu
-    var step = Math.max(10, W/44);
-    var top = [], bot = [];
-    for (var x = -step; x <= W + step; x += step){
-      var u = x / W;
-      var yb = auroraEdge(u, t, baseY, amp, phase, speed);
-      var th = thick * (0.72 + 0.38*Math.sin(u*3.4 - t*speed*.8 + phase));
-      bot.push([x, yb]); top.push([x, yb - th]);
-    }
-    var grad = ctx.createLinearGradient(0, baseY - thick, 0, baseY + amp);
-    grad.addColorStop(0,   "hsla(" + (272+hueShift) + ",95%,68%," + (.30*strength) + ")");
-    grad.addColorStop(.34, "hsla(" + (190+hueShift) + ",100%,62%," + (.38*strength) + ")");
-    grad.addColorStop(.68, "hsla(" + (152+hueShift) + ",100%,58%," + (.62*strength) + ")");
-    grad.addColorStop(.92, "hsla(" + (140+hueShift) + ",100%,66%," + (.95*strength) + ")");
-    grad.addColorStop(1,   "hsla(" + (140+hueShift) + ",100%,72%,0)");
-    ctx.fillStyle = grad;
-    ctx.beginPath();
-    ctx.moveTo(top[0][0], top[0][1]);
-    for (var i = 1; i < top.length; i++) ctx.lineTo(top[i][0], top[i][1]);
-    for (var j = bot.length-1; j >= 0; j--) ctx.lineTo(bot[j][0], bot[j][1]);
-    ctx.closePath(); ctx.fill();
-    // svisle paprsky podel zavesu, jas se v case meni (shimmer)
-    for (var r = 0; r < 64; r++){
-      var u2 = r / 63;
-      var rx = u2 * W;
-      var yb2 = auroraEdge(u2, t, baseY, amp, phase, speed);
-      var len = thick * (0.55 + 0.5*(0.5+0.5*Math.sin(r*2.39 + t*.9 + phase)));
-      var a = strength * (0.10 + 0.30*Math.pow(0.5+0.5*Math.sin(r*1.71 - t*1.35 + phase*2), 2));
-      var rg = ctx.createLinearGradient(0, yb2 - len, 0, yb2);
-      rg.addColorStop(0, "hsla(" + (185+hueShift) + ",100%,70%,0)");
-      rg.addColorStop(.75, "hsla(" + (152+hueShift) + ",100%,68%," + a + ")");
-      rg.addColorStop(1, "hsla(" + (140+hueShift) + ",100%,78%," + (a*1.5) + ")");
-      ctx.fillStyle = rg;
-      ctx.fillRect(rx - 2.5, yb2 - len, 5, len);
-    }
-    // zariva dolni hrana
-    ctx.beginPath();
-    ctx.moveTo(bot[0][0], bot[0][1]);
-    for (var k = 1; k < bot.length; k++) ctx.lineTo(bot[k][0], bot[k][1]);
-    ctx.strokeStyle = "hsla(" + (142+hueShift) + ",100%,76%," + (.85*strength) + ")";
-    ctx.lineWidth = 2.4; ctx.lineJoin = "round";
-    ctx.shadowColor = "hsla(150,100%,62%,.9)"; ctx.shadowBlur = 18;
-    ctx.stroke(); ctx.shadowBlur = 0;
-  }
+  /* ---------- polarni zare: vrstvy v CSS jako na /web, tady jen hvezdy (aurora-match-web-v1) ---------- */
+  var auroraStars = null;
   function tickAurora(t){
     ctx.clearRect(0, 0, W, H);
-    var ts = t / 1000;
-    // hvezdy: jasnejsi, vetsi maji zaru a krizovy odlesk
-    for (var i = 0; i < stars.length; i++){
-      var s = stars[i];
-      var tw = .5 + .5*Math.sin(ts*s.sp*2.2 + s.ph);
-      var fade = 1 - s.y*.38;
-      ctx.globalAlpha = (.35 + .65*tw) * fade;
-      ctx.fillStyle = s.warm ? "#ffe9c9" : "#eef4ff";
-      ctx.beginPath(); ctx.arc(s.x*W, s.y*H, s.r, 0, 6.283); ctx.fill();
-      if (s.r > 1.5){
-        ctx.globalAlpha = tw * fade * .30;
-        ctx.beginPath(); ctx.arc(s.x*W, s.y*H, s.r*3.6, 0, 6.283); ctx.fill();
-      }
-      if (s.cross){
-        ctx.globalAlpha = tw * fade * .55;
-        ctx.strokeStyle = "#dbeafe"; ctx.lineWidth = 1;
-        var cx = s.x*W, cy = s.y*H, L = s.r*7*(0.6+0.4*tw);
-        ctx.beginPath();
-        ctx.moveTo(cx-L, cy); ctx.lineTo(cx+L, cy);
-        ctx.moveTo(cx, cy-L); ctx.lineTo(cx, cy+L);
-        ctx.stroke();
-      }
+    if (!auroraStars || auroraStars.w !== W || auroraStars.h !== H){
+      var n = Math.min(150, Math.floor(W/9)), list = [];
+      for (var i = 0; i < n; i++)
+        list.push({x:rnd(0,W), y:rnd(0,H), r:rnd(.6,1.9), p:rnd(0,6.28), s:rnd(.4,1.4)});
+      auroraStars = {w:W, h:H, list:list};
+    }
+    for (var j = 0; j < auroraStars.list.length; j++){
+      var pt = auroraStars.list[j];
+      var a = .35 + .65*Math.abs(Math.sin(t*.0006*pt.s + pt.p));
+      ctx.globalAlpha = a*.85; ctx.fillStyle = "#eaf2ff";
+      ctx.beginPath(); ctx.arc(pt.x, pt.y, pt.r, 0, 6.29); ctx.fill();
     }
     ctx.globalAlpha = 1;
-    ctx.globalCompositeOperation = "lighter";
-    // tri zavesy v ruznych vyskach, barva pomalu dycha zeleny<->tyrkysova
-    var hueShift = Math.sin(ts*.13) * 16;
-    var pulse = .86 + .14*Math.sin(ts*.42);
-    auroraCurtain(ts, H*.34, H*.045, H*.40, 4.6, .30, .55*pulse, hueShift + 26); // fialovo-tyrkysovy vzadu
-    auroraCurtain(ts, H*.46, H*.055, H*.46, 2.4, .24, .78*pulse, hueShift + 8);  // tyrkysovy
-    auroraCurtain(ts, H*.58, H*.060, H*.50, 0,   .34, 1.0*pulse, hueShift);      // hlavni zeleny, zasahuje az za box
-    // jemna zar u spodniho okraje (odraz zare)
-    var hg = ctx.createLinearGradient(0, H*.78, 0, H);
-    hg.addColorStop(0, "rgba(52,255,170,0)");
-    hg.addColorStop(1, "rgba(52,255,170,.13)");
-    ctx.fillStyle = hg; ctx.fillRect(0, H*.78, W, H*.22);
-    // padajici hvezda kazdych par sekund
-    if (!meteor && t > nextMeteor){
-      meteor = {x: W*(.25+Math.random()*.65), y: H*Math.random()*.28,
-                vx: -(5.5+Math.random()*3.5), vy: 3.2+Math.random()*1.8, life: 1};
-    }
-    if (meteor){
-      meteor.x += meteor.vx; meteor.y += meteor.vy; meteor.life -= .016;
-      var mg = ctx.createLinearGradient(meteor.x, meteor.y,
-                                        meteor.x - meteor.vx*16, meteor.y - meteor.vy*16);
-      mg.addColorStop(0, "rgba(255,255,255," + (.95*Math.max(meteor.life,0)) + ")");
-      mg.addColorStop(.25, "rgba(165,243,252," + (.55*Math.max(meteor.life,0)) + ")");
-      mg.addColorStop(1, "rgba(165,243,252,0)");
-      ctx.strokeStyle = mg; ctx.lineWidth = 2.4; ctx.lineCap = "round";
-      ctx.beginPath();
-      ctx.moveTo(meteor.x, meteor.y);
-      ctx.lineTo(meteor.x - meteor.vx*16, meteor.y - meteor.vy*16);
-      ctx.stroke();
-      ctx.fillStyle = "rgba(255,255,255," + Math.max(meteor.life,0) + ")";
-      ctx.beginPath(); ctx.arc(meteor.x, meteor.y, 2.2, 0, 6.283); ctx.fill();
-      if (meteor.life <= 0 || meteor.x < -80 || meteor.y > H*.75){
-        meteor = null; nextMeteor = t + 3800 + Math.random()*5200;
-      }
-    }
-    ctx.globalCompositeOperation = "source-over";
     raf = requestAnimationFrame(tickAurora);
   }
 
