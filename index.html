@@ -717,7 +717,7 @@
   @media (prefers-reduced-motion:reduce){.lock-gate.shake{animation:none}}
 
 
-  /* ===== Liquid Glass vzhled (liquid-glass-web-v1, 30. 12. 2026) =====
+  /* ===== Liquid Glass vzhled (liquid-glass-web-v2, 30. 12. 2026) =====
      Jen vzhled: boxy, pořadí sekcí i obsah zůstávají jako předtím.
      Efekty jsou jen v pozadí za boxy, nikdy přes graf ani text.
      Sezónní efekt podle data návštěvníka; gradient nikdy automaticky,
@@ -790,13 +790,35 @@
     background:linear-gradient(180deg,rgba(4,5,14,.42),transparent 260px); }
   /* skleněné karty: blur, světlý okraj, vnitřní odlesk, tmavý nádech pro čitelnost */
   .card,.row,.editor-card,.video,.result,.mono-box,.stairs-box,.count>div,
-  .page-link,.logo-box,.stat,.goal-months li,.reserve-counts span{
+  .page-link,.logo-box,.stat,.reserve-counts span,.guest,.strip>div,
+  .track-spec p,.board,.editor-note,.reserve-list li,.caldetail li,
+  .scenarios li,#goalCard{
     background:linear-gradient(145deg,rgba(255,255,255,.13),rgba(255,255,255,.06) 45%,rgba(16,13,32,.42));
     border:1px solid rgba(255,255,255,.18);
     backdrop-filter:blur(20px) saturate(155%); -webkit-backdrop-filter:blur(20px) saturate(155%);
     box-shadow:0 24px 60px rgba(0,0,0,.40), inset 0 1px 0 rgba(255,255,255,.28),
       inset 0 -1px 0 rgba(255,255,255,.05); }
   .result,.stairs-box,.count>div,.stat{ border-radius:16px; }
+  /* měsíční boxy cíle: vlastní odsazení a zaoblení, ať se pilulka neořízne */
+  .goal-months li{ padding:12px 6px 14px; border-radius:16px; overflow:visible;
+    background:linear-gradient(145deg,rgba(255,255,255,.12),rgba(255,255,255,.05) 45%,rgba(16,13,32,.40));
+    border:1px solid rgba(255,255,255,.18);
+    backdrop-filter:blur(16px) saturate(150%); -webkit-backdrop-filter:blur(16px) saturate(150%);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.28), 0 10px 24px rgba(0,0,0,.28); }
+  .goal-pill{ margin:0 2px; }
+  /* Hosté a BeamNG ve stejném skle jako zbytek stránky */
+  .guest,.strip>div,.board{ border-radius:20px; }
+  .bhead{ background:linear-gradient(150deg,rgba(255,255,255,.14),rgba(16,13,32,.35)); }
+  .brow{ border-top:1px solid rgba(255,255,255,.12); }
+  .track-spec p,.reserve-list li,.caldetail li,.scenarios li{ border-radius:14px; }
+  .editor-note{ border:1px solid rgba(167,139,250,.55); }
+  input[type=text]{ background:linear-gradient(150deg,rgba(255,255,255,.10),rgba(16,13,32,.45));
+    border:1px solid rgba(255,255,255,.20);
+    backdrop-filter:blur(12px) saturate(150%); -webkit-backdrop-filter:blur(12px) saturate(150%); }
+  .btn.ghost{ background:linear-gradient(150deg,rgba(255,255,255,.12),rgba(16,13,32,.45));
+    border:1px solid rgba(255,255,255,.22);
+    backdrop-filter:blur(12px) saturate(150%); -webkit-backdrop-filter:blur(12px) saturate(150%);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.25); }
   .chip,.toggle,.badge,.cal-nav button,select,input[type=number],.lock-form input{
     background:linear-gradient(150deg,rgba(255,255,255,.12),rgba(16,13,32,.45));
     border:1px solid rgba(255,255,255,.20);
@@ -827,7 +849,7 @@
 </style>
 </head>
 <body data-effect="aurora">
-<!-- liquid-glass-web-v1: pozadí a sezónní efekty jen za boxy -->
+<!-- liquid-glass-web-v2: pozadí a sezónní efekty jen za boxy -->
 <div class="lg-bg" aria-hidden="true"><div class="lg-aurora"></div><div class="lg-aurora b"></div><div class="lg-gradient"></div></div>
 <svg id="lgSakuraTree" aria-hidden="true" viewBox="0 0 1200 1000" preserveAspectRatio="xMinYMax slice"></svg>
 <canvas id="lgFx" aria-hidden="true"></canvas>
@@ -906,7 +928,7 @@
       <p class="stat-hint">Zobrazit v grafu ↓</p>
     </div>
   </section>
-  <!-- Klikací karty statistik (liquid-glass-web-v1): denní aktualizace
+  <!-- Klikací karty statistik (liquid-glass-web-v2): denní aktualizace
        v nich drží čísla stejně jako v řádku Real views výše. -->
   <section class="grid2 mt4" aria-label="Zhlédnutí a real views" id="heroStats2">
     <div class="card holo stat-card" data-metric="views" role="button" tabindex="0" aria-pressed="false" style="--c:#56ccf2" aria-label="Zhlédnutí celkem, zobrazit v grafu Vývoj kanálu">
@@ -1079,7 +1101,7 @@ renderStairs("stairsHours",HOURS,
 
 
 /* ---- Liquid Glass: sezónní efekty + klikací karty statistik ----
-   (liquid-glass-web-v1) Efekty běží jen v pozadí za boxy.
+   (liquid-glass-web-v2) Efekty běží jen v pozadí za boxy.
    Sezóna podle data návštěvníka: 31. 12. a 1. 1. pomalý ohňostroj,
    prosinec–únor polární záře, březen–květen sakura, červen–srpen
    čisté sklo, září–listopad listí. Gradient nikdy automaticky,
