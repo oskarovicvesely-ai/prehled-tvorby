@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hradeckej_ — odkazy</title>
-<!-- landing: sezonni temata podle data (seasonal-auto-v1), liquid-glass-glossy-v3, citelny horni text (readable-top-v1), polarni zare stejna jako na /web (aurora-match-web-v1), nahledy ?effect=fireworks|aurora|sakura|gradient|leaves -->
+<!-- landing: sezonni temata podle data (seasonal-auto-v1), liquid-glass-glossy-v3, citelny horni text (readable-top-v1), polarni zare stejna jako na /web (aurora-match-web-v1), padajici hvezdy v zari (aurora-shooting-stars-v1), nahledy ?effect=fireworks|aurora|sakura|gradient|leaves -->
 <meta name="description" content="Stage Cast, videa a streamy. Všechny odkazy Hradeckej_ na jednom místě.">
 <meta property="og:title" content="Hradeckej_ — odkazy">
 <meta property="og:description" content="Stage Cast, videa a streamy. Všechny odkazy na jednom místě.">
@@ -418,8 +418,34 @@
   }
 
 
-  /* ---------- polarni zare: vrstvy v CSS jako na /web, tady jen hvezdy (aurora-match-web-v1) ---------- */
+  /* ---------- polarni zare: vrstvy v CSS jako na /web, tady hvezdy
+     a obcasne padajici hvezdy (aurora-match-web-v1, aurora-shooting-stars-v1) ---------- */
   var auroraStars = null;
+  var meteor = null, nextMeteor = 0;
+  function drawMeteor(t){
+    if (!meteor && t >= nextMeteor){
+      var dir = Math.random() < .5 ? 1 : -1;
+      meteor = {x:rnd(W*.15,W*.85), y:rnd(H*.04,H*.38),
+        vx:dir*rnd(5.5,8), vy:rnd(2.6,3.8), life:0, max:rnd(70,100)};
+    }
+    if (!meteor) return;
+    meteor.x += meteor.vx; meteor.y += meteor.vy; meteor.life++;
+    var k = meteor.life/meteor.max;
+    if (k >= 1 || meteor.x < -160 || meteor.x > W+160 || meteor.y > H+60){
+      meteor = null; nextMeteor = t + rnd(4000,9000); return;
+    }
+    var fade = Math.sin(Math.PI*k), tail = 110;
+    var tx = meteor.x - meteor.vx/Math.hypot(meteor.vx,meteor.vy)*tail;
+    var ty = meteor.y - meteor.vy/Math.hypot(meteor.vx,meteor.vy)*tail;
+    var g = ctx.createLinearGradient(tx,ty,meteor.x,meteor.y);
+    g.addColorStop(0,"rgba(190,242,255,0)");
+    g.addColorStop(1,"rgba(234,242,255,"+(.75*fade)+")");
+    ctx.strokeStyle=g; ctx.lineWidth=2; ctx.lineCap="round";
+    ctx.beginPath(); ctx.moveTo(tx,ty); ctx.lineTo(meteor.x,meteor.y); ctx.stroke();
+    ctx.globalAlpha=.9*fade; ctx.fillStyle="#ffffff";
+    ctx.beginPath(); ctx.arc(meteor.x,meteor.y,2.1,0,6.29); ctx.fill();
+    ctx.globalAlpha=1;
+  }
   function tickAurora(t){
     ctx.clearRect(0, 0, W, H);
     if (!auroraStars || auroraStars.w !== W || auroraStars.h !== H){
@@ -435,6 +461,7 @@
       ctx.beginPath(); ctx.arc(pt.x, pt.y, pt.r, 0, 6.29); ctx.fill();
     }
     ctx.globalAlpha = 1;
+    drawMeteor(t);
     raf = requestAnimationFrame(tickAurora);
   }
 
@@ -661,6 +688,7 @@
 
 
   if (effect === "aurora"){
+    nextMeteor = performance.now() + 1200;
     raf = requestAnimationFrame(tickAurora);
   } else if (effect === "gradient"){
     raf = requestAnimationFrame(tickGradient);

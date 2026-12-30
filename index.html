@@ -1101,7 +1101,7 @@ renderStairs("stairsHours",HOURS,
 
 
 /* ---- Liquid Glass: sezónní efekty + klikací karty statistik ----
-   (liquid-glass-web-v2) Efekty běží jen v pozadí za boxy.
+   (liquid-glass-web-v2, aurora-shooting-stars-v1) Efekty běží jen v pozadí za boxy.
    Sezóna podle data návštěvníka: 31. 12. a 1. 1. pomalý ohňostroj,
    prosinec–únor polární záře, březen–květen sakura, červen–srpen
    čisté sklo, září–listopad listí. Gradient nikdy automaticky,
@@ -1204,6 +1204,7 @@ renderStairs("stairsHours",HOURS,
   if (canvas && effect !== "clean" && effect !== "gradient") {
     var ctx = canvas.getContext("2d");
     var W=0, H=0, parts=[], rockets=[], sparks=[], flashes=[], nextLaunch=0;
+    var meteor=null, nextMeteor=performance.now()+1200;
     function rnd(a,b){ return a + Math.random()*(b-a); }
     function seedParts(){
       parts=[]; rockets=[]; sparks=[]; flashes=[];
@@ -1255,6 +1256,34 @@ renderStairs("stairsHours",HOURS,
             ctx.beginPath(); ctx.arc(pt.x,pt.y,pt.r,0,6.29); ctx.fill();
           }
           ctx.globalAlpha=1;
+          /* občasná padající hvězda v polární záři, stejně jako na landingu
+             (aurora-shooting-stars-v1): max jedna, jen v pozadí za boxy */
+          if (effect==="aurora") {
+            if (!meteor && t>=nextMeteor) {
+              var dir=Math.random()<.5?1:-1;
+              meteor={x:rnd(W*.15,W*.85),y:rnd(H*.04,H*.38),
+                vx:dir*rnd(5.5,8),vy:rnd(2.6,3.8),life:0,max:rnd(70,100)};
+            }
+            if (meteor) {
+              meteor.x+=meteor.vx; meteor.y+=meteor.vy; meteor.life++;
+              var mk=meteor.life/meteor.max;
+              if (mk>=1 || meteor.x<-160 || meteor.x>W+160 || meteor.y>H+60) {
+                meteor=null; nextMeteor=t+rnd(4000,9000);
+              } else {
+                var fade=Math.sin(Math.PI*mk), tail=110;
+                var spd=Math.hypot(meteor.vx,meteor.vy);
+                var tx=meteor.x-meteor.vx/spd*tail, ty=meteor.y-meteor.vy/spd*tail;
+                var mg=ctx.createLinearGradient(tx,ty,meteor.x,meteor.y);
+                mg.addColorStop(0,"rgba(190,242,255,0)");
+                mg.addColorStop(1,"rgba(234,242,255,"+(.75*fade)+")");
+                ctx.strokeStyle=mg; ctx.lineWidth=2; ctx.lineCap="round";
+                ctx.beginPath(); ctx.moveTo(tx,ty); ctx.lineTo(meteor.x,meteor.y); ctx.stroke();
+                ctx.globalAlpha=.9*fade; ctx.fillStyle="#ffffff";
+                ctx.beginPath(); ctx.arc(meteor.x,meteor.y,2.1,0,6.29); ctx.fill();
+                ctx.globalAlpha=1;
+              }
+            }
+          }
         }
         if (effect==="sakura" || effect==="leaves") {
           for (i=0;i<parts.length;i++){ pt=parts[i];
