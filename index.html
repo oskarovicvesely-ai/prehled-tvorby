@@ -716,9 +716,122 @@
   .relock-bar p{font-size:13px;font-weight:700;color:var(--dim)}
   @media (prefers-reduced-motion:reduce){.lock-gate.shake{animation:none}}
 
+
+  /* ===== Liquid Glass vzhled (liquid-glass-web-v1, 30. 12. 2026) =====
+     Jen vzhled: boxy, pořadí sekcí i obsah zůstávají jako předtím.
+     Efekty jsou jen v pozadí za boxy, nikdy přes graf ani text.
+     Sezónní efekt podle data návštěvníka; gradient nikdy automaticky,
+     jen náhled ?effect=gradient. Denní aktualizace tohle nesmí přepsat. */
+  :root{ --dim:#bdb5d8; --border:rgba(255,255,255,.16); --radius:22px; }
+  body{ background:#070812; }
+  .lg-bg{ position:fixed; inset:0; z-index:-3; overflow:hidden; pointer-events:none;
+    background:
+      radial-gradient(1100px 600px at 85% -10%, rgba(139,92,246,.35), transparent 60%),
+      radial-gradient(900px 550px at -10% 25%, rgba(45,212,191,.20), transparent 60%),
+      radial-gradient(800px 600px at 50% 115%, rgba(59,130,246,.22), transparent 60%),
+      linear-gradient(180deg,#0a0b1e 0%,#070812 55%,#05060f 100%); }
+  body[data-effect="sakura"] .lg-bg{ background:
+      radial-gradient(1100px 600px at 85% -10%, rgba(244,114,182,.30), transparent 60%),
+      radial-gradient(900px 550px at -10% 25%, rgba(251,191,36,.14), transparent 60%),
+      radial-gradient(800px 600px at 50% 115%, rgba(167,139,250,.26), transparent 60%),
+      linear-gradient(180deg,#160b1e 0%,#0d0716 55%,#070510 100%); }
+  body[data-effect="fireworks"] .lg-bg{ background:
+      radial-gradient(900px 500px at 50% -15%, rgba(251,191,36,.16), transparent 60%),
+      radial-gradient(800px 550px at -10% 30%, rgba(139,92,246,.26), transparent 60%),
+      radial-gradient(800px 600px at 110% 70%, rgba(86,204,242,.18), transparent 60%),
+      linear-gradient(180deg,#080818 0%,#05050f 60%,#030309 100%); }
+  body[data-effect="leaves"] .lg-bg{ background:
+      radial-gradient(1000px 600px at 85% -10%, rgba(224,122,47,.26), transparent 60%),
+      radial-gradient(850px 550px at -10% 30%, rgba(201,79,46,.20), transparent 60%),
+      radial-gradient(800px 600px at 50% 115%, rgba(139,92,246,.20), transparent 60%),
+      linear-gradient(180deg,#140d18 0%,#0b0714 55%,#06040e 100%); }
+  body[data-effect="clean"] .lg-bg{ background:
+      radial-gradient(1000px 600px at 80% -10%, rgba(255,255,255,.10), transparent 60%),
+      radial-gradient(800px 550px at -10% 40%, rgba(148,163,255,.14), transparent 60%),
+      linear-gradient(180deg,#10101c 0%,#0a0a13 55%,#07070d 100%); }
+  /* polární záře: dvě vrstvy, každá se viditelně hýbe jinak */
+  .lg-aurora{ position:absolute; inset:-25% -15% auto -15%; height:68vh; filter:blur(42px);
+    opacity:0; transition:opacity 1.2s ease; will-change:transform;
+    background:
+      radial-gradient(42% 92% at 22% 42%, rgba(52,255,190,.50), transparent 70%),
+      radial-gradient(38% 92% at 52% 30%, rgba(86,204,242,.44), transparent 70%),
+      radial-gradient(42% 92% at 82% 46%, rgba(167,139,250,.52), transparent 70%);
+    animation:lg-aurora-move 17s ease-in-out infinite alternate; }
+  .lg-aurora.b{ inset:-30% -20% auto -5%; height:56vh; filter:blur(58px);
+    background:
+      radial-gradient(36% 90% at 34% 40%, rgba(45,255,170,.40), transparent 70%),
+      radial-gradient(34% 90% at 66% 34%, rgba(192,132,252,.42), transparent 70%),
+      radial-gradient(30% 90% at 90% 48%, rgba(56,189,248,.36), transparent 70%);
+    animation:lg-aurora-move2 26s ease-in-out infinite alternate; }
+  body[data-effect="aurora"] .lg-aurora{ opacity:.95; }
+  body[data-effect="aurora"] .lg-aurora.b{ opacity:.8; }
+  @keyframes lg-aurora-move{
+    0%{ transform:translateX(-4%) translateY(0) skewX(-7deg) scaleY(.9) rotate(-1.5deg); }
+    50%{ transform:translateX(1%) translateY(3.5vh) skewX(2deg) scaleY(1.06) rotate(.5deg); }
+    100%{ transform:translateX(4.5%) translateY(-1vh) skewX(6deg) scaleY(1.12) rotate(1.8deg); } }
+  @keyframes lg-aurora-move2{
+    0%{ transform:translateX(4%) translateY(2vh) skewX(5deg) scaleY(1.1); }
+    50%{ transform:translateX(-1%) translateY(-2vh) skewX(-2deg) scaleY(.94); }
+    100%{ transform:translateX(-5%) translateY(3vh) skewX(-7deg) scaleY(1.04); } }
+  /* vlnící se gradient: jen ruční náhled, nikdy sezónní automatika */
+  .lg-gradient{ position:absolute; inset:-20%; opacity:0; transition:opacity 1.2s ease;
+    background:linear-gradient(115deg,rgba(124,58,237,.55),rgba(59,130,246,.45) 35%,
+      rgba(45,212,191,.35) 60%,rgba(244,114,182,.45) 85%);
+    background-size:220% 220%; filter:blur(30px);
+    animation:lg-gradient-move 18s ease-in-out infinite alternate; }
+  body[data-effect="gradient"] .lg-gradient{ opacity:.9; }
+  @keyframes lg-gradient-move{ from{ background-position:0% 20%; transform:rotate(-2deg) scale(1); }
+    to{ background-position:100% 80%; transform:rotate(2deg) scale(1.08); } }
+  #lgSakuraTree{ position:fixed; inset:0; width:100%; height:100%; z-index:-2;
+    pointer-events:none; opacity:0; transition:opacity 1.2s ease; }
+  body[data-effect="sakura"] #lgSakuraTree{ opacity:1; }
+  #lgFx{ position:fixed; inset:0; z-index:-1; pointer-events:none; }
+  .lg-scrim{ position:fixed; inset:0; z-index:-1; pointer-events:none;
+    background:linear-gradient(180deg,rgba(4,5,14,.42),transparent 260px); }
+  /* skleněné karty: blur, světlý okraj, vnitřní odlesk, tmavý nádech pro čitelnost */
+  .card,.row,.editor-card,.video,.result,.mono-box,.stairs-box,.count>div,
+  .page-link,.logo-box,.stat,.goal-months li,.reserve-counts span{
+    background:linear-gradient(145deg,rgba(255,255,255,.13),rgba(255,255,255,.06) 45%,rgba(16,13,32,.42));
+    border:1px solid rgba(255,255,255,.18);
+    backdrop-filter:blur(20px) saturate(155%); -webkit-backdrop-filter:blur(20px) saturate(155%);
+    box-shadow:0 24px 60px rgba(0,0,0,.40), inset 0 1px 0 rgba(255,255,255,.28),
+      inset 0 -1px 0 rgba(255,255,255,.05); }
+  .result,.stairs-box,.count>div,.stat{ border-radius:16px; }
+  .chip,.toggle,.badge,.cal-nav button,select,input[type=number],.lock-form input{
+    background:linear-gradient(150deg,rgba(255,255,255,.12),rgba(16,13,32,.45));
+    border:1px solid rgba(255,255,255,.20);
+    backdrop-filter:blur(12px) saturate(150%); -webkit-backdrop-filter:blur(12px) saturate(150%);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.25); }
+  .chip[aria-pressed="true"]{ background:linear-gradient(150deg,rgba(167,139,250,.95),rgba(124,58,237,.95));
+    border-color:rgba(255,255,255,.45); color:#fff;
+    box-shadow:0 10px 26px rgba(124,58,237,.45), inset 0 1px 0 rgba(255,255,255,.55); }
+  .badge.waiting{ background:var(--good); color:#12101a; }
+  .bar,.stairs-bar{ background:rgba(255,255,255,.10); border:1px solid rgba(255,255,255,.14);
+    box-shadow:inset 0 1px 3px rgba(0,0,0,.35); }
+  #chart{ background:rgba(6,7,18,.42); border:1px solid rgba(255,255,255,.13);
+    border-radius:18px; box-shadow:inset 0 1px 0 rgba(255,255,255,.12); }
+  h1,h2{ text-shadow:0 2px 18px rgba(0,0,0,.45); }
+  /* klikací karty statistik */
+  .stat-card{ cursor:pointer; transition:transform .15s ease, box-shadow .25s ease, border-color .25s ease; }
+  .stat-card:hover{ transform:translateY(-2px); }
+  .stat-card:focus-visible{ outline:3px solid var(--c,#a78bfa); outline-offset:3px; }
+  .stat-card[aria-pressed="true"]{ border-color:var(--c,rgba(255,255,255,.5));
+    box-shadow:0 18px 44px rgba(0,0,0,.45), 0 0 0 2px var(--c,rgba(255,255,255,.5)),
+      0 0 26px -4px var(--c,transparent), inset 0 1px 0 rgba(255,255,255,.35); }
+  .stat-hint{ color:var(--dim); font-size:13px; font-weight:700; margin-top:12px; }
+  .stat-card[aria-pressed="true"] .stat-hint{ color:var(--c,#a78bfa); }
+  @media (prefers-reduced-motion:reduce){
+    .lg-aurora,.lg-gradient{ animation:none; } .stat-card{ transition:none; }
+    .stat-card:hover{ transform:none; } }
+
 </style>
 </head>
-<body>
+<body data-effect="aurora">
+<!-- liquid-glass-web-v1: pozadí a sezónní efekty jen za boxy -->
+<div class="lg-bg" aria-hidden="true"><div class="lg-aurora"></div><div class="lg-aurora b"></div><div class="lg-gradient"></div></div>
+<svg id="lgSakuraTree" aria-hidden="true" viewBox="0 0 1200 1000" preserveAspectRatio="xMinYMax slice"></svg>
+<canvas id="lgFx" aria-hidden="true"></canvas>
+<div class="lg-scrim" aria-hidden="true"></div>
 <main id="view-prehled">
   <header style="padding-bottom:16px">
     <h1>Cesta k 1 000 odběratelům</h1>
@@ -767,7 +880,7 @@
   </div>
   <div id="heroBody">
   <section class="grid2" aria-label="Postup k 1 000 odběratelům" id="hero">
-    <div class="card holo">
+    <div class="card holo stat-card" data-metric="subs" role="button" tabindex="0" aria-pressed="true" style="--c:#a78bfa" aria-label="Odběratelé, zobrazit v grafu Vývoj kanálu">
       <p class="small dim" style="font-weight:600">Odběratelé</p>
       <p class="big tnum"><span class="holo-text">196</span> <span class="goal">/ 1 000</span></p>
       <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="1000" aria-valuenow="196"><i style="width:19.6%"></i></div>
@@ -778,8 +891,9 @@
         <span class="yt-handle">@hradeckej_</span>
       </a>
       <div class="stairs" id="stairsSubs"></div>
+      <p class="stat-hint">Zobrazit v grafu ↓</p>
     </div>
-    <div class="card holo">
+    <div class="card holo stat-card" data-metric="hours" role="button" tabindex="0" aria-pressed="false" style="--c:#f472b6" aria-label="Hodiny sledování, zobrazit v grafu Vývoj kanálu">
       <p class="small dim" style="font-weight:600">Hodiny sledování za posledních 365 dní</p>
       <p class="big tnum"><span class="holo-text">19,2</span> <span class="goal">/ 8 000 h</span></p>
       <div class="barwrap">
@@ -789,8 +903,28 @@
       <!-- Denní aktualizace: řádek Real views zachovat a při stažení čísel z vidIQ aktualizovat hodnotu i datum. -->
       <p class="small dim mt2">Real views za posledních 365 dní: <b>4 922</b> (aktualizováno 30. 12. 2026).</p>
       <div class="stairs" id="stairsHours"></div>
+      <p class="stat-hint">Zobrazit v grafu ↓</p>
     </div>
   </section>
+  <!-- Klikací karty statistik (liquid-glass-web-v1): denní aktualizace
+       v nich drží čísla stejně jako v řádku Real views výše. -->
+  <section class="grid2 mt4" aria-label="Zhlédnutí a real views" id="heroStats2">
+    <div class="card holo stat-card" data-metric="views" role="button" tabindex="0" aria-pressed="false" style="--c:#56ccf2" aria-label="Zhlédnutí celkem, zobrazit v grafu Vývoj kanálu">
+      <p class="small dim" style="font-weight:600">Zhlédnutí celkem</p>
+      <p class="big tnum"><span class="holo-text" id="viewsValue">33 917</span> <span class="goal">/ 50 000</span></p>
+      <div class="bar" role="progressbar" aria-label="Postup k milníku 50 000 zhlédnutí" aria-valuemin="0" aria-valuemax="50000" aria-valuenow="33917" id="viewsBar"><i style="width:67.8%" id="viewsBarFill"></i></div>
+      <p class="small dim mt2" id="viewsMissing">Milník 50 000 · ještě 16 083 zhlédnutí · 67,8 %.</p>
+      <p class="stat-hint">Zobrazit v grafu ↓</p>
+    </div>
+    <div class="card holo stat-card" data-metric="real" role="button" tabindex="0" aria-pressed="false" style="--c:#7ee787" aria-label="Real views, zobrazit v grafu Vývoj kanálu">
+      <p class="small dim" style="font-weight:600">Real views za posledních 365 dní</p>
+      <p class="big tnum"><span class="holo-text">4 922</span> <span class="goal">/ 5 000</span></p>
+      <div class="bar" role="progressbar" aria-label="Postup k milníku 5 000 real views" aria-valuemin="0" aria-valuemax="5000" aria-valuenow="4922"><i style="width:98.4%"></i></div>
+      <p class="small dim mt2">Milník 5 000 · ještě 78 real views · 98,4 %.</p>
+      <p class="stat-hint">Zobrazit v grafu ↓</p>
+    </div>
+  </section>
+  <p class="small dim mt2" id="statLockHint" hidden aria-live="polite">Graf Vývoj kanálu je v zamčené části níž — po přihlášení se přepne na vybranou metriku.</p>
   <p class="small dim mt2">Poslední aktualizace: 30. 12. 2026. Veřejná čísla se obnovují automaticky, hodiny a real views každé dva dny.</p>
   </div>
 
@@ -942,6 +1076,290 @@ renderStairs("stairsHours",HOURS,
   function(r,p){return "Už jen "+fmtH(r)+" "+plural(Math.ceil(r),["hodina","hodiny","hodin"])
     +" · schod je naplněný z "+fmt(p)+" %.";},
   "Celé schodiště až k 8 000 h je vyšlapané.");
+
+
+/* ---- Liquid Glass: sezónní efekty + klikací karty statistik ----
+   (liquid-glass-web-v1) Efekty běží jen v pozadí za boxy.
+   Sezóna podle data návštěvníka: 31. 12. a 1. 1. pomalý ohňostroj,
+   prosinec–únor polární záře, březen–květen sakura, červen–srpen
+   čisté sklo, září–listopad listí. Gradient nikdy automaticky,
+   jen náhled ?effect=gradient. Náhledové parametry datum přebíjejí:
+   ?effect=fireworks|aurora|sakura|leaves|gradient|clean */
+(function(){
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var forced = null;
+  try { forced = new URLSearchParams(location.search).get("effect"); } catch(e) {}
+  var allowed = ["fireworks","aurora","sakura","leaves","gradient","clean"];
+  var effect;
+  if (forced && allowed.indexOf(forced) >= 0) effect = forced;
+  else {
+    var now = new Date(), m = now.getMonth()+1, d = now.getDate();
+    if ((m===12 && d===31) || (m===1 && d===1)) effect = "fireworks";
+    else if (m===12 || m<=2) effect = "aurora";
+    else if (m>=3 && m<=5) effect = "sakura";
+    else if (m>=9 && m<=11) effect = "leaves";
+    else effect = "clean";
+  }
+  document.body.setAttribute("data-effect", effect);
+  window.__lgEffect = effect;
+
+  /* sakurový strom: kmen, větve a koruna (jen jaro / náhled) */
+  if (effect === "sakura") (function buildTree(){
+    var tree = document.getElementById("lgSakuraTree");
+    if (!tree) return;
+    var NS = "http://www.w3.org/2000/svg";
+    function el(name, attrs){ var n=document.createElementNS(NS,name);
+      for (var k in attrs) n.setAttribute(k,attrs[k]); return n; }
+    var seed = 42;
+    function rnd(a,b){ seed=(seed*1103515245+12345)%2147483648; return a+(seed/2147483648)*(b-a); }
+    var defs = el("defs",{});
+    defs.innerHTML =
+      '<radialGradient id="lgCanopy"><stop offset="0" stop-color="#f9a8d4" stop-opacity=".34"/>'
+      + '<stop offset=".6" stop-color="#f472b6" stop-opacity=".16"/>'
+      + '<stop offset="1" stop-color="#f472b6" stop-opacity="0"/></radialGradient>'
+      + '<linearGradient id="lgBark" x1="0" y1="1" x2="0" y2="0">'
+      + '<stop offset="0" stop-color="#241318"/><stop offset="1" stop-color="#4a2c33"/></linearGradient>';
+    tree.appendChild(defs);
+    [[300,210,330],[560,130,280],[120,330,240],[760,90,220]].forEach(function(c){
+      tree.appendChild(el("ellipse",{cx:c[0],cy:c[1],rx:c[2],ry:c[2]*.62,fill:"url(#lgCanopy)"}));
+    });
+    var branches = [
+      { pts:[[215,430],[330,330],[480,250],[650,190],[830,140]], w:15 },
+      { pts:[[205,470],[300,390],[420,330],[560,290],[700,260]], w:11 },
+      { pts:[[225,400],[300,280],[400,190],[520,120],[650,70]],  w:12 },
+      { pts:[[195,500],[130,420],[70,340],[30,260]],              w:10 },
+      { pts:[[235,380],[360,300],[500,240],[640,205]],            w:8 },
+      { pts:[[215,440],[180,330],[170,230],[200,140]],            w:9 },
+      { pts:[[480,250],[560,190],[640,150]],                      w:6 },
+      { pts:[[420,330],[500,300],[590,285]],                      w:6 },
+      { pts:[[330,330],[380,250],[430,185]],                      w:6 }
+    ];
+    tree.appendChild(el("path",{
+      d:"M60,1010 C95,830 130,680 168,560 C188,495 202,455 218,415 L252,425 C232,480 218,540 205,610 C182,730 168,870 172,1010 Z",
+      fill:"url(#lgBark)", opacity:".96" }));
+    tree.appendChild(el("path",{ d:"M105,1010 C130,860 160,700 195,560", fill:"none",
+      stroke:"rgba(255,205,220,.16)", "stroke-width":7, "stroke-linecap":"round" }));
+    branches.forEach(function(b){
+      var d = "M"+b.pts.map(function(pt){return pt[0]+","+pt[1];}).join(" L");
+      tree.appendChild(el("path",{d:d, fill:"none", stroke:"#3a2229",
+        "stroke-width":b.w, "stroke-linecap":"round", "stroke-linejoin":"round", opacity:".95"}));
+      tree.appendChild(el("path",{d:d, fill:"none", stroke:"rgba(255,205,220,.13)",
+        "stroke-width":Math.max(2,b.w*.32), "stroke-linecap":"round", "stroke-linejoin":"round"}));
+    });
+    var pinks = ["#fbcfe8","#f9a8d4","#f472b6","#fce7f3","#fda4af"];
+    function blossom(x,y,r){
+      var g = el("g",{});
+      for (var i=0;i<5;i++){
+        var a = i/5*Math.PI*2 + rnd(-.2,.2);
+        g.appendChild(el("circle",{
+          cx:(x+Math.cos(a)*r*.62).toFixed(1), cy:(y+Math.sin(a)*r*.62).toFixed(1),
+          r:(r*.58).toFixed(1), fill:pinks[Math.floor(rnd(0,pinks.length))],
+          opacity:rnd(.75,.98).toFixed(2) }));
+      }
+      g.appendChild(el("circle",{cx:x.toFixed(1),cy:y.toFixed(1),r:(r*.3).toFixed(1),fill:"#fff7ed",opacity:".95"}));
+      g.appendChild(el("circle",{cx:x.toFixed(1),cy:y.toFixed(1),r:(r*.14).toFixed(1),fill:"#f59e0b"}));
+      tree.appendChild(g);
+    }
+    branches.forEach(function(b){
+      for (var i=0;i<b.pts.length-1;i++){
+        var a=b.pts[i], c=b.pts[i+1];
+        var len = Math.hypot(c[0]-a[0], c[1]-a[1]);
+        var n = Math.max(2, Math.round(len/52));
+        for (var j=0;j<=n;j++){
+          var t=j/n;
+          var x=a[0]+(c[0]-a[0])*t + rnd(-34,34);
+          var y=a[1]+(c[1]-a[1])*t + rnd(-30,30);
+          blossom(x,y,rnd(9,17));
+          if (rnd(0,1)>.45) blossom(x+rnd(-30,30), y+rnd(-24,24), rnd(6,11));
+        }
+      }
+    });
+    for (var k=0;k<26;k++) blossom(rnd(60,860), rnd(30,360), rnd(5,10));
+  })();
+
+  /* canvas částice: hvězdy / lístky / listí / ohňostroj */
+  var canvas = document.getElementById("lgFx");
+  if (canvas && effect !== "clean" && effect !== "gradient") {
+    var ctx = canvas.getContext("2d");
+    var W=0, H=0, parts=[], rockets=[], sparks=[], flashes=[], nextLaunch=0;
+    function rnd(a,b){ return a + Math.random()*(b-a); }
+    function seedParts(){
+      parts=[]; rockets=[]; sparks=[]; flashes=[];
+      var i, n;
+      if (effect==="aurora" || effect==="fireworks") {
+        n = Math.min(150, Math.floor(W/9));
+        for (i=0;i<n;i++) parts.push({x:rnd(0,W),y:rnd(0,H),r:rnd(.6,1.9),p:rnd(0,6.28),s:rnd(.4,1.4)});
+      } else if (effect==="sakura") {
+        n = Math.min(40, Math.floor(W/30));
+        for (i=0;i<n;i++) parts.push({x:rnd(0,W),y:rnd(-H,H),r:rnd(5,11),p:rnd(0,6.28),
+          vy:rnd(.45,1.15),vx:rnd(-.35,.6),rot:rnd(0,6.28),vr:rnd(-.02,.02)});
+      } else if (effect==="leaves") {
+        n = Math.min(34, Math.floor(W/34));
+        var cols=["#e07a2f","#c94f2e","#e3a72f","#a85b2a"];
+        for (i=0;i<n;i++) parts.push({x:rnd(0,W),y:rnd(-H,H),r:rnd(6,13),p:rnd(0,6.28),
+          vy:rnd(.5,1.25),vx:rnd(-.4,.5),rot:rnd(0,6.28),vr:rnd(-.025,.025),col:cols[i%4]});
+      }
+    }
+    function resize(){ W=canvas.width=window.innerWidth; H=canvas.height=window.innerHeight; seedParts(); }
+    var FW_COLORS=["#fbbf24","#f9a8d4","#7dd3fc","#c4b5fd","#86efac","#fda4af"];
+    function launch(now){
+      rockets.push({x:rnd(W*.18,W*.82), y:H+8, vy:rnd(-7.2,-6.0), vx:rnd(-.35,.35),
+        target:rnd(H*.16,H*.4),
+        color:FW_COLORS[Math.floor(Math.random()*FW_COLORS.length)], trail:[]});
+      nextLaunch = now + rnd(2600,3400); /* jedna raketa zhruba každé 3 s */
+    }
+    function explode(pt){
+      flashes.push({x:pt.x,y:pt.y,r:6,life:1,color:pt.color});
+      [{n:44,sp:2.5,size:2.3},{n:30,sp:1.55,size:1.9},{n:16,sp:.8,size:1.6}]
+      .forEach(function(ring,ri){
+        for (var j=0;j<ring.n;j++){
+          var ang=j/ring.n*Math.PI*2 + ri*.35 + rnd(-.04,.04);
+          var sp=ring.sp*rnd(.88,1.05);
+          sparks.push({x:pt.x,y:pt.y,px:pt.x,py:pt.y,
+            vx:Math.cos(ang)*sp, vy:Math.sin(ang)*sp,
+            life:1, decay:rnd(.0032,.0052), color:pt.color,
+            size:ring.size*rnd(.8,1.15), tw:rnd(0,6.28), gold:Math.random()<.22});
+        }
+      });
+    }
+    function frame(t){
+      if (!document.hidden) {
+        ctx.clearRect(0,0,W,H);
+        var i, pt;
+        if (effect==="aurora" || effect==="fireworks") {
+          for (i=0;i<parts.length;i++){ pt=parts[i];
+            var a=.35+.65*Math.abs(Math.sin(t*.0006*pt.s+pt.p));
+            ctx.globalAlpha=a*.85; ctx.fillStyle="#eaf2ff";
+            ctx.beginPath(); ctx.arc(pt.x,pt.y,pt.r,0,6.29); ctx.fill();
+          }
+          ctx.globalAlpha=1;
+        }
+        if (effect==="sakura" || effect==="leaves") {
+          for (i=0;i<parts.length;i++){ pt=parts[i];
+            pt.y+=pt.vy; pt.x+=pt.vx+Math.sin(t*.001+pt.p)*.6; pt.rot+=pt.vr;
+            if (pt.y>H+16){ pt.y=-16; pt.x=rnd(0,W); }
+            if (pt.x>W+16) pt.x=-16;
+            ctx.save(); ctx.translate(pt.x,pt.y); ctx.rotate(pt.rot);
+            ctx.globalAlpha=.82; ctx.fillStyle= effect==="sakura" ? "#f9a8d4" : pt.col;
+            ctx.beginPath(); ctx.ellipse(0,0,pt.r,pt.r*.62,0,0,6.29); ctx.fill();
+            ctx.globalAlpha=.5; ctx.fillStyle= effect==="sakura" ? "#fbcfe8" : "rgba(255,255,255,.55)";
+            ctx.beginPath(); ctx.ellipse(-pt.r*.25,-pt.r*.18,pt.r*.55,pt.r*.34,0,0,6.29); ctx.fill();
+            ctx.restore();
+          }
+          ctx.globalAlpha=1;
+        }
+        if (effect==="fireworks") {
+          if (t>=nextLaunch && rockets.length<1) launch(t);
+          for (i=rockets.length-1;i>=0;i--){ pt=rockets[i];
+            pt.trail.push({x:pt.x,y:pt.y});
+            if (pt.trail.length>16) pt.trail.shift();
+            pt.x+=pt.vx; pt.y+=pt.vy; pt.vy+=.045; /* pomalý vzlet */
+            for (var j=0;j<pt.trail.length;j++){
+              ctx.globalAlpha=(j/pt.trail.length)*.4; ctx.fillStyle="#fde68a";
+              ctx.beginPath(); ctx.arc(pt.trail[j].x,pt.trail[j].y,1.6,0,6.29); ctx.fill();
+            }
+            ctx.globalAlpha=.95; ctx.fillStyle="#fff7ed";
+            ctx.beginPath(); ctx.arc(pt.x,pt.y,2.4,0,6.29); ctx.fill();
+            if (pt.y<=pt.target || pt.vy>=-1.4){ explode(pt); rockets.splice(i,1); }
+          }
+          for (i=flashes.length-1;i>=0;i--){ pt=flashes[i];
+            pt.r+=2.6; pt.life-=.045;
+            if (pt.life<=0){ flashes.splice(i,1); continue; }
+            var grad=ctx.createRadialGradient(pt.x,pt.y,0,pt.x,pt.y,pt.r*2.6);
+            grad.addColorStop(0,"rgba(255,250,235,"+(.5*pt.life)+")");
+            grad.addColorStop(.4,pt.color);
+            grad.addColorStop(1,"rgba(0,0,0,0)");
+            ctx.globalAlpha=.55*pt.life; ctx.fillStyle=grad;
+            ctx.beginPath(); ctx.arc(pt.x,pt.y,pt.r*2.6,0,6.29); ctx.fill();
+          }
+          ctx.lineCap="round";
+          for (i=sparks.length-1;i>=0;i--){ pt=sparks[i];
+            pt.px=pt.x; pt.py=pt.y;
+            pt.x+=pt.vx; pt.y+=pt.vy;
+            pt.vy+=.016; pt.vx*=.992; pt.vy*=.995;
+            pt.life-=pt.decay; /* dlouhé dohasínání */
+            if (pt.life<=0){ sparks.splice(i,1); continue; }
+            var tw=.72+.28*Math.sin(t*.012+pt.tw);
+            var alpha=Math.min(1,pt.life*1.6)*tw;
+            ctx.globalAlpha=alpha*.55; ctx.strokeStyle=pt.gold?"#fcd34d":pt.color;
+            ctx.lineWidth=pt.size*.9;
+            ctx.beginPath(); ctx.moveTo(pt.px-pt.vx*2.4,pt.py-pt.vy*2.4);
+            ctx.lineTo(pt.x,pt.y); ctx.stroke();
+            ctx.globalAlpha=alpha; ctx.fillStyle=pt.gold?"#fef3c7":pt.color;
+            ctx.beginPath(); ctx.arc(pt.x,pt.y,pt.size*.72,0,6.29); ctx.fill();
+          }
+          ctx.globalAlpha=1;
+        }
+      }
+      if (!reduced) requestAnimationFrame(frame);
+    }
+    window.addEventListener("resize", resize);
+    resize();
+    if (effect==="fireworks") nextLaunch = performance.now()+500;
+    if (reduced) frame(performance.now()); else requestAnimationFrame(frame);
+  }
+
+  /* klikací karty statistik: zvýraznit, přepnout graf a sjet k němu.
+     Graf je v zamčené části — bez přihlášení klik jen zvýrazní kartu
+     a jemně upozorní, nic nerozbije a zamčený obsah neprozradí. */
+  window.__lgMetric = "subs";
+  window.highlightStatCard = function(key){
+    window.__lgMetric = key;
+    Array.prototype.forEach.call(document.querySelectorAll(".stat-card"),function(c){
+      c.setAttribute("aria-pressed", c.getAttribute("data-metric")===key ? "true" : "false");
+    });
+  };
+  function pickMetric(key){
+    window.highlightStatCard(key);
+    var hint = document.getElementById("statLockHint");
+    if (typeof window.setChartMetric === "function" &&
+        document.getElementById("chartCard")) {
+      if (hint) hint.hidden = true;
+      window.setChartMetric(key);
+      var body = document.getElementById("chartBody");
+      if (body && body.hidden) {
+        body.hidden = false;
+        var btn = document.querySelector('[data-toggle="chartBody"]');
+        if (btn){ btn.setAttribute("aria-expanded","true"); btn.innerHTML="Skrýt ▲"; }
+      }
+      document.getElementById("chartCard").scrollIntoView(
+        {behavior: reduced ? "auto" : "smooth", block:"start"});
+    } else if (hint) {
+      hint.hidden = false;
+    }
+  }
+  Array.prototype.forEach.call(document.querySelectorAll(".stat-card"),function(card){
+    card.addEventListener("click",function(e){
+      if (e.target.closest("a,button,input,select,textarea")) return;
+      pickMetric(card.getAttribute("data-metric"));
+    });
+    card.addEventListener("keydown",function(e){
+      if (e.target !== card) return;
+      if (e.key==="Enter" || e.key===" "){
+        e.preventDefault();
+        pickMetric(card.getAttribute("data-metric"));
+      }
+    });
+  });
+
+  /* živá veřejná zhlédnutí do karty (když API není, zůstane zapečené číslo) */
+  if (window.fetch) fetch("/api/stats",{credentials:"same-origin"})
+    .then(function(r){ return r.ok ? r.json() : null; })
+    .then(function(st){
+      if (!st || !st.views) return;
+      var v=document.getElementById("viewsValue"),
+          bar=document.getElementById("viewsBar"),
+          fill=document.getElementById("viewsBarFill"),
+          miss=document.getElementById("viewsMissing");
+      var pct=Math.min(100, st.views/50000*100);
+      if (v) v.textContent = fmt(st.views);
+      if (bar) bar.setAttribute("aria-valuenow", st.views);
+      if (fill) fill.style.width = pct.toFixed(1)+"%";
+      if (miss) miss.textContent = "Milník 50 000 · ještě "
+        + fmt(Math.max(0,50000-st.views)) + " zhlédnutí · "
+        + nf1.format(pct) + " %.";
+    }).catch(function(){});
+})();
 
 
 window.bindSectionToggles=function(){
