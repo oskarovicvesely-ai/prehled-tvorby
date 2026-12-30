@@ -3367,7 +3367,7 @@ Promise.all([logoReady, fontsReady]).then(boot);
 })();
 </script>
 
-<!-- weather-cz-v1: varianty sezónních témat podle počasí, průměr z celého Česka
+<!-- weather-cz-v2 (snehove vlocky + vyraznejsi dest): varianty sezónních témat podle počasí, průměr z celého Česka
      (Praha, Brno, Ostrava, Plzeň, Hradec Králové přes Open-Meteo bez klíče).
      Sezónní téma podle data zůstává základ, počasí ho jen upravuje:
      jasno = víc hvězd + padající hvězdy, zataženo = tlumenější záře,
@@ -3437,12 +3437,12 @@ Promise.all([logoReady, fontsReady]).then(boot);
         for (i = 0; i < n; i++) stars.push({x:rnd(0,W),y:rnd(0,H),r:rnd(.6,2),p:rnd(0,6.28),s:rnd(.4,1.4)});
       }
       if (wx === "rain" || wx === "storm"){
-        for (i = 0; i < 70; i++) drops.push(newDrop(true));
+        for (i = 0; i < 130; i++) drops.push(newDrop(true));
       }
       if (wx === "snow"){
-        var m = Math.min(110, Math.floor(W/11));
-        for (i = 0; i < m; i++) flakes.push({x:rnd(0,W),y:rnd(-H,H),r:rnd(1.2,3.4),
-          vy:rnd(.45,1.15),ph:rnd(0,6.28),sw:rnd(.4,1.1)});
+        var m = Math.min(90, Math.floor(W/13));
+        for (i = 0; i < m; i++) flakes.push({x:rnd(0,W),y:rnd(-H,H),r:rnd(4,13),
+          vy:rnd(.4,1.05),ph:rnd(0,6.28),sw:rnd(.4,1.1),rot:rnd(0,6.28),vr:rnd(-.006,.006)});
       }
       if (wx === "cloud" || wx === "storm"){
         for (i = 0; i < 6; i++) clouds.push({x:rnd(0,W),y:rnd(0,H*.55),r:rnd(180,420),
@@ -3450,8 +3450,8 @@ Promise.all([logoReady, fontsReady]).then(boot);
       }
     }
     function newDrop(anywhere){
-      return {x:rnd(0,W), y:anywhere?rnd(0,H):rnd(-40,0), r:rnd(1.4,3.6),
-        vy:0, slide:Math.random()<.16, trail:[]};
+      return {x:rnd(0,W), y:anywhere?rnd(0,H):rnd(-40,0), r:rnd(2.6,6.2),
+        vy:0, slide:Math.random()<.34, trail:[]};
     }
     function resize(){ W = canvas.width = innerWidth; H = canvas.height = innerHeight; seed(); }
     addEventListener("resize", resize); resize();
@@ -3508,16 +3508,22 @@ Promise.all([logoReady, fontsReady]).then(boot);
               if (p.trail.length > 14) p.trail.shift();
             }
             for (var j = 0; j < p.trail.length; j++){
-              ctx.globalAlpha = (j/p.trail.length)*.20;
+              ctx.globalAlpha = (j/p.trail.length)*.38;
               ctx.fillStyle = "#bae6fd";
               ctx.beginPath(); ctx.arc(p.trail[j].x,p.trail[j].y,p.r*.55,0,6.29); ctx.fill();
             }
             var dg = ctx.createRadialGradient(p.x-p.r*.35,p.y-p.r*.4,p.r*.1,p.x,p.y,p.r*1.25);
-            dg.addColorStop(0,"rgba(255,255,255,.85)");
-            dg.addColorStop(.45,"rgba(186,230,253,.38)");
-            dg.addColorStop(1,"rgba(125,211,252,.10)");
-            ctx.globalAlpha = .8; ctx.fillStyle = dg;
+            dg.addColorStop(0,"rgba(255,255,255,.98)");
+            dg.addColorStop(.4,"rgba(186,230,253,.62)");
+            dg.addColorStop(1,"rgba(125,211,252,.28)");
+            ctx.globalAlpha = 1; ctx.fillStyle = dg;
+            ctx.shadowColor = "rgba(125,211,252,.75)"; ctx.shadowBlur = 7;
             ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,6.29); ctx.fill();
+            ctx.shadowBlur = 0;
+            ctx.strokeStyle = "rgba(224,242,254,.65)"; ctx.lineWidth = 1;
+            ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,6.29); ctx.stroke();
+            ctx.fillStyle = "rgba(255,255,255,.95)";
+            ctx.beginPath(); ctx.arc(p.x-p.r*.34,p.y-p.r*.38,Math.max(1,p.r*.2),0,6.29); ctx.fill();
             if (p.y > H+10) drops[i] = newDrop(false);
           }
           ctx.globalAlpha = 1;
@@ -3528,10 +3534,23 @@ Promise.all([logoReady, fontsReady]).then(boot);
             p.y += p.vy; p.x += Math.sin(t/900+p.ph)*p.sw*.45 + wind*.4;
             if (p.y > H+8){ p.y = -8; p.x = rnd(0,W); }
             if (p.x < -8) p.x = W+6; if (p.x > W+8) p.x = -6;
-            ctx.globalAlpha = .55 + .35*Math.sin(t*.001+p.ph);
-            ctx.fillStyle = "#f8fafc";
-            ctx.shadowColor = "rgba(226,232,240,.8)"; ctx.shadowBlur = 4;
-            ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,6.29); ctx.fill();
+            p.rot += p.vr;
+            ctx.globalAlpha = .72 + .28*Math.sin(t*.001+p.ph);
+            ctx.strokeStyle = "#f8fafc"; ctx.lineCap = "round";
+            ctx.lineWidth = Math.max(1.1, p.r*.16);
+            ctx.shadowColor = "rgba(226,232,240,.9)"; ctx.shadowBlur = 6;
+            ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(p.rot);
+            for (var a = 0; a < 6; a++){
+              ctx.rotate(Math.PI/3);
+              ctx.beginPath();
+              ctx.moveTo(0,0); ctx.lineTo(0,-p.r);
+              ctx.moveTo(0,-p.r*.55); ctx.lineTo(-p.r*.34,-p.r*.82);
+              ctx.moveTo(0,-p.r*.55); ctx.lineTo(p.r*.34,-p.r*.82);
+              ctx.moveTo(0,-p.r*.3); ctx.lineTo(-p.r*.24,-p.r*.52);
+              ctx.moveTo(0,-p.r*.3); ctx.lineTo(p.r*.24,-p.r*.52);
+              ctx.stroke();
+            }
+            ctx.restore();
           }
           ctx.shadowBlur = 0; ctx.globalAlpha = 1;
         }
