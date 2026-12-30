@@ -847,13 +847,78 @@
     .stat-card:hover{ transform:none; } }
 
 </style>
+<style>
+/* effects-weather-v3: všechny efekty a počasí jen v pozadí za boxy, text čitelný */
+.lg-bg{position:fixed;inset:0;z-index:-3;overflow:hidden;pointer-events:none;transition:background 1s ease}
+body[data-effect="sakura"] .lg-bg{background:radial-gradient(1100px 600px at 85% -10%,rgba(244,114,182,.32),transparent 60%),radial-gradient(900px 550px at -10% 25%,rgba(251,191,36,.16),transparent 60%),radial-gradient(800px 600px at 50% 115%,rgba(167,139,250,.28),transparent 60%),linear-gradient(180deg,#160b1e 0%,#0d0716 55%,#070510 100%)}
+body[data-effect="fireworks"] .lg-bg{background:radial-gradient(900px 500px at 50% -15%,rgba(251,191,36,.18),transparent 60%),radial-gradient(800px 550px at -10% 30%,rgba(139,92,246,.28),transparent 60%),radial-gradient(800px 600px at 110% 70%,rgba(86,204,242,.2),transparent 60%),linear-gradient(180deg,#080818 0%,#05050f 60%,#030309 100%)}
+body[data-effect="leaves"] .lg-bg{background:radial-gradient(1000px 600px at 85% -10%,rgba(249,115,22,.30),transparent 60%),radial-gradient(900px 550px at -10% 30%,rgba(220,38,38,.18),transparent 60%),radial-gradient(800px 600px at 50% 115%,rgba(217,119,6,.22),transparent 60%),linear-gradient(180deg,#1c0f0a 0%,#140a08 55%,#0d0605 100%)}
+body[data-effect="clean"] .lg-bg{background:radial-gradient(1000px 600px at 85% -12%,rgba(251,191,36,.28),transparent 60%),radial-gradient(900px 600px at -12% 30%,rgba(45,212,191,.22),transparent 60%),radial-gradient(900px 500px at 50% 118%,rgba(244,180,90,.20),transparent 62%),linear-gradient(180deg,#0b1626 0%,#0a1220 52%,#0d0f16 100%)}
+#lgSakuraTree{position:fixed;inset:0;width:100%;height:100%;z-index:-2;pointer-events:none;opacity:0;transition:opacity 1.2s ease,filter 1.2s ease}
+body[data-effect="sakura"] #lgSakuraTree{opacity:1}
+#lgFx,#lgWxFx{position:fixed;inset:0;z-index:-1;pointer-events:none}
+#lgFx{transition:opacity .9s ease}
+.lg-scrim{position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(4,5,14,.42),transparent 260px)}
+#lgFlash{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:0;background:radial-gradient(120% 75% at 50% -10%,rgba(238,242,255,.98),rgba(165,180,252,.6) 42%,rgba(99,102,241,.22) 72%,rgba(99,102,241,0) 100%)}
+main{position:relative;z-index:1}
+.lg-sun{position:fixed;top:-95px;right:-75px;width:300px;height:300px;z-index:-1;pointer-events:none;opacity:0;transition:opacity 1s ease}
+body[data-weather="sunny"] .lg-sun{opacity:1}
+.lg-sun .core{position:absolute;inset:78px;border-radius:50%;background:radial-gradient(circle at 42% 42%,#fffbeb,#fde68a 55%,#f59e0b);box-shadow:0 0 60px 30px rgba(253,224,71,.75),0 0 140px 70px rgba(251,191,36,.45)}
+.lg-sun .rays{position:absolute;inset:0;border-radius:50%;background:repeating-conic-gradient(from 0deg,rgba(253,224,71,.5) 0deg 7deg,transparent 7deg 24deg);-webkit-mask-image:radial-gradient(circle,transparent 88px,#000 96px,transparent 150px);mask-image:radial-gradient(circle,transparent 88px,#000 96px,transparent 150px);animation:lg-sun-spin 70s linear infinite}
+@keyframes lg-sun-spin{to{transform:rotate(360deg)}}
+.lg-clouds{position:fixed;inset:0 0 auto 0;height:46vh;z-index:-1;pointer-events:none;overflow:hidden;opacity:0;transition:opacity 1.2s ease}
+body[data-weather="sunny"] .lg-clouds,body[data-weather="cloud"] .lg-clouds,body[data-weather="rain"] .lg-clouds,body[data-weather="storm"] .lg-clouds{opacity:1}
+body[data-weather="sunny"] .lg-clouds{opacity:.75}
+.lg-cloud{position:absolute;border-radius:999px;filter:blur(6px);background:radial-gradient(closest-side,rgba(148,163,184,.55),rgba(100,116,139,.28) 70%,transparent);animation:lg-cloud-drift linear infinite}
+body[data-weather="sunny"] .lg-cloud{background:radial-gradient(closest-side,rgba(255,255,255,.95),rgba(255,255,255,.45) 70%,transparent)}
+body[data-weather="storm"] .lg-cloud{background:radial-gradient(closest-side,rgba(51,65,85,.85),rgba(30,41,59,.5) 70%,transparent)}
+@keyframes lg-cloud-drift{from{transform:translateX(-45vw)}to{transform:translateX(115vw)}}
+body[data-weather="sunny"] .lg-bg{background:radial-gradient(700px 500px at 88% -8%,rgba(255,224,130,.95),rgba(255,190,80,.35) 42%,transparent 68%),radial-gradient(900px 600px at -10% 20%,rgba(125,211,252,.55),transparent 60%),linear-gradient(180deg,#38bdf8 0%,#7dd3fc 45%,#bae6fd 78%,#e0f2fe 100%)}
+body[data-weather="cloud"] .lg-bg,body[data-weather="rain"] .lg-bg,body[data-weather="storm"] .lg-bg{background:radial-gradient(1000px 600px at 80% -10%,rgba(100,116,139,.35),transparent 60%),radial-gradient(800px 550px at -10% 40%,rgba(71,85,105,.28),transparent 60%),linear-gradient(180deg,#111827 0%,#0b1120 55%,#070b14 100%)}
+body[data-weather="sunny"] .lg-aurora{opacity:0!important}
+body[data-weather="cloud"] .lg-aurora{opacity:.28!important}
+body[data-weather="rain"] .lg-aurora,body[data-weather="storm"] .lg-aurora{opacity:.15!important}
+body[data-weather="snow"] .lg-aurora{opacity:.55!important}
+body[data-weather="clear"] .lg-aurora{opacity:1!important}
+body[data-weather="clear"] .lg-aurora.b{opacity:.9!important}
+body[data-weather="sunny"] .lg-scrim{background:linear-gradient(180deg,rgba(3,105,161,.35),transparent 300px)}
+body[data-weather="sunny"] .card,body[data-weather="sunny"] .row,body[data-weather="sunny"] .editor-card,body[data-weather="sunny"] .video,body[data-weather="sunny"] .result,body[data-weather="sunny"] .mono-box,body[data-weather="sunny"] .stairs-box,body[data-weather="sunny"] .count>div,body[data-weather="sunny"] .page-link,body[data-weather="sunny"] .logo-box,body[data-weather="sunny"] .stat,body[data-weather="sunny"] .guest,body[data-weather="sunny"] .board,body[data-weather="sunny"] .box,body[data-weather="sunny"] .btn{background:linear-gradient(150deg,rgba(8,47,73,.62),rgba(8,47,73,.45));border-color:rgba(255,255,255,.45)}
+body[data-weather="sunny"] main>header h1{color:#082f49;text-shadow:0 1px 0 rgba(255,255,255,.55)}
+#lgSnowCaps{opacity:0;transition:opacity 1.4s ease;filter:drop-shadow(0 3px 3px rgba(30,45,90,.35))}
+body[data-weather="snow"] #lgSnowCaps{opacity:1}
+body[data-effect="sakura"][data-weather="snow"] .lg-scrim{background:linear-gradient(180deg,rgba(10,6,20,.62),rgba(10,6,20,.28) 340px,transparent 520px)}
+body[data-effect="sakura"][data-weather="rain"] #lgSakuraTree,body[data-effect="sakura"][data-weather="storm"] #lgSakuraTree{filter:brightness(.66) saturate(.7) hue-rotate(-10deg)}
+body[data-effect="sakura"][data-weather="cloud"] #lgSakuraTree{filter:brightness(.82) saturate(.66)}
+body[data-effect="sakura"][data-weather="snow"] #lgSakuraTree{filter:brightness(1.12) saturate(.74)}
+body[data-effect="sakura"][data-weather="sunny"] #lgSakuraTree{filter:brightness(1.18) saturate(1.28)}
+body[data-effect="sakura"][data-weather="rain"] .lg-bg,body[data-effect="sakura"][data-weather="storm"] .lg-bg{background:radial-gradient(1000px 600px at 85% -10%,rgba(157,23,77,.26),transparent 60%),radial-gradient(900px 550px at -10% 25%,rgba(71,85,105,.3),transparent 60%),linear-gradient(180deg,#17121f 0%,#100c18 55%,#0a0812 100%)}
+body[data-effect="sakura"][data-weather="snow"] .lg-bg{background:radial-gradient(1100px 600px at 85% -10%,rgba(249,168,212,.3),transparent 60%),radial-gradient(900px 550px at -10% 25%,rgba(186,230,253,.26),transparent 60%),radial-gradient(800px 600px at 50% 115%,rgba(224,242,254,.18),transparent 60%),linear-gradient(180deg,#1b1428 0%,#120e20 55%,#0b0916 100%)}
+body[data-effect="sakura"][data-weather="cloud"] .lg-bg{background:radial-gradient(1000px 600px at 85% -10%,rgba(190,120,150,.2),transparent 60%),radial-gradient(900px 550px at -10% 30%,rgba(100,116,139,.26),transparent 60%),linear-gradient(180deg,#191420 0%,#120e18 55%,#0c0a12 100%)}
+body[data-effect="aurora"][data-weather="cloud"] .lg-aurora{opacity:.2!important}
+body[data-effect="aurora"][data-weather="cloud"] .lg-aurora.b{opacity:.14!important}
+body[data-effect="aurora"][data-weather="snow"] .lg-aurora{opacity:.6!important}
+body[data-effect="aurora"][data-weather="snow"] .lg-aurora.b{opacity:.45!important}
+body[data-effect="leaves"][data-weather="rain"] .lg-bg,body[data-effect="leaves"][data-weather="storm"] .lg-bg{background:radial-gradient(1000px 600px at 85% -10%,rgba(154,52,18,.24),transparent 60%),radial-gradient(900px 550px at -10% 30%,rgba(71,85,105,.28),transparent 60%),linear-gradient(180deg,#16100d 0%,#100b09 55%,#0a0706 100%)}
+body[data-effect="leaves"][data-weather="snow"] .lg-bg{background:radial-gradient(1000px 600px at 85% -10%,rgba(249,115,22,.2),transparent 60%),radial-gradient(900px 550px at -10% 25%,rgba(186,230,253,.22),transparent 60%),linear-gradient(180deg,#1a1216 0%,#120d12 55%,#0b080d 100%)}
+body[data-effect="leaves"][data-weather="cloud"] .lg-bg{background:radial-gradient(1000px 600px at 85% -10%,rgba(180,83,9,.18),transparent 60%),radial-gradient(900px 550px at -10% 30%,rgba(100,116,139,.24),transparent 60%),linear-gradient(180deg,#17120f 0%,#110d0b 55%,#0b0807 100%)}
+body[data-effect="fireworks"][data-weather="sunny"] #lgFx{opacity:.12}
+body[data-effect="fireworks"][data-weather="cloud"] #lgFx{opacity:.45}
+body[data-effect="fireworks"][data-weather="rain"] #lgFx,body[data-effect="fireworks"][data-weather="storm"] #lgFx{opacity:.3}
+body[data-effect="fireworks"][data-weather="snow"] #lgFx{opacity:.7}
+body[data-effect="clean"][data-weather="snow"] .lg-bg{background:radial-gradient(1000px 600px at 80% -10%,rgba(224,242,254,.22),transparent 60%),radial-gradient(800px 550px at -10% 40%,rgba(186,230,253,.18),transparent 60%),linear-gradient(180deg,#111827 0%,#0c1220 55%,#080d18 100%)}
+@media (prefers-reduced-motion:reduce){.lg-sun .rays,.lg-cloud{animation:none}}
+</style>
 </head>
 <body data-effect="aurora">
-<!-- liquid-glass-web-v2: pozadí a sezónní efekty jen za boxy -->
+<!-- liquid-glass-web-v2 + effects-weather-v3: pozadí a efekty jen za boxy -->
 <div class="lg-bg" aria-hidden="true"><div class="lg-aurora"></div><div class="lg-aurora b"></div><div class="lg-gradient"></div></div>
 <svg id="lgSakuraTree" aria-hidden="true" viewBox="0 0 1200 1000" preserveAspectRatio="xMinYMax slice"></svg>
 <canvas id="lgFx" aria-hidden="true"></canvas>
+<div class="lg-sun" aria-hidden="true"><div class="rays"></div><div class="core"></div></div>
+<div class="lg-clouds" aria-hidden="true"><div class="lg-cloud" style="width:420px;height:120px;top:18px;left:0;animation-duration:95s"></div><div class="lg-cloud" style="width:560px;height:150px;top:70px;left:0;animation-duration:130s;animation-delay:-55s"></div><div class="lg-cloud" style="width:340px;height:100px;top:130px;left:0;animation-duration:80s;animation-delay:-30s"></div><div class="lg-cloud" style="width:640px;height:160px;top:-30px;left:0;animation-duration:160s;animation-delay:-100s"></div></div>
 <div class="lg-scrim" aria-hidden="true"></div>
+<div id="lgFlash" aria-hidden="true"></div>
+<canvas id="lgWxFx" aria-hidden="true"></canvas>
 <main id="view-prehled">
   <header style="padding-bottom:16px">
     <h1>Cesta k 1 000 odběratelům</h1>
@@ -1100,268 +1165,11 @@ renderStairs("stairsHours",HOURS,
   "Celé schodiště až k 8 000 h je vyšlapané.");
 
 
-/* ---- Liquid Glass: sezónní efekty + klikací karty statistik ----
-   (liquid-glass-web-v2, aurora-shooting-stars-v2, aurora-comets-v1) Efekty běží jen v pozadí za boxy.
-   Sezóna podle data návštěvníka: 31. 12. a 1. 1. pomalý ohňostroj,
-   prosinec–únor polární záře, březen–květen sakura, červen–srpen
-   čisté sklo, září–listopad listí. Gradient nikdy automaticky,
-   jen náhled ?effect=gradient. Náhledové parametry datum přebíjejí:
-   ?effect=fireworks|aurora|sakura|leaves|gradient|clean */
+/* ---- Liquid Glass: klikací karty statistik ----
+   Sezónní efekty a počasí jsou ve společném bloku effects-weather-v3
+   na konci stránky, stejném jako na Linktree. */
 (function(){
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var forced = null;
-  try { forced = new URLSearchParams(location.search).get("effect"); } catch(e) {}
-  var allowed = ["fireworks","aurora","sakura","leaves","gradient","clean"];
-  var effect;
-  if (forced && allowed.indexOf(forced) >= 0) effect = forced;
-  else {
-    var now = new Date(), m = now.getMonth()+1, d = now.getDate();
-    if ((m===12 && d===31) || (m===1 && d===1)) effect = "fireworks";
-    else if (m===12 || m<=2) effect = "aurora";
-    else if (m>=3 && m<=5) effect = "sakura";
-    else if (m>=9 && m<=11) effect = "leaves";
-    else effect = "clean";
-  }
-  document.body.setAttribute("data-effect", effect);
-  window.__lgEffect = effect;
-
-  /* sakurový strom: kmen, větve a koruna (jen jaro / náhled) */
-  if (effect === "sakura") (function buildTree(){
-    var tree = document.getElementById("lgSakuraTree");
-    if (!tree) return;
-    var NS = "http://www.w3.org/2000/svg";
-    function el(name, attrs){ var n=document.createElementNS(NS,name);
-      for (var k in attrs) n.setAttribute(k,attrs[k]); return n; }
-    var seed = 42;
-    function rnd(a,b){ seed=(seed*1103515245+12345)%2147483648; return a+(seed/2147483648)*(b-a); }
-    var defs = el("defs",{});
-    defs.innerHTML =
-      '<radialGradient id="lgCanopy"><stop offset="0" stop-color="#f9a8d4" stop-opacity=".34"/>'
-      + '<stop offset=".6" stop-color="#f472b6" stop-opacity=".16"/>'
-      + '<stop offset="1" stop-color="#f472b6" stop-opacity="0"/></radialGradient>'
-      + '<linearGradient id="lgBark" x1="0" y1="1" x2="0" y2="0">'
-      + '<stop offset="0" stop-color="#241318"/><stop offset="1" stop-color="#4a2c33"/></linearGradient>';
-    tree.appendChild(defs);
-    [[300,210,330],[560,130,280],[120,330,240],[760,90,220]].forEach(function(c){
-      tree.appendChild(el("ellipse",{cx:c[0],cy:c[1],rx:c[2],ry:c[2]*.62,fill:"url(#lgCanopy)"}));
-    });
-    var branches = [
-      { pts:[[215,430],[330,330],[480,250],[650,190],[830,140]], w:15 },
-      { pts:[[205,470],[300,390],[420,330],[560,290],[700,260]], w:11 },
-      { pts:[[225,400],[300,280],[400,190],[520,120],[650,70]],  w:12 },
-      { pts:[[195,500],[130,420],[70,340],[30,260]],              w:10 },
-      { pts:[[235,380],[360,300],[500,240],[640,205]],            w:8 },
-      { pts:[[215,440],[180,330],[170,230],[200,140]],            w:9 },
-      { pts:[[480,250],[560,190],[640,150]],                      w:6 },
-      { pts:[[420,330],[500,300],[590,285]],                      w:6 },
-      { pts:[[330,330],[380,250],[430,185]],                      w:6 }
-    ];
-    tree.appendChild(el("path",{
-      d:"M60,1010 C95,830 130,680 168,560 C188,495 202,455 218,415 L252,425 C232,480 218,540 205,610 C182,730 168,870 172,1010 Z",
-      fill:"url(#lgBark)", opacity:".96" }));
-    tree.appendChild(el("path",{ d:"M105,1010 C130,860 160,700 195,560", fill:"none",
-      stroke:"rgba(255,205,220,.16)", "stroke-width":7, "stroke-linecap":"round" }));
-    branches.forEach(function(b){
-      var d = "M"+b.pts.map(function(pt){return pt[0]+","+pt[1];}).join(" L");
-      tree.appendChild(el("path",{d:d, fill:"none", stroke:"#3a2229",
-        "stroke-width":b.w, "stroke-linecap":"round", "stroke-linejoin":"round", opacity:".95"}));
-      tree.appendChild(el("path",{d:d, fill:"none", stroke:"rgba(255,205,220,.13)",
-        "stroke-width":Math.max(2,b.w*.32), "stroke-linecap":"round", "stroke-linejoin":"round"}));
-    });
-    var pinks = ["#fbcfe8","#f9a8d4","#f472b6","#fce7f3","#fda4af"];
-    function blossom(x,y,r){
-      var g = el("g",{});
-      for (var i=0;i<5;i++){
-        var a = i/5*Math.PI*2 + rnd(-.2,.2);
-        g.appendChild(el("circle",{
-          cx:(x+Math.cos(a)*r*.62).toFixed(1), cy:(y+Math.sin(a)*r*.62).toFixed(1),
-          r:(r*.58).toFixed(1), fill:pinks[Math.floor(rnd(0,pinks.length))],
-          opacity:rnd(.75,.98).toFixed(2) }));
-      }
-      g.appendChild(el("circle",{cx:x.toFixed(1),cy:y.toFixed(1),r:(r*.3).toFixed(1),fill:"#fff7ed",opacity:".95"}));
-      g.appendChild(el("circle",{cx:x.toFixed(1),cy:y.toFixed(1),r:(r*.14).toFixed(1),fill:"#f59e0b"}));
-      tree.appendChild(g);
-    }
-    branches.forEach(function(b){
-      for (var i=0;i<b.pts.length-1;i++){
-        var a=b.pts[i], c=b.pts[i+1];
-        var len = Math.hypot(c[0]-a[0], c[1]-a[1]);
-        var n = Math.max(2, Math.round(len/52));
-        for (var j=0;j<=n;j++){
-          var t=j/n;
-          var x=a[0]+(c[0]-a[0])*t + rnd(-34,34);
-          var y=a[1]+(c[1]-a[1])*t + rnd(-30,30);
-          blossom(x,y,rnd(9,17));
-          if (rnd(0,1)>.45) blossom(x+rnd(-30,30), y+rnd(-24,24), rnd(6,11));
-        }
-      }
-    });
-    for (var k=0;k<26;k++) blossom(rnd(60,860), rnd(30,360), rnd(5,10));
-  })();
-
-  /* canvas částice: hvězdy / lístky / listí / ohňostroj */
-  var canvas = document.getElementById("lgFx");
-  if (canvas && effect !== "clean" && effect !== "gradient") {
-    var ctx = canvas.getContext("2d");
-    var W=0, H=0, parts=[], rockets=[], sparks=[], flashes=[], nextLaunch=0;
-    var meteor=null, nextMeteor=performance.now()+800;
-    var comet=null, nextComet=performance.now()+6000+Math.random()*4000;
-    function rnd(a,b){ return a + Math.random()*(b-a); }
-    function seedParts(){
-      parts=[]; rockets=[]; sparks=[]; flashes=[];
-      var i, n;
-      if (effect==="aurora" || effect==="fireworks") {
-        n = Math.min(150, Math.floor(W/9));
-        for (i=0;i<n;i++) parts.push({x:rnd(0,W),y:rnd(0,H),r:rnd(.6,1.9),p:rnd(0,6.28),s:rnd(.4,1.4)});
-      } else if (effect==="sakura") {
-        n = Math.min(40, Math.floor(W/30));
-        for (i=0;i<n;i++) parts.push({x:rnd(0,W),y:rnd(-H,H),r:rnd(5,11),p:rnd(0,6.28),
-          vy:rnd(.45,1.15),vx:rnd(-.35,.6),rot:rnd(0,6.28),vr:rnd(-.02,.02)});
-      } else if (effect==="leaves") {
-        n = Math.min(34, Math.floor(W/34));
-        var cols=["#e07a2f","#c94f2e","#e3a72f","#a85b2a"];
-        for (i=0;i<n;i++) parts.push({x:rnd(0,W),y:rnd(-H,H),r:rnd(6,13),p:rnd(0,6.28),
-          vy:rnd(.5,1.25),vx:rnd(-.4,.5),rot:rnd(0,6.28),vr:rnd(-.025,.025),col:cols[i%4]});
-      }
-    }
-    function resize(){ W=canvas.width=window.innerWidth; H=canvas.height=window.innerHeight; seedParts(); }
-    var FW_COLORS=["#fbbf24","#f9a8d4","#7dd3fc","#c4b5fd","#86efac","#fda4af"];
-    function launch(now){
-      rockets.push({x:rnd(W*.18,W*.82), y:H+8, vy:rnd(-7.2,-6.0), vx:rnd(-.35,.35),
-        target:rnd(H*.16,H*.4),
-        color:FW_COLORS[Math.floor(Math.random()*FW_COLORS.length)], trail:[]});
-      nextLaunch = now + rnd(2600,3400); /* jedna raketa zhruba každé 3 s */
-    }
-    function explode(pt){
-      flashes.push({x:pt.x,y:pt.y,r:6,life:1,color:pt.color});
-      [{n:44,sp:2.5,size:2.3},{n:30,sp:1.55,size:1.9},{n:16,sp:.8,size:1.6}]
-      .forEach(function(ring,ri){
-        for (var j=0;j<ring.n;j++){
-          var ang=j/ring.n*Math.PI*2 + ri*.35 + rnd(-.04,.04);
-          var sp=ring.sp*rnd(.88,1.05);
-          sparks.push({x:pt.x,y:pt.y,px:pt.x,py:pt.y,
-            vx:Math.cos(ang)*sp, vy:Math.sin(ang)*sp,
-            life:1, decay:rnd(.0032,.0052), color:pt.color,
-            size:ring.size*rnd(.8,1.15), tw:rnd(0,6.28), gold:Math.random()<.22});
-        }
-      });
-    }
-    function frame(t){
-      if (!document.hidden) {
-        ctx.clearRect(0,0,W,H);
-        var i, pt;
-        if (effect==="aurora" || effect==="fireworks") {
-          for (i=0;i<parts.length;i++){ pt=parts[i];
-            var a=.35+.65*Math.abs(Math.sin(t*.0006*pt.s+pt.p));
-            ctx.globalAlpha=a*.85; ctx.fillStyle="#eaf2ff";
-            ctx.beginPath(); ctx.arc(pt.x,pt.y,pt.r,0,6.29); ctx.fill();
-          }
-          ctx.globalAlpha=1;
-          /* občasná padající hvězda a pomalejší kometa s delším ohonem
-             v polární záři (aurora-shooting-stars-v2, aurora-comets-v1):
-             max jedna od každé, jen v pozadí za boxy */
-          if (effect==="aurora") {
-            [["star"],["comet"]].forEach(function(kindArr){
-              var isComet = kindArr[0]==="comet";
-              var obj = isComet ? comet : meteor;
-              if (!obj && t>=(isComet?nextComet:nextMeteor)) {
-                var dir=Math.random()<.5?1:-1;
-                obj = isComet
-                  ? {x:rnd(W*.12,W*.88),y:rnd(H*.03,H*.30),vx:dir*rnd(2.2,3.2),vy:rnd(1.0,1.6),
-                     life:0,max:rnd(190,270),tail:rnd(260,340),width:3.6,head:4.6,alpha:.85}
-                  : {x:rnd(W*.12,W*.88),y:rnd(H*.03,H*.36),vx:dir*rnd(5.5,8),vy:rnd(2.6,3.8),
-                     life:0,max:rnd(75,105),tail:130,width:2.4,head:2.6,alpha:.9};
-                if (isComet) comet=obj; else meteor=obj;
-              }
-              if (!obj) return;
-              obj.x+=obj.vx; obj.y+=obj.vy; obj.life++;
-              var mk=obj.life/obj.max;
-              if (mk>=1 || obj.x<-380 || obj.x>W+380 || obj.y>H+80) {
-                if (isComet){ comet=null; nextComet=t+rnd(18000,30000); }
-                else { meteor=null; nextMeteor=t+rnd(4000,9000); }
-                return;
-              }
-              var fade=Math.sin(Math.PI*mk);
-              var spd=Math.hypot(obj.vx,obj.vy);
-              var tx=obj.x-obj.vx/spd*obj.tail, ty=obj.y-obj.vy/spd*obj.tail;
-              var mg=ctx.createLinearGradient(tx,ty,obj.x,obj.y);
-              mg.addColorStop(0,"rgba(190,242,255,0)");
-              mg.addColorStop(.7,"rgba(190,242,255,"+(.35*obj.alpha*fade)+")");
-              mg.addColorStop(1,"rgba(240,249,255,"+(obj.alpha*fade)+")");
-              ctx.strokeStyle=mg; ctx.lineWidth=obj.width; ctx.lineCap="round";
-              ctx.shadowColor="rgba(165,243,252,.85)"; ctx.shadowBlur=isComet?14:8;
-              ctx.beginPath(); ctx.moveTo(tx,ty); ctx.lineTo(obj.x,obj.y); ctx.stroke();
-              ctx.globalAlpha=.95*fade; ctx.fillStyle="#ffffff";
-              ctx.beginPath(); ctx.arc(obj.x,obj.y,obj.head,0,6.29); ctx.fill();
-              ctx.shadowBlur=0; ctx.globalAlpha=1;
-            });
-          }
-        }
-        if (effect==="sakura" || effect==="leaves") {
-          for (i=0;i<parts.length;i++){ pt=parts[i];
-            pt.y+=pt.vy; pt.x+=pt.vx+Math.sin(t*.001+pt.p)*.6; pt.rot+=pt.vr;
-            if (pt.y>H+16){ pt.y=-16; pt.x=rnd(0,W); }
-            if (pt.x>W+16) pt.x=-16;
-            ctx.save(); ctx.translate(pt.x,pt.y); ctx.rotate(pt.rot);
-            ctx.globalAlpha=.82; ctx.fillStyle= effect==="sakura" ? "#f9a8d4" : pt.col;
-            ctx.beginPath(); ctx.ellipse(0,0,pt.r,pt.r*.62,0,0,6.29); ctx.fill();
-            ctx.globalAlpha=.5; ctx.fillStyle= effect==="sakura" ? "#fbcfe8" : "rgba(255,255,255,.55)";
-            ctx.beginPath(); ctx.ellipse(-pt.r*.25,-pt.r*.18,pt.r*.55,pt.r*.34,0,0,6.29); ctx.fill();
-            ctx.restore();
-          }
-          ctx.globalAlpha=1;
-        }
-        if (effect==="fireworks") {
-          if (t>=nextLaunch && rockets.length<1) launch(t);
-          for (i=rockets.length-1;i>=0;i--){ pt=rockets[i];
-            pt.trail.push({x:pt.x,y:pt.y});
-            if (pt.trail.length>16) pt.trail.shift();
-            pt.x+=pt.vx; pt.y+=pt.vy; pt.vy+=.045; /* pomalý vzlet */
-            for (var j=0;j<pt.trail.length;j++){
-              ctx.globalAlpha=(j/pt.trail.length)*.4; ctx.fillStyle="#fde68a";
-              ctx.beginPath(); ctx.arc(pt.trail[j].x,pt.trail[j].y,1.6,0,6.29); ctx.fill();
-            }
-            ctx.globalAlpha=.95; ctx.fillStyle="#fff7ed";
-            ctx.beginPath(); ctx.arc(pt.x,pt.y,2.4,0,6.29); ctx.fill();
-            if (pt.y<=pt.target || pt.vy>=-1.4){ explode(pt); rockets.splice(i,1); }
-          }
-          for (i=flashes.length-1;i>=0;i--){ pt=flashes[i];
-            pt.r+=2.6; pt.life-=.045;
-            if (pt.life<=0){ flashes.splice(i,1); continue; }
-            var grad=ctx.createRadialGradient(pt.x,pt.y,0,pt.x,pt.y,pt.r*2.6);
-            grad.addColorStop(0,"rgba(255,250,235,"+(.5*pt.life)+")");
-            grad.addColorStop(.4,pt.color);
-            grad.addColorStop(1,"rgba(0,0,0,0)");
-            ctx.globalAlpha=.55*pt.life; ctx.fillStyle=grad;
-            ctx.beginPath(); ctx.arc(pt.x,pt.y,pt.r*2.6,0,6.29); ctx.fill();
-          }
-          ctx.lineCap="round";
-          for (i=sparks.length-1;i>=0;i--){ pt=sparks[i];
-            pt.px=pt.x; pt.py=pt.y;
-            pt.x+=pt.vx; pt.y+=pt.vy;
-            pt.vy+=.016; pt.vx*=.992; pt.vy*=.995;
-            pt.life-=pt.decay; /* dlouhé dohasínání */
-            if (pt.life<=0){ sparks.splice(i,1); continue; }
-            var tw=.72+.28*Math.sin(t*.012+pt.tw);
-            var alpha=Math.min(1,pt.life*1.6)*tw;
-            ctx.globalAlpha=alpha*.55; ctx.strokeStyle=pt.gold?"#fcd34d":pt.color;
-            ctx.lineWidth=pt.size*.9;
-            ctx.beginPath(); ctx.moveTo(pt.px-pt.vx*2.4,pt.py-pt.vy*2.4);
-            ctx.lineTo(pt.x,pt.y); ctx.stroke();
-            ctx.globalAlpha=alpha; ctx.fillStyle=pt.gold?"#fef3c7":pt.color;
-            ctx.beginPath(); ctx.arc(pt.x,pt.y,pt.size*.72,0,6.29); ctx.fill();
-          }
-          ctx.globalAlpha=1;
-        }
-      }
-      if (!reduced) requestAnimationFrame(frame);
-    }
-    window.addEventListener("resize", resize);
-    resize();
-    if (effect==="fireworks") nextLaunch = performance.now()+500;
-    if (reduced) frame(performance.now()); else requestAnimationFrame(frame);
-  }
-
   /* klikací karty statistik: zvýraznit, přepnout graf a sjet k němu.
      Graf je v zamčené části — bez přihlášení klik jen zvýrazní kartu
      a jemně upozorní, nic nerozbije a zamčený obsah neprozradí. */
@@ -3367,241 +3175,914 @@ Promise.all([logoReady, fontsReady]).then(boot);
 })();
 </script>
 
-<!-- weather-cz-v2 (snehove vlocky + vyraznejsi dest): varianty sezónních témat podle počasí, průměr z celého Česka
-     (Praha, Brno, Ostrava, Plzeň, Hradec Králové přes Open-Meteo bez klíče).
-     Sezónní téma podle data zůstává základ, počasí ho jen upravuje:
-     jasno = víc hvězd + padající hvězdy, zataženo = tlumenější záře,
-     déšť = kapky na skle, sníh = jemný sníh (jen když opravdu sněží),
-     bouřka = déšť + občasný blesk v dálce. Když API selže, běží stránka
-     jako dosud. ?effect= počasí přebíjí; náhled počasí: ?weather=clear|cloud|rain|snow|storm.
-     Denní aktualizace tenhle blok nesmí odstranit, na obou stránkách stejný. -->
-<style>
-  #wxFx{position:fixed;inset:0;pointer-events:none}
-  body[data-weather="cloud"] .lg-aurora{opacity:.30!important}
-  body[data-weather="cloud"] .lg-aurora.b{opacity:.22!important}
-  body[data-weather="rain"] .lg-aurora,body[data-weather="storm"] .lg-aurora{opacity:.45!important}
-  body[data-weather="rain"] .lg-aurora.b,body[data-weather="storm"] .lg-aurora.b{opacity:.35!important}
-  body[data-weather="snow"] .lg-aurora{opacity:.65!important}
-  body[data-weather="snow"] .lg-aurora.b{opacity:.5!important}
-  body[data-weather="clear"] .lg-aurora{opacity:1!important}
-  body[data-weather="clear"] .lg-aurora.b{opacity:.9!important}
-</style>
+<!-- effects-weather-v3: schválený náhled nahled-prehledu-liquid-glass nasazený live.
+     Bujná sakura, počasí v pozadí za boxy, počasí mění téma, rozvětvený blesk,
+     letní písník s nafukovacím míčem, déšť jen kapky na skle bez splash efektu,
+     sníh jako vločky, sluníčko. Počasí = průměr z celého Česka přes Open-Meteo.
+     ?effect=fireworks|aurora|sakura|leaves|gradient|clean a
+     ?weather=clear|sunny|cloud|rain|snow|storm; gradient nikdy automaticky.
+     Denní aktualizace tenhle blok nesmí odstranit ani rozejít mezi stránkami. -->
 <script>
 (function(){
   "use strict";
-  var params;
-  try { params = new URLSearchParams(location.search); } catch(e) { return; }
-  var forcedWx = params.get("weather");
-  var allowed = ["clear","cloud","rain","snow","storm"];
-  /* ?effect= náhled počasí přebíjí, ledaže je zadané i ?weather= */
-  if (params.get("effect") && !forcedWx) return;
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-  function classify(code){
-    if (code === 95 || code === 96 || code === 99) return "storm";
-    if ([71,73,75,77,85,86].indexOf(code) >= 0) return "snow";
-    if ([51,53,55,56,57,61,63,65,66,67,80,81,82].indexOf(code) >= 0) return "rain";
-    if (code === 0 || code === 1) return "clear";
-    return "cloud"; /* 2,3 oblačno/zataženo, 45,48 mlha */
+  var params = new URLSearchParams(location.search);
+  var forcedEffect = params.get("effect");
+  var aliases = {autumn:"leaves", petals:"sakura", none:"clean"};
+  if(aliases[forcedEffect]) forcedEffect = aliases[forcedEffect];
+  var allowedEffects = ["fireworks","aurora","sakura","leaves","gradient","clean"];
+  var effect;
+  if(forcedEffect && allowedEffects.indexOf(forcedEffect) >= 0) effect = forcedEffect;
+  else {
+    var now = new Date(), m = now.getMonth()+1, d = now.getDate();
+    if((m===12 && d===31) || (m===1 && d===1)) effect = "fireworks";
+    else if(m===12 || m<=2) effect = "aurora";
+    else if(m>=3 && m<=5) effect = "sakura";
+    else if(m>=9 && m<=11) effect = "leaves";
+    else effect = "clean";
   }
-  function prevailing(codes){
-    var counts = {}, i, k;
-    for (i = 0; i < codes.length; i++){ k = classify(codes[i]); counts[k] = (counts[k]||0) + 1; }
-    /* převažující stav; při shodě rozhoduje výraznější počasí */
-    var order = ["storm","snow","rain","cloud","clear"], best = null, bestN = -1;
-    for (i = 0; i < order.length; i++){
-      if ((counts[order[i]]||0) > bestN){ bestN = counts[order[i]]||0; best = order[i]; }
+  document.body.setAttribute("data-effect", effect);
+  if(["fireworks","aurora","gradient","sakura"].indexOf(effect) >= 0) document.body.classList.add(effect);
+  window.__lgEffect = effect;
+  var weather = "none";
+  window.__wxWeather = weather;
+  if(effect === "sakura") (function buildTree(){
+    var tree = document.getElementById("lgSakuraTree");
+    var NS = "http://www.w3.org/2000/svg";
+    function el(name, attrs){
+      var n = document.createElementNS(NS, name);
+      for(var k in attrs) n.setAttribute(k, attrs[k]);
+      return n;
     }
+    var seed = 42;
+    function rnd(a,b){ seed = (seed*1103515245 + 12345) % 2147483648; return a + (seed/2147483648)*(b-a); }
+
+    /* měkká záře koruny */
+    var defs = el("defs", {});
+    defs.innerHTML =
+      '<radialGradient id="lgCanopy"><stop offset="0" stop-color="#f9a8d4" stop-opacity=".46"/>'
+      + '<stop offset=".6" stop-color="#f472b6" stop-opacity=".24"/>'
+      + '<stop offset="1" stop-color="#f472b6" stop-opacity="0"/></radialGradient>'
+      + '<linearGradient id="lgBark" x1="0" y1="1" x2="0" y2="0">'
+      + '<stop offset="0" stop-color="#241318"/><stop offset="1" stop-color="#4a2c33"/></linearGradient>'
+      + '<linearGradient id="lgSnowGrad" x1="0" y1="0" x2="0" y2="1">'
+      + '<stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#eef5ff"/>'
+      + '<stop offset="1" stop-color="#c3d7f2"/></linearGradient>';
+    tree.appendChild(defs);
+    [[280,200,440],[580,120,400],[920,150,350],[90,360,320],[460,310,380],[1120,70,280],[720,280,300]].forEach(function(c){
+      tree.appendChild(el("ellipse",{cx:c[0],cy:c[1],rx:c[2],ry:c[2]*.62,fill:"url(#lgCanopy)"}));
+    });
+
+    /* větve: body od kmene ven */
+    var branches = [
+      { pts:[[225,420],[350,320],[520,240],[720,180],[930,130],[1120,95]], w:26 },
+      { pts:[[215,470],[320,390],[470,330],[640,290],[810,265],[970,250]], w:19 },
+      { pts:[[235,395],[320,270],[440,180],[590,110],[760,60],[920,30]],  w:21 },
+      { pts:[[205,505],[140,420],[80,330],[35,240],[15,150]],              w:17 },
+      { pts:[[245,375],[390,295],[550,235],[710,200],[860,180]],            w:14 },
+      { pts:[[225,445],[195,330],[190,220],[225,120],[280,45]],             w:16 },
+      { pts:[[520,240],[620,175],[730,135],[840,110]],                      w:11 },
+      { pts:[[470,330],[570,295],[680,275],[790,268]],                      w:11 },
+      { pts:[[350,320],[410,235],[480,165],[560,115]],                      w:11 },
+      { pts:[[720,180],[800,240],[880,300],[950,370]],                      w:9 },
+      { pts:[[640,290],[720,345],[800,405],[870,475]],                      w:8 },
+      { pts:[[320,390],[260,300],[225,210],[215,120]],                      w:9 },
+      { pts:[[930,130],[1000,195],[1060,270],[1105,355]],                   w:8 },
+      { pts:[[440,180],[420,95],[425,20]],                                  w:8 },
+      { pts:[[140,420],[60,380],[-10,350]],                                 w:9 }
+    ];
+
+    /* kmen */
+    tree.appendChild(el("path",{
+      d:"M-10,1010 C35,840 80,670 130,535 C160,455 190,405 222,368 L292,388 C255,455 228,545 208,650 C188,770 185,900 215,1010 Z",
+      fill:"url(#lgBark)", opacity:".96"
+    }));
+    tree.appendChild(el("path",{
+      d:"M70,1010 C100,850 140,690 185,545", fill:"none",
+      stroke:"rgba(255,205,220,.16)", "stroke-width":12, "stroke-linecap":"round"
+    }));
+
+    /* větve */
+    branches.forEach(function(b){
+      var d = "M"+b.pts.map(function(p){return p[0]+","+p[1];}).join(" L");
+      tree.appendChild(el("path",{d:d, fill:"none", stroke:"#3a2229",
+        "stroke-width":b.w, "stroke-linecap":"round", "stroke-linejoin":"round", opacity:".95"}));
+      tree.appendChild(el("path",{d:d, fill:"none", stroke:"rgba(255,205,220,.13)",
+        "stroke-width":Math.max(2,b.w*.32), "stroke-linecap":"round", "stroke-linejoin":"round"}));
+    });
+
+    /* květy podél větví */
+    var pinks = ["#fbcfe8","#f9a8d4","#f472b6","#fce7f3","#fda4af"];
+    function blossom(x,y,r){
+      var g = el("g",{});
+      var petals = r>=15 ? 5 : 3;
+      for(var i=0;i<petals;i++){
+        var a = i/petals*Math.PI*2 + rnd(-.2,.2);
+        g.appendChild(el("circle",{
+          cx:(x+Math.cos(a)*r*.62).toFixed(1), cy:(y+Math.sin(a)*r*.62).toFixed(1),
+          r:(r*.58).toFixed(1), fill:pinks[Math.floor(rnd(0,pinks.length))], opacity:rnd(.75,.98).toFixed(2)
+        }));
+      }
+      g.appendChild(el("circle",{cx:x.toFixed(1),cy:y.toFixed(1),r:(r*.3).toFixed(1),fill:"#fff7ed",opacity:".95"}));
+      g.appendChild(el("circle",{cx:x.toFixed(1),cy:y.toFixed(1),r:(r*.14).toFixed(1),fill:"#f59e0b"}));
+      tree.appendChild(g);
+    }
+    branches.forEach(function(b){
+      for(var i=0;i<b.pts.length-1;i++){
+        var a=b.pts[i], c=b.pts[i+1];
+        var len = Math.hypot(c[0]-a[0], c[1]-a[1]);
+        var n = Math.max(3, Math.round(len/28));
+        for(var j=0;j<=n;j++){
+          var t=j/n;
+          var x=a[0]+(c[0]-a[0])*t + rnd(-58,58);
+          var y=a[1]+(c[1]-a[1])*t + rnd(-50,50);
+          blossom(x,y,rnd(13,25));
+          blossom(x+rnd(-42,42), y+rnd(-36,36), rnd(9,17));
+          if(rnd(0,1)>.3) blossom(x+rnd(-55,55), y+rnd(-44,44), rnd(7,13));
+        }
+      }
+    });
+    /* hustá koruna: shluky květů vyplní celý objem koruny */
+    var canopy = [[280,195,300,150],[580,120,320,130],[920,145,300,135],
+                  [90,350,190,150],[470,300,280,140],[720,265,260,125],[1120,80,190,110]];
+    for(var k=0;k<260;k++){
+      var c = canopy[Math.floor(rnd(0,canopy.length))];
+      var gx = (rnd(-1,1)+rnd(-1,1))/2, gy = (rnd(-1,1)+rnd(-1,1))/2;
+      blossom(c[0]+gx*c[2], c[1]+gy*c[3], rnd(8,19));
+    }
+
+    /* sníh usazený na koruně a větvích — vidět jen při sněžení */
+    var caps = el("g",{id:"lgSnowCaps"});
+
+    /* hromádky sněhu na horní straně koruny: ploché kopce s modravým stínem pod sebou */
+    canopy.forEach(function(c){
+      for(var m=0;m<10;m++){
+        var dx = rnd(-.92,.92);
+        var topY = c[1] - c[3]*Math.sqrt(Math.max(0,1-dx*dx))*rnd(.42,.96);
+        var mx = c[0] + dx*c[2], mw = rnd(15,40), mh = rnd(3.5,8.5);
+        caps.appendChild(el("ellipse",{
+          cx:mx.toFixed(1), cy:(topY+mh*.32).toFixed(1),
+          rx:(mw*.96).toFixed(1), ry:(mh*.5).toFixed(1),
+          fill:"#a9c6e8", opacity:rnd(.25,.45).toFixed(2)}));
+        caps.appendChild(el("path",{
+          d:"M"+(mx-mw).toFixed(1)+","+topY.toFixed(1)
+            +" Q"+(mx-mw*.45).toFixed(1)+","+(topY-mh*1.7).toFixed(1)
+            +" "+mx.toFixed(1)+","+(topY-mh*1.55).toFixed(1)
+            +" Q"+(mx+mw*.5).toFixed(1)+","+(topY-mh*1.8).toFixed(1)
+            +" "+(mx+mw).toFixed(1)+","+topY.toFixed(1)
+            +" Q"+mx.toFixed(1)+","+(topY+mh*.55).toFixed(1)
+            +" "+(mx-mw).toFixed(1)+","+topY.toFixed(1)+" Z",
+          fill:"url(#lgSnowGrad)", opacity:rnd(.6,.86).toFixed(2)}));
+        /* lesklý hřeben hromádky */
+        caps.appendChild(el("path",{
+          d:"M"+(mx-mw*.62).toFixed(1)+","+(topY-mh*.95).toFixed(1)
+            +" Q"+mx.toFixed(1)+","+(topY-mh*1.75).toFixed(1)
+            +" "+(mx+mw*.6).toFixed(1)+","+(topY-mh*.9).toFixed(1),
+          fill:"none", stroke:"#ffffff", "stroke-width":rnd(2,3.6).toFixed(1),
+          "stroke-linecap":"round", opacity:rnd(.65,.95).toFixed(2)}));
+      }
+    });
+
+    /* souvislá vrstva sněhu na horní straně každé větve:
+       hrbolatý horní okraj, spodní okraj kopíruje větev, na strmých větvích tenčí */
+    branches.forEach(function(b){
+      for(var i=0;i<b.pts.length-1;i++){
+        var a=b.pts[i], c2=b.pts[i+1];
+        var dx=c2[0]-a[0], dy=c2[1]-a[1];
+        var len=Math.hypot(dx,dy); if(len<8) continue;
+        var nx=-dy/len, ny=dx/len;
+        if(ny>0){ nx=-nx; ny=-ny; } /* normála míří nahoru */
+        var horiz=Math.abs(dx)/len;
+        if(horiz<.45 || rnd(0,1)<.28) continue;
+        var steps=Math.max(4,Math.round(len/22));
+        var top=[], bot=[], phase=rnd(0,6.28);
+        for(var j=0;j<=steps;j++){
+          var t=j/steps;
+          var px=a[0]+dx*t, py=a[1]+dy*t;
+          var taper=Math.sin(Math.PI*Math.min(1,Math.max(0,t)))*.55+.45;
+          var thick=(1.5+Math.sin(phase+t*9)*.9+rnd(0,1.3))*(0.3+0.7*horiz)*taper
+                    + b.w*.1;
+          top.push([px+nx*thick, py+ny*thick]);
+          bot.push([px+nx*b.w*.02, py+ny*b.w*.02]);
+        }
+        var d="M"+top.map(function(p){return p[0].toFixed(1)+","+p[1].toFixed(1);}).join(" L")
+             +" L"+bot.reverse().map(function(p){return p[0].toFixed(1)+","+p[1].toFixed(1);}).join(" L")+" Z";
+        caps.appendChild(el("path",{d:d, fill:"url(#lgSnowGrad)", opacity:".82"}));
+        /* modravý stín těsně nad větví */
+        caps.appendChild(el("path",{
+          d:"M"+bot.map(function(p){return p[0].toFixed(1)+","+p[1].toFixed(1);}).join(" L"),
+          fill:"none", stroke:"rgba(147,190,240,.75)",
+          "stroke-width":Math.max(2,b.w*.22).toFixed(1), "stroke-linecap":"round"}));
+        /* bílý lesk na hřebeni */
+        caps.appendChild(el("path",{
+          d:"M"+top.map(function(p){return p[0].toFixed(1)+","+p[1].toFixed(1);}).join(" L"),
+          fill:"none", stroke:"#ffffff", "stroke-width":"1.7",
+          "stroke-linecap":"round", "stroke-linejoin":"round", opacity:".55"}));
+      }
+      /* čepičky na kloubech větví */
+      b.pts.forEach(function(pt){
+        var w=rnd(13,26), h=rnd(3.5,7);
+        caps.appendChild(el("path",{
+          d:"M"+(pt[0]-w).toFixed(1)+","+(pt[1]-b.w*.3).toFixed(1)
+            +" Q"+pt[0].toFixed(1)+","+(pt[1]-b.w*.3-h*2).toFixed(1)
+            +" "+(pt[0]+w).toFixed(1)+","+(pt[1]-b.w*.3).toFixed(1)
+            +" Q"+pt[0].toFixed(1)+","+(pt[1]-b.w*.3+h*.7).toFixed(1)
+            +" "+(pt[0]-w).toFixed(1)+","+(pt[1]-b.w*.3).toFixed(1)+" Z",
+          fill:"url(#lgSnowGrad)", opacity:".85"}));
+      });
+    });
+
+    /* poprašek a třpytky na květech v horní části koruny */
+    for(var s2=0;s2<70;s2++){
+      var cc=canopy[Math.floor(rnd(0,canopy.length))];
+      var gx=(rnd(-1,1)+rnd(-1,1))/2, gy=(rnd(-1,.35)+rnd(-1,.35))/2;
+      caps.appendChild(el("circle",{
+        cx:(cc[0]+gx*cc[2]).toFixed(1), cy:(cc[1]+gy*cc[3]).toFixed(1),
+        r:rnd(1.1,2.5).toFixed(1), fill:"#ffffff", opacity:rnd(.45,.85).toFixed(2)}));
+    }
+    tree.appendChild(caps);
+  })();
+  /* ---------- sezónní efekty ---------- */
+  var canvas = document.getElementById("lgFx"), ctx = canvas.getContext("2d");
+  var W=0, H=0, parts=[], rockets=[], sparks=[], flashes=[];
+  var ball = null, puffs = [];
+  var nextLaunch = 0, meteor=null, comet=null, nextMeteor=performance.now()+800, nextComet=performance.now()+6000+Math.random()*4000;
+  function resize(){
+    W = canvas.width = window.innerWidth;
+    H = canvas.height = window.innerHeight;
+    seed();
+  }
+  function rnd(a,b){ return a + Math.random()*(b-a); }
+  function seed(){
+    parts = []; rockets = []; sparks = []; flashes = [];
+    var i, n;
+    if(effect === "aurora" || effect === "fireworks"){
+      n = Math.min(150, Math.floor(W/9));
+      for(i=0;i<n;i++) parts.push({x:rnd(0,W),y:rnd(0,H),r:rnd(.6,1.9),p:rnd(0,6.28),s:rnd(.4,1.4)});
+    } else if(effect === "leaves"){
+      n = Math.min(60, Math.floor(W/22));
+      var leafColors=["#f97316","#dc2626","#d97706","#b45309","#eab308"];
+      for(i=0;i<n;i++) parts.push({x:rnd(0,W),y:rnd(-H,H),r:rnd(9,16),p:rnd(0,6.28),
+        vy:rnd(.6,1.4),vx:rnd(-.5,.3),rot:rnd(0,6.28),vr:rnd(-.03,.03),
+        color:leafColors[Math.floor(Math.random()*leafColors.length)]});
+    } else if(effect === "sakura"){
+      n = Math.min(56, Math.floor(W/24));
+      for(i=0;i<n;i++) parts.push({x:rnd(0,W),y:rnd(-H,H),r:rnd(6,12),p:rnd(0,6.28),
+        vy:rnd(.45,1.15),vx:rnd(-.35,.6),rot:rnd(0,6.28),vr:rnd(-.02,.02)});
+    }
+    puffs = [];
+    if(effect === "clean"){
+      var L = beachLayout();
+      ball = { x:L.sbX + L.sbW*.58, y:L.floorCenter - 190, vx:2.3, vy:-2,
+               rot:0, r:L.r, squash:0 };
+      if(reduced){ ball.y = L.floorCenter; ball.vx = 0; ball.vy = 0; }
+    }
+  }
+  var FW_COLORS = ["#fbbf24","#f9a8d4","#7dd3fc","#c4b5fd","#86efac","#fda4af"];
+  function launch(now){
+    rockets.push({x:rnd(W*.18,W*.82), y:H+8, vy:rnd(-7.2,-6.0), vx:rnd(-.35,.35),
+      target:rnd(H*.16,H*.4),
+      color:FW_COLORS[Math.floor(Math.random()*FW_COLORS.length)],
+      trail:[]});
+    nextLaunch = now + rnd(2600, 3400);
+  }
+  function explode(p){
+    flashes.push({x:p.x, y:p.y, r:6, life:1, color:p.color});
+    var rings = [ {n:44, sp:2.5, size:2.3}, {n:30, sp:1.55, size:1.9}, {n:16, sp:.8, size:1.6} ];
+    rings.forEach(function(ring, ri){
+      for(var j=0;j<ring.n;j++){
+        var ang = j/ring.n*Math.PI*2 + ri*.35 + rnd(-.04,.04);
+        var sp = ring.sp * rnd(.88,1.05);
+        sparks.push({x:p.x, y:p.y, px:p.x, py:p.y,
+          vx:Math.cos(ang)*sp, vy:Math.sin(ang)*sp,
+          life:1, decay:rnd(.0032,.0052), color:p.color,
+          size:ring.size*rnd(.8,1.15), tw:rnd(0,6.28),
+          gold: Math.random() < .22});
+      }
+    });
+  }
+  /* ---------- léto: písník a nafukovací míč ---------- */
+  function beachLayout(){
+    var sbW = W <= 760 ? W - 20 : Math.min(840, Math.max(540, W*.56));
+    var sbH = Math.max(104, Math.min(150, H*.17));
+    var sbX = W - sbW - (W <= 760 ? 10 : 26);
+    var sbY = H - sbH - 4;
+    var r = W <= 760 ? 33 : 44;
+    var contactY = sbY + sbH*.54;
+    return { sbX:sbX, sbY:sbY, sbW:sbW, sbH:sbH, r:r, contactY:contactY,
+             floorCenter: contactY - r*.88,
+             minX: sbX + Math.max(96, sbW*.17) + r*.6,
+             maxX: sbX + sbW - Math.max(96, sbW*.17) - r*.6 };
+  }
+  function poly(pts, fill){
+    ctx.beginPath();
+    pts.forEach(function(p,i){ if(i===0) ctx.moveTo(p[0],p[1]); else ctx.lineTo(p[0],p[1]); });
+    ctx.closePath(); ctx.fillStyle = fill; ctx.fill();
+  }
+  function drawBeach(t){
+    var L = beachLayout();
+    if(!ball){ ball = {x:L.sbX+L.sbW*.58, y:L.floorCenter, vx:2.3, vy:0, rot:0, r:L.r, squash:0}; }
+    ball.r = L.r;
+    var wet = (weather==="rain"||weather==="storm");
+    var snowy = weather==="snow", sunny = weather==="sunny", cloudy = weather==="cloud";
+    var sandL = snowy ? "#f4f8fd" : wet ? "#c8a468" : sunny ? "#fbe7ae" : cloudy ? "#e6d2a2" : "#f7e0a3";
+    var sand  = snowy ? "#e6eef8" : wet ? "#b08d55" : sunny ? "#f3d184" : cloudy ? "#d6ba80" : "#eec987";
+    var sandD = snowy ? "#cfdde9" : wet ? "#8a6a3e" : "#d9a95c";
+    var wood  = wet ? "#7c5327" : "#a9743f", woodD = wet ? "#5d3d1c" : "#7c4f27";
+    var i, x, y;
+
+    /* písečná duna přes celé dno */
+    var dune = ctx.createLinearGradient(0,H-96,0,H);
+    dune.addColorStop(0, sand); dune.addColorStop(1, sandD);
+    ctx.globalAlpha = .92; ctx.fillStyle = dune;
+    ctx.beginPath(); ctx.moveTo(0,H);
+    ctx.lineTo(0,H-52);
+    ctx.quadraticCurveTo(W*.22,H-88,W*.45,H-58);
+    ctx.quadraticCurveTo(W*.68,H-34,W*.85,H-56);
+    ctx.quadraticCurveTo(W*.95,H-68,W,H-54);
+    ctx.lineTo(W,H); ctx.closePath(); ctx.fill();
+    ctx.globalAlpha = 1;
+    for(i=0;i<130;i++){
+      x = ((i*613)%1000)/1000*W; y = H-8-((i*197)%100)/100*62;
+      ctx.globalAlpha = .16; ctx.fillStyle = i%2 ? "#fff7dd" : "#9a6b32";
+      ctx.beginPath(); ctx.arc(x,y,1.4,0,6.29); ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+    /* hvězdice a mušle vlevo na duně */
+    if(W > 760){
+      ctx.save(); ctx.translate(76,H-40); ctx.rotate(-.4);
+      ctx.fillStyle = wet ? "#c2603e" : "#fb923c";
+      for(i=0;i<5;i++){ ctx.save(); ctx.rotate(i*Math.PI*2/5);
+        ctx.beginPath(); ctx.ellipse(0,-13,6.5,15,0,0,6.29); ctx.fill(); ctx.restore(); }
+      ctx.fillStyle = "#fdba74"; ctx.beginPath(); ctx.arc(0,0,7,0,6.29); ctx.fill();
+      ctx.restore();
+      ctx.strokeStyle = "rgba(255,241,220,.9)"; ctx.lineWidth = 2.4; ctx.lineCap="round";
+      [150,196].forEach(function(sx,j){
+        ctx.beginPath(); ctx.arc(sx,H-30-j*12,11,Math.PI*1.05,Math.PI*1.95); ctx.stroke();
+        ctx.beginPath(); ctx.arc(sx,H-30-j*12,6,Math.PI*1.05,Math.PI*1.95); ctx.stroke();
+      });
+    }
+
+    /* písník: stín, dřevěný rám, písek uvnitř */
+    ctx.globalAlpha = .35; ctx.fillStyle = "#000";
+    ctx.beginPath(); ctx.ellipse(L.sbX+L.sbW/2, H-8, L.sbW*.52, 15, 0, 0, 6.29); ctx.fill();
+    ctx.globalAlpha = 1;
+    var woodGrad = ctx.createLinearGradient(0,L.sbY,0,H);
+    woodGrad.addColorStop(0,wood); woodGrad.addColorStop(1,woodD);
+    poly([[L.sbX+36,L.sbY],[L.sbX+L.sbW-36,L.sbY],[L.sbX+L.sbW,H-2],[L.sbX,H-2]], woodGrad);
+    var sandGrad = ctx.createLinearGradient(0,L.sbY,0,H);
+    sandGrad.addColorStop(0,sandL); sandGrad.addColorStop(1,sand);
+    poly([[L.sbX+58,L.sbY+17],[L.sbX+L.sbW-58,L.sbY+17],
+          [L.sbX+L.sbW-26,L.sbY+L.sbH-30],[L.sbX+26,L.sbY+L.sbH-30]], sandGrad);
+    /* hromádky písku */
+    [[.3,.34,86,17],[.55,.42,110,20],[.76,.3,74,14]].forEach(function(m){
+      ctx.fillStyle = sandL; ctx.globalAlpha = .75;
+      ctx.beginPath();
+      ctx.ellipse(L.sbX+L.sbW*m[0], L.sbY+L.sbH*m[1], m[2]*L.sbW/760, m[3], 0, Math.PI, 0);
+      ctx.fill(); ctx.globalAlpha = 1;
+    });
+    for(i=0;i<110;i++){
+      var tt = ((i*89)%100)/100;
+      y = L.sbY+22+tt*(L.sbH-56);
+      var inset = 52-tt*22;
+      x = L.sbX+inset+((i*613)%1000)/1000*(L.sbW-2*inset);
+      ctx.globalAlpha = .2; ctx.fillStyle = i%2 ? "#fff7dd" : "#9a6b32";
+      ctx.beginPath(); ctx.arc(x,y,1.5,0,6.29); ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+    if(wet){ /* loužička v mokrém písku */
+      ctx.fillStyle = "rgba(125,190,235,.5)";
+      ctx.beginPath(); ctx.ellipse(L.sbX+L.sbW*.5, L.sbY+L.sbH*.62, L.sbW*.17, 9, 0, 0, 6.29); ctx.fill();
+      ctx.fillStyle = "rgba(255,255,255,.55)";
+      ctx.beginPath(); ctx.ellipse(L.sbX+L.sbW*.45, L.sbY+L.sbH*.6, L.sbW*.07, 3.4, 0, 0, 6.29); ctx.fill();
+    }
+    /* přední prkno s drážkami a hřebíky */
+    poly([[L.sbX+24,L.sbY+L.sbH-30],[L.sbX+L.sbW-24,L.sbY+L.sbH-30],[L.sbX+L.sbW,H-2],[L.sbX,H-2]], woodGrad);
+    ctx.strokeStyle = "rgba(60,36,14,.5)"; ctx.lineWidth = 2;
+    var planks = 7;
+    for(i=1;i<planks;i++){
+      x = L.sbX + L.sbW*i/planks;
+      ctx.beginPath(); ctx.moveTo(x+(i<planks/2?-7:7), L.sbY+L.sbH-29); ctx.lineTo(x, H-4); ctx.stroke();
+    }
+    ctx.fillStyle = "rgba(40,24,10,.65)";
+    for(i=0;i<planks;i++){
+      x = L.sbX + L.sbW*(i+.5)/planks;
+      ctx.beginPath(); ctx.arc(x, L.sbY+L.sbH-16, 2.4, 0, 6.29); ctx.fill();
+    }
+    /* sedátka v zadních rozích */
+    [[L.sbX+36,L.sbY],[L.sbX+L.sbW-36,L.sbY]].forEach(function(c){
+      ctx.fillStyle = wood; ctx.strokeStyle = woodD; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.ellipse(c[0],c[1]+4,30,10,0,0,6.29); ctx.fill(); ctx.stroke();
+      if(snowy){ ctx.fillStyle = "#ffffff"; ctx.globalAlpha=.9;
+        ctx.beginPath(); ctx.ellipse(c[0],c[1]-1,25,7,0,Math.PI,0); ctx.fill(); ctx.globalAlpha=1; }
+    });
+
+    var ps = Math.max(.62, Math.min(1, L.sbW/760)); /* měřítko hraček */
+    /* kyblík s lopatkou vlevo */
+    var bx = L.sbX + L.sbW*.135, by = L.sbY + L.sbH*.66;
+    ctx.strokeStyle = "#0f766e"; ctx.lineWidth = 6*ps; ctx.lineCap = "round";
+    ctx.beginPath(); ctx.moveTo(bx+34*ps,by-8*ps); ctx.lineTo(bx+58*ps,by-44*ps); ctx.stroke();
+    ctx.fillStyle = "#14b8a6";
+    ctx.save(); ctx.translate(bx+63*ps,by-52*ps); ctx.rotate(.7);
+    ctx.beginPath(); ctx.ellipse(0,0,11*ps,16*ps,0,0,6.29); ctx.fill(); ctx.restore();
+    var bucketGrad = ctx.createLinearGradient(bx-30*ps,0,bx+30*ps,0);
+    bucketGrad.addColorStop(0,"#e11d48"); bucketGrad.addColorStop(.5,"#fb7185"); bucketGrad.addColorStop(1,"#be123c");
+    poly([[bx-30*ps,by-46*ps],[bx+30*ps,by-46*ps],[bx+23*ps,by],[bx-23*ps,by]], bucketGrad);
+    ctx.fillStyle = sandL;
+    ctx.beginPath(); ctx.ellipse(bx,by-47*ps,27*ps,9*ps,0,Math.PI,0); ctx.fill();
+    ctx.strokeStyle = "#fda4af"; ctx.lineWidth = 3.4*ps;
+    ctx.beginPath(); ctx.arc(bx,by-46*ps,29*ps,Math.PI*1.08,Math.PI*1.92); ctx.stroke();
+    if(snowy){ ctx.fillStyle="#fff"; ctx.globalAlpha=.92;
+      ctx.beginPath(); ctx.ellipse(bx,by-52*ps,24*ps,7*ps,0,Math.PI,0); ctx.fill(); ctx.globalAlpha=1; }
+
+    /* hrádek z písku vpravo s vlajkou */
+    var cx = L.sbX + L.sbW*.875, cy = L.sbY + L.sbH*.68;
+    ctx.fillStyle = sandD;
+    [[-34,34,52],[8,26,66],[36,30,44]].forEach(function(tw){
+      var tx = cx+tw[0]*ps, twd = tw[1]*ps, th = tw[2]*ps;
+      ctx.fillRect(tx-twd/2, cy-th, twd, th);
+      for(var ci=0;ci<3;ci++) ctx.fillRect(tx-twd/2+ci*twd/3, cy-th-7*ps, twd/5, 8*ps);
+    });
+    ctx.fillStyle = "rgba(120,80,35,.55)";
+    ctx.beginPath(); ctx.ellipse(cx+8*ps,cy-14*ps,8*ps,14*ps,0,Math.PI,0); ctx.fill();
+    ctx.strokeStyle = "#8a5a30"; ctx.lineWidth = 3*ps;
+    ctx.beginPath(); ctx.moveTo(cx+8*ps,cy-66*ps); ctx.lineTo(cx+8*ps,cy-96*ps); ctx.stroke();
+    ctx.fillStyle = "#ec4899";
+    var wave = Math.sin(t*.006)*3*ps;
+    poly([[cx+8*ps,cy-96*ps],[cx+36*ps,cy-88*ps+wave],[cx+8*ps,cy-79*ps]], "#ec4899");
+    if(snowy){ ctx.fillStyle="#fff"; ctx.globalAlpha=.9;
+      ctx.beginPath(); ctx.ellipse(cx+8*ps,cy-68*ps,20*ps,6*ps,0,Math.PI,0); ctx.fill(); ctx.globalAlpha=1; }
+
+    /* fyzika míče */
+    if(!reduced){
+      if(snowy){
+        ball.x += (L.sbX+L.sbW*.55-ball.x)*.03;
+        ball.y += (L.floorCenter-ball.y)*.08;
+        ball.vx *= .9; ball.vy = 0; ball.squash *= .9;
+      } else {
+        var targetVx = sunny ? 2.8 : wet ? 1.6 : cloudy ? 2.0 : 2.35;
+        ball.vy += .30;
+        ball.x += ball.vx; ball.y += ball.vy;
+        ball.rot += ball.vx/ball.r;
+        if(ball.x < L.minX){ ball.x = L.minX; ball.vx = targetVx; }
+        if(ball.x > L.maxX){ ball.x = L.maxX; ball.vx = -targetVx; }
+        if(ball.y >= L.floorCenter && ball.vy > 0){
+          ball.y = L.floorCenter;
+          var launch = sunny ? 18.6 : wet ? 13.2 : cloudy ? 15.6 : 17.2;
+          ball.vy = -launch*rnd(.92,1.05);
+          ball.squash = 1;
+          if(Math.abs(ball.vx) < targetVx*.8) ball.vx = (ball.vx<0?-1:1)*targetVx;
+          for(i=0;i<(wet?4:11);i++) puffs.push({
+            x:ball.x+rnd(-ball.r*.7,ball.r*.7), y:L.contactY-2,
+            vx:rnd(-1.6,1.6), vy:rnd(-2.4,-.6), r:rnd(2,4.6), a:.75 });
+        }
+        ball.squash *= .84;
+      }
+    }
+    /* obláčky písku po dopadu */
+    for(i=puffs.length-1;i>=0;i--){ var pf = puffs[i];
+      pf.x += pf.vx; pf.y += pf.vy; pf.vy += .14; pf.a -= .035;
+      if(pf.a<=0){ puffs.splice(i,1); continue; }
+      ctx.globalAlpha = pf.a; ctx.fillStyle = sandL;
+      ctx.beginPath(); ctx.arc(pf.x,pf.y,pf.r,0,6.29); ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+
+    /* stín míče na písku */
+    var heightAbove = Math.max(0, L.floorCenter-ball.y);
+    var shadowScale = Math.max(.45, 1-heightAbove/420);
+    ctx.globalAlpha = .32*shadowScale+.08; ctx.fillStyle = "#5b3d16";
+    ctx.beginPath();
+    ctx.ellipse(ball.x, L.contactY+7, ball.r*.92*shadowScale, 8*shadowScale+2, 0, 0, 6.29);
+    ctx.fill(); ctx.globalAlpha = 1;
+
+    /* nafukovací míč: barevné pruhy, zmáčknutí při dopadu */
+    var stretch = reduced ? 0 : Math.min(.13, Math.abs(ball.vy)*.007);
+    var sy = 1 - .24*ball.squash + stretch, sx = 1 + .2*ball.squash - stretch*.6;
+    ctx.save(); ctx.translate(ball.x,ball.y); ctx.scale(sx,sy);
+    ctx.beginPath(); ctx.arc(0,0,ball.r,0,6.29); ctx.clip();
+    ctx.fillStyle = "#ffffff"; ctx.fillRect(-ball.r,-ball.r,ball.r*2,ball.r*2);
+    ctx.save(); ctx.rotate(ball.rot);
+    [["#ef4444",-.66],["#facc15",0],["#38bdf8",.66]].forEach(function(band){
+      ctx.fillStyle = band[0];
+      ctx.beginPath();
+      ctx.ellipse(band[1]*ball.r,0,ball.r*.36,ball.r*1.06,0,0,6.29); ctx.fill();
+    });
+    ctx.restore();
+    var shade = ctx.createRadialGradient(-ball.r*.38,-ball.r*.42,ball.r*.1,0,0,ball.r*1.25);
+    shade.addColorStop(0,"rgba(255,255,255,.55)");
+    shade.addColorStop(.45,"rgba(255,255,255,0)");
+    shade.addColorStop(1,"rgba(15,23,42,.28)");
+    ctx.fillStyle = shade; ctx.fillRect(-ball.r,-ball.r,ball.r*2,ball.r*2);
+    if(wet){ ctx.fillStyle = "rgba(224,242,254,.85)";
+      for(i=0;i<9;i++){ x = Math.sin(i*2.7)*ball.r*.7; y = Math.cos(i*1.9)*ball.r*.62;
+        ctx.beginPath(); ctx.arc(x,y,2.4,0,6.29); ctx.fill(); } }
+    ctx.restore();
+    ctx.save(); ctx.translate(ball.x,ball.y); ctx.scale(sx,sy);
+    ctx.strokeStyle = "rgba(255,255,255,.65)"; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.arc(0,0,ball.r-1,0,6.29); ctx.stroke();
+    ctx.fillStyle = "rgba(255,255,255,.9)";
+    ctx.beginPath(); ctx.ellipse(-ball.r*.38,-ball.r*.46,ball.r*.2,ball.r*.11,-.6,0,6.29); ctx.fill();
+    if(snowy){ ctx.fillStyle = "#ffffff"; ctx.globalAlpha=.95;
+      ctx.beginPath(); ctx.ellipse(0,-ball.r*.86,ball.r*.55,ball.r*.24,0,Math.PI,0); ctx.fill();
+      ctx.globalAlpha=1; }
+    ctx.restore();
+  }
+  function frame(t){
+    if(document.hidden){ if(!reduced) requestAnimationFrame(frame); return; }
+    ctx.clearRect(0,0,W,H);
+    if(effect === "clean") drawBeach(t);
+    var i,p;
+    if((effect === "aurora" || effect === "fireworks") && weather !== "sunny" && weather !== "cloud" && weather !== "rain" && weather !== "storm"){
+      for(i=0;i<parts.length;i++){ p=parts[i];
+        var a = .35 + .65*Math.abs(Math.sin(t*.0006*p.s + p.p));
+        ctx.globalAlpha = a*.85; ctx.fillStyle = "#eaf2ff";
+        ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,6.29); ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+    }
+    if(effect === "aurora" && weather !== "sunny" && weather !== "cloud" && weather !== "rain" && weather !== "storm"){
+      [["star"],["comet"]].forEach(function(kindArr){
+        var isComet = kindArr[0]==="comet";
+        var obj = isComet ? comet : meteor;
+        if(!obj && t >= (isComet ? nextComet : nextMeteor)){
+          var dir = Math.random()<.5 ? 1 : -1;
+          obj = isComet
+            ? {x:rnd(W*.12,W*.88),y:rnd(H*.03,H*.30),vx:dir*rnd(2.2,3.2),vy:rnd(1.0,1.6),life:0,max:rnd(190,270),tail:rnd(260,340),width:3.6,head:4.6,alpha:.85}
+            : {x:rnd(W*.12,W*.88),y:rnd(H*.03,H*.36),vx:dir*rnd(5.5,8),vy:rnd(2.6,3.8),life:0,max:rnd(75,105),tail:130,width:2.4,head:2.6,alpha:.9};
+          if(isComet) comet=obj; else meteor=obj;
+        }
+        if(!obj) return;
+        obj.x+=obj.vx; obj.y+=obj.vy; obj.life++;
+        var mk=obj.life/obj.max;
+        if(mk>=1 || obj.x<-380 || obj.x>W+380 || obj.y>H+80){
+          if(isComet){ comet=null; nextComet=t+rnd(18000,30000); }
+          else { meteor=null; nextMeteor=t+rnd(4000,9000); }
+          return;
+        }
+        var fade=Math.sin(Math.PI*mk), spd=Math.hypot(obj.vx,obj.vy);
+        var tx=obj.x-obj.vx/spd*obj.tail, ty=obj.y-obj.vy/spd*obj.tail;
+        var mg=ctx.createLinearGradient(tx,ty,obj.x,obj.y);
+        mg.addColorStop(0,"rgba(190,242,255,0)");
+        mg.addColorStop(.7,"rgba(190,242,255,"+(.35*obj.alpha*fade)+")");
+        mg.addColorStop(1,"rgba(240,249,255,"+(obj.alpha*fade)+")");
+        ctx.strokeStyle=mg; ctx.lineWidth=obj.width; ctx.lineCap="round";
+        ctx.shadowColor="rgba(165,243,252,.85)"; ctx.shadowBlur=isComet?14:8;
+        ctx.beginPath(); ctx.moveTo(tx,ty); ctx.lineTo(obj.x,obj.y); ctx.stroke();
+        ctx.globalAlpha=.95*fade; ctx.fillStyle="#ffffff";
+        ctx.beginPath(); ctx.arc(obj.x,obj.y,obj.head,0,6.29); ctx.fill();
+        ctx.shadowBlur=0; ctx.globalAlpha=1;
+      });
+    }
+    if(effect === "sakura"){
+      var wet = (weather==="rain"||weather==="storm");
+      for(i=0;i<parts.length;i++){ p=parts[i];
+        p.y += p.vy * (wet ? 1.8 : weather==="snow" ? .55 : weather==="sunny" ? .85 : 1); p.x += p.vx + Math.sin(t*.001 + p.p)*.6; p.rot += p.vr;
+        if(p.y > H+16){ p.y = -16; p.x = rnd(0,W); }
+        if(p.x > W+16) p.x = -16;
+        ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(p.rot);
+        ctx.globalAlpha = wet ? .68 : .82;
+        ctx.fillStyle = wet ? "#be185d" : weather==="snow" ? "#fce7f3" : weather==="cloud" ? "#e58bb4" : "#f9a8d4";
+        ctx.beginPath(); ctx.ellipse(0,0,p.r,p.r*.62,0,0,6.29); ctx.fill();
+        ctx.globalAlpha = .5; ctx.fillStyle = wet ? "#f472b6" : "#fbcfe8";
+        ctx.beginPath(); ctx.ellipse(-p.r*.25,-p.r*.18,p.r*.55,p.r*.34,0,0,6.29); ctx.fill();
+        ctx.restore();
+      }
+      ctx.globalAlpha = 1;
+    }
+    if(effect === "leaves"){
+      var awet = (weather==="rain"||weather==="storm");
+      for(i=0;i<parts.length;i++){ p=parts[i];
+        p.y += p.vy * (awet ? 1.6 : weather==="snow" ? .65 : 1); p.x += p.vx + Math.sin(t*.0012 + p.p)*.9; p.rot += p.vr;
+        if(p.y > H+18){ p.y = -18; p.x = rnd(0,W); }
+        if(p.x < -18) p.x = W+18;
+        ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(p.rot);
+        ctx.globalAlpha= awet ? .72 : weather==="snow" ? .8 : .9; ctx.fillStyle=p.color;
+        ctx.beginPath();
+        ctx.moveTo(0,-p.r); ctx.quadraticCurveTo(p.r,p.r*.1,0,p.r);
+        ctx.quadraticCurveTo(-p.r,p.r*.1,0,-p.r); ctx.fill();
+        ctx.globalAlpha=.55; ctx.strokeStyle="rgba(0,0,0,.35)"; ctx.lineWidth=1.2;
+        ctx.beginPath(); ctx.moveTo(0,-p.r); ctx.lineTo(0,p.r*1.15); ctx.stroke();
+        ctx.restore();
+      }
+      ctx.globalAlpha=1;
+    }
+    if(effect === "fireworks"){
+      if(t >= nextLaunch && rockets.length < 1) launch(t);
+      /* rakety — pomalý vzlet s jemnou stopou */
+      for(i=rockets.length-1;i>=0;i--){ p=rockets[i];
+        p.trail.push({x:p.x,y:p.y});
+        if(p.trail.length > 16) p.trail.shift();
+        p.x += p.vx; p.y += p.vy; p.vy += .045;
+        for(var j=0;j<p.trail.length;j++){
+          ctx.globalAlpha = (j/p.trail.length)*.4; ctx.fillStyle = "#fde68a";
+          ctx.beginPath(); ctx.arc(p.trail[j].x, p.trail[j].y, 1.6, 0, 6.29); ctx.fill();
+        }
+        ctx.globalAlpha = .95; ctx.fillStyle = "#fff7ed";
+        ctx.beginPath(); ctx.arc(p.x,p.y,2.4,0,6.29); ctx.fill();
+        if(p.y <= p.target || p.vy >= -1.4){ explode(p); rockets.splice(i,1); }
+      }
+      /* záblesk exploze */
+      for(i=flashes.length-1;i>=0;i--){ p=flashes[i];
+        p.r += 2.6; p.life -= .045;
+        if(p.life <= 0){ flashes.splice(i,1); continue; }
+        var grad = ctx.createRadialGradient(p.x,p.y,0,p.x,p.y,p.r*2.6);
+        grad.addColorStop(0,"rgba(255,250,235,"+(.5*p.life)+")");
+        grad.addColorStop(.4,p.color);
+        grad.addColorStop(1,"rgba(0,0,0,0)");
+        ctx.globalAlpha = .55*p.life; ctx.fillStyle = grad;
+        ctx.beginPath(); ctx.arc(p.x,p.y,p.r*2.6,0,6.29); ctx.fill();
+      }
+      /* jiskry — pomalé, dlouho dohasínají, s ocáskem a třpytem */
+      ctx.lineCap = "round";
+      for(i=sparks.length-1;i>=0;i--){ p=sparks[i];
+        p.px = p.x; p.py = p.y;
+        p.x += p.vx; p.y += p.vy;
+        p.vy += .016; p.vx *= .992; p.vy *= .995;
+        p.life -= p.decay;
+        if(p.life <= 0){ sparks.splice(i,1); continue; }
+        var tw = .72 + .28*Math.sin(t*.012 + p.tw);
+        var alpha = Math.min(1, p.life*1.6) * tw;
+        ctx.globalAlpha = alpha*.55; ctx.strokeStyle = p.gold ? "#fcd34d" : p.color;
+        ctx.lineWidth = p.size*.9;
+        ctx.beginPath(); ctx.moveTo(p.px - p.vx*2.4, p.py - p.vy*2.4); ctx.lineTo(p.x,p.y); ctx.stroke();
+        ctx.globalAlpha = alpha; ctx.fillStyle = p.gold ? "#fef3c7" : p.color;
+        ctx.beginPath(); ctx.arc(p.x,p.y,p.size*.72,0,6.29); ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+    }
+    if(!reduced) requestAnimationFrame(frame);
+  }
+
+  /* ---------- počasí: déšť, sníh-vločky, bouřka ---------- */
+  var wcanvas=document.getElementById("lgWxFx"), wctx=wcanvas.getContext("2d");
+  var flashEl=document.getElementById("lgFlash");
+  var WW=0, WH=0, beads=[], runners=[], flakes=[], nextBolt=0, bolt=null;
+  function wresize(){ WW=wcanvas.width=window.innerWidth; WH=wcanvas.height=window.innerHeight; wseed(); }
+  function wseed(){
+    beads=[]; runners=[]; flakes=[]; bolt=null; var i;
+    if(weather==="rain"||weather==="storm"){
+      /* jen kapky na skle: drobné kapičky, které drží, a větší, které stékají */
+      var n = weather==="storm" ? 260 : 180;
+      for(i=0;i<n;i++) beads.push({x:rnd(0,WW),y:rnd(0,WH),
+        r:Math.random()<.14 ? rnd(3.4,5.6) : rnd(1.2,3.2),
+        a:rnd(.5,.95), p:rnd(0,6.28)});
+      var rn = weather==="storm" ? 26 : 15;
+      for(i=0;i<rn;i++) runners.push({
+        x:rnd(14,WW-14), y:rnd(0,WH*.85), r:rnd(3.6,6.8), vy:0,
+        wait:Math.random()<.55 ? rnd(0,240) : 0, p:rnd(0,6.28), trail:[] });
+    }
+    if(weather==="snow"){
+      for(i=0;i<110;i++){
+        var big=Math.random()<.45;
+        flakes.push({x:rnd(0,WW),y:rnd(-WH,WH),r:big?rnd(8,17):rnd(3.5,7.5),
+          vy:big?rnd(.55,1.05):rnd(.8,1.5),p:rnd(0,6.28),rot:rnd(0,6.28),vr:rnd(-.008,.008),
+          a:big?rnd(.75,1):rnd(.5,.85),detail:big});
+      }
+    }
+  }
+  function drawFlake(f){
+    wctx.save(); wctx.translate(f.x,f.y); wctx.rotate(f.rot);
+    wctx.globalAlpha=f.a; wctx.strokeStyle="#ffffff"; wctx.lineCap="round";
+    wctx.shadowColor="rgba(186,230,253,.9)"; wctx.shadowBlur=f.detail?7:3;
+    if(!f.detail){
+      wctx.fillStyle="#fff"; wctx.beginPath(); wctx.arc(0,0,f.r*.42,0,6.29); wctx.fill();
+      wctx.restore(); return;
+    }
+    wctx.lineWidth=Math.max(1.4,f.r*.13);
+    for(var k=0;k<6;k++){
+      wctx.save(); wctx.rotate(k*Math.PI/3);
+      wctx.beginPath(); wctx.moveTo(0,0); wctx.lineTo(0,-f.r); wctx.stroke();
+      /* větvičky vločky */
+      [0.45,0.7].forEach(function(t){
+        var y=-f.r*t, bl=f.r*(0.42-0.16*t);
+        wctx.beginPath();
+        wctx.moveTo(0,y); wctx.lineTo(-bl,y-bl*.75);
+        wctx.moveTo(0,y); wctx.lineTo(bl,y-bl*.75);
+        wctx.stroke();
+      });
+      wctx.beginPath(); wctx.arc(0,-f.r,Math.max(1.2,f.r*.1),0,6.29);
+      wctx.fillStyle="#fff"; wctx.fill();
+      wctx.restore();
+    }
+    wctx.beginPath(); wctx.arc(0,0,Math.max(1.6,f.r*.16),0,6.29);
+    wctx.fillStyle="#e0f2fe"; wctx.fill();
+    wctx.restore();
+  }
+  function drawBead(x,y,r,a,stretch){
+    wctx.save(); wctx.translate(x,y); wctx.scale(1,stretch);
+    wctx.globalAlpha=.2*a; wctx.fillStyle="#0b1c2c";
+    wctx.beginPath(); wctx.ellipse(0,r*.42,r*.92,r*.62,0,0,6.29); wctx.fill();
+    var g=wctx.createRadialGradient(-r*.35,-r*.42,r*.08,0,0,r*1.18);
+    g.addColorStop(0,"rgba(255,255,255,.8)");
+    g.addColorStop(.35,"rgba(186,230,253,.30)");
+    g.addColorStop(.8,"rgba(125,190,235,.40)");
+    g.addColorStop(1,"rgba(90,150,205,.58)");
+    wctx.globalAlpha=a; wctx.fillStyle=g;
+    wctx.beginPath(); wctx.arc(0,0,r,0,6.29); wctx.fill();
+    wctx.strokeStyle="rgba(255,255,255,.55)";
+    wctx.lineWidth=Math.max(.6,r*.15);
+    wctx.beginPath(); wctx.arc(0,0,r*.94,0,6.29); wctx.stroke();
+    wctx.globalAlpha=.95*a; wctx.fillStyle="#ffffff";
+    wctx.beginPath(); wctx.arc(-r*.36,-r*.44,Math.max(.7,r*.26),0,6.29); wctx.fill();
+    wctx.globalAlpha=.5*a;
+    wctx.beginPath(); wctx.ellipse(r*.18,r*.52,r*.42,r*.2,-.5,0,6.29); wctx.fill();
+    wctx.restore(); wctx.globalAlpha=1;
+  }
+  function wframe(t){
+    if(document.hidden){ if(!reduced) requestAnimationFrame(wframe); return; }
+    wctx.clearRect(0,0,WW,WH);
+    var i,p;
+    if(weather==="rain"||weather==="storm"){
+      /* zamlžené sklo: měkké skvrny kondenzace */
+      for(i=0;i<7;i++){
+        var fx=((i*379)%100)/100*WW, fy=((i*613)%100)/100*WH, fr=120+((i*197)%100);
+        var fog=wctx.createRadialGradient(fx,fy,0,fx,fy,fr);
+        fog.addColorStop(0,"rgba(190,220,245,.07)");
+        fog.addColorStop(1,"rgba(190,220,245,0)");
+        wctx.fillStyle=fog; wctx.beginPath(); wctx.arc(fx,fy,fr,0,6.29); wctx.fill();
+      }
+      /* drobné kapky, které drží na skle */
+      for(i=0;i<beads.length;i++){ p=beads[i];
+        drawBead(p.x,p.y,p.r*(1+.07*Math.sin(t*.001+p.p)),p.a,1);
+      }
+      /* větší kapky stékají po skle a nechávají za sebou stopu */
+      var speedMul = weather==="storm" ? 1.45 : 1;
+      for(i=0;i<runners.length;i++){ p=runners[i];
+        if(!reduced){
+          if(p.wait>0){ p.wait--; p.vy*=.8; }
+          else{
+            p.vy=Math.min(p.vy+.05*speedMul, (1.1+p.r*.42)*speedMul);
+            if(Math.random()<.004) p.wait=rnd(30,150);
+          }
+          p.y+=p.vy;
+          if(p.vy>.2) p.x+=Math.sin(t*.004+p.p)*.35;
+          if(p.vy>.5 && Math.random()<.75)
+            p.trail.push({x:p.x+rnd(-1,1),y:p.y-p.r*.8,r:rnd(.9,1.9),a:.8});
+          /* stékající kapka sbírá drobné kapky v cestě a roste */
+          for(var bi=0;bi<beads.length;bi++){ var b=beads[bi];
+            var dx=b.x-p.x, dy=b.y-p.y;
+            if(dx*dx+dy*dy < (p.r+2)*(p.r+2)){
+              b.x=rnd(0,WW); b.y=rnd(0,WH);
+              if(p.r<8) p.r+=.12;
+            }
+          }
+          if(p.y>WH+16){ p.x=rnd(14,WW-14); p.y=rnd(-30,WH*.25); p.r=rnd(3.6,6.8);
+            p.vy=0; p.wait=rnd(40,260); p.trail=[]; }
+        }
+        for(var ti=p.trail.length-1;ti>=0;ti--){ var tr=p.trail[ti];
+          if(!reduced) tr.a-=.006;
+          if(tr.a<=0){ p.trail.splice(ti,1); continue; }
+          drawBead(tr.x,tr.y,tr.r,tr.a*.75,1);
+        }
+        drawBead(p.x,p.y,p.r,1,1+p.vy*.055);
+      }
+    }
+    if(weather==="snow"){
+      for(i=0;i<flakes.length;i++){ p=flakes[i];
+        p.y+=p.vy; p.x+=Math.sin(t*.0009+p.p)*.7; p.rot+=p.vr;
+        if(p.y>WH+22){ p.y=-22; p.x=rnd(0,WW); }
+        drawFlake(p);
+      }
+    }
+    if(weather==="storm"){
+      if(t>=nextBolt && !bolt){
+        /* vygeneruj hlavní kanál + větve jednou, ať blesk drží tvar a jen bliká */
+        var bx=rnd(WW*.14,WW*.86), by=-12, main=[[bx,by]], segs=[];
+        var targetY=WH*rnd(.5,.7);
+        while(by<targetY){
+          bx+=rnd(-38,38); by+=rnd(26,54);
+          main.push([bx,by]);
+          if(Math.random()<.5 && by>WH*.08){
+            var dir=Math.random()<.5?-1:1, px=bx, py=by, branch=[[px,py]];
+            var steps=3+Math.floor(rnd(0,4));
+            for(var bs=0;bs<steps;bs++){
+              px+=dir*rnd(16,44); py+=rnd(12,36); branch.push([px,py]);
+              if(Math.random()<.35){
+                var qx=px, qy=py, sub=[[qx,qy]];
+                for(var ss=0;ss<3;ss++){ qx+=dir*rnd(10,30); qy+=rnd(8,26); sub.push([qx,qy]); }
+                segs.push({pts:sub, w:.32, a:.5});
+              }
+            }
+            segs.push({pts:branch, w:.55, a:.75});
+          }
+        }
+        segs.push({pts:main, w:1, a:1});
+        bolt={segs:segs, start:t, dur:rnd(420,720), ex:bx, ey:by};
+        nextBolt=t+bolt.dur+rnd(2200,5400);
+      }
+      if(bolt){
+        var phase=(t-bolt.start)/bolt.dur;
+        if(phase>=1){ bolt=null; flashEl.style.opacity="0"; }
+        else{
+          /* intenzita: rychlý náběh, propad, druhý úder, dohasnutí */
+          var inten;
+          if(phase<.1) inten=phase/.1;
+          else if(phase<.3) inten=1-(phase-.1)*1.6;
+          else if(phase<.42) inten=.68;
+          else if(phase<.58) inten=.95-(phase-.42)*1.4;
+          else inten=Math.max(0,.73-(phase-.58)*1.75);
+          inten*=rnd(.86,1);
+          flashEl.style.opacity=String(.52*inten);
+          wctx.save();
+          wctx.lineJoin="round"; wctx.lineCap="round";
+          var passes=[
+            {w:17, a:.10, c:"#818cf8", blur:34},
+            {w:8.5, a:.24, c:"#a5b4fc", blur:24},
+            {w:3.6, a:.8,  c:"#e0e7ff", blur:12},
+            {w:1.5, a:1,   c:"#ffffff", blur:0}
+          ];
+          passes.forEach(function(pass){
+            wctx.strokeStyle=pass.c;
+            wctx.shadowColor="#93c5fd"; wctx.shadowBlur=pass.blur*inten;
+            bolt.segs.forEach(function(seg){
+              wctx.globalAlpha=Math.min(1,pass.a*seg.a*inten*1.25);
+              wctx.lineWidth=Math.max(.7,pass.w*seg.w);
+              wctx.beginPath();
+              seg.pts.forEach(function(pt,idx){
+                if(idx===0) wctx.moveTo(pt[0],pt[1]); else wctx.lineTo(pt[0],pt[1]);
+              });
+              wctx.stroke();
+            });
+          });
+          /* záře v místě dopadu */
+          var ig=wctx.createRadialGradient(bolt.ex,bolt.ey,0,bolt.ex,bolt.ey,90);
+          ig.addColorStop(0,"rgba(255,255,255,"+(.75*inten)+")");
+          ig.addColorStop(.35,"rgba(165,180,252,"+(.4*inten)+")");
+          ig.addColorStop(1,"rgba(99,102,241,0)");
+          wctx.globalAlpha=1; wctx.shadowBlur=0; wctx.fillStyle=ig;
+          wctx.beginPath(); wctx.arc(bolt.ex,bolt.ey,90,0,6.29); wctx.fill();
+          wctx.restore();
+          wctx.globalAlpha=1;
+        }
+      } else flashEl.style.opacity="0";
+    } else flashEl.style.opacity="0";
+    if(!reduced) requestAnimationFrame(wframe);
+  }
+
+  function applyWeather(wx){
+    var allowed = ["clear","sunny","cloud","rain","snow","storm"];
+    if(!wx || allowed.indexOf(wx) < 0) return;
+    weather = wx;
+    document.body.setAttribute("data-weather", weather);
+    window.__wxWeather = weather;
+    wseed();
+    if(weather === "storm") nextBolt = performance.now()+700;
+    if(reduced) wframe(performance.now());
+  }
+  function classify(code){
+    if(code === 95 || code === 96 || code === 99) return "storm";
+    if([71,73,75,77,85,86].indexOf(code) >= 0) return "snow";
+    if([51,53,55,56,57,61,63,65,66,67,80,81,82].indexOf(code) >= 0) return "rain";
+    if(code === 0 || code === 1) return "clear";
+    return "cloud";
+  }
+  function prevailing(rows){
+    var counts = {}, day = 0, i, k;
+    for(i=0;i<rows.length;i++){ k=classify(rows[i].code); counts[k]=(counts[k]||0)+1; if(rows[i].isDay) day++; }
+    var order=["storm","snow","rain","cloud","clear"], best=null, bestN=-1;
+    for(i=0;i<order.length;i++) if((counts[order[i]]||0)>bestN){ bestN=counts[order[i]]||0; best=order[i]; }
+    if(best === "clear" && day > rows.length/2) return "sunny";
     return best;
   }
-
-  function apply(wx){
-    if (!wx || allowed.indexOf(wx) < 0) return;
-    document.body.setAttribute("data-weather", wx);
-    window.__wxWeather = wx;
-    if (reduced) return; /* jen tlumení záře přes CSS, žádný pohyb */
-    var canvas = document.createElement("canvas");
-    canvas.id = "wxFx"; canvas.setAttribute("aria-hidden","true");
-    /* na Linktree nad skleněným boxem (jinak efekt box schová, jako u hvězd),
-       na /web v pozadí za boxy, nikdy přes graf ani text */
-    canvas.style.zIndex = document.getElementById("fxMeteor") ? "2" : "-1";
-    document.body.appendChild(canvas);
-    var ctx = canvas.getContext("2d"), W = 0, H = 0;
-    function rnd(a,b){ return a + Math.random()*(b-a); }
-    var stars = [], drops = [], flakes = [], clouds = [], meteor = null;
-    var nextMeteor = performance.now() + 1500, flash = 0, nextFlash = performance.now() + rnd(5000,9000);
-    function seed(){
-      var i; stars = []; drops = []; flakes = []; clouds = [];
-      if (wx === "clear"){
-        var n = Math.min(220, Math.floor(W/6));
-        for (i = 0; i < n; i++) stars.push({x:rnd(0,W),y:rnd(0,H),r:rnd(.6,2),p:rnd(0,6.28),s:rnd(.4,1.4)});
-      }
-      if (wx === "rain" || wx === "storm"){
-        for (i = 0; i < 130; i++) drops.push(newDrop(true));
-      }
-      if (wx === "snow"){
-        var m = Math.min(90, Math.floor(W/13));
-        for (i = 0; i < m; i++) flakes.push({x:rnd(0,W),y:rnd(-H,H),r:rnd(4,13),
-          vy:rnd(.4,1.05),ph:rnd(0,6.28),sw:rnd(.4,1.1),rot:rnd(0,6.28),vr:rnd(-.006,.006)});
-      }
-      if (wx === "cloud" || wx === "storm"){
-        for (i = 0; i < 6; i++) clouds.push({x:rnd(0,W),y:rnd(0,H*.55),r:rnd(180,420),
-          vx:rnd(.05,.16)*(Math.random()<.5?-1:1),a:rnd(.05,.11)});
-      }
-    }
-    function newDrop(anywhere){
-      return {x:rnd(0,W), y:anywhere?rnd(0,H):rnd(-40,0), r:rnd(2.6,6.2),
-        vy:0, slide:Math.random()<.34, trail:[]};
-    }
-    function resize(){ W = canvas.width = innerWidth; H = canvas.height = innerHeight; seed(); }
-    addEventListener("resize", resize); resize();
-
-    function frame(t){
-      if (!document.hidden){
-        ctx.clearRect(0,0,W,H);
-        var i, p;
-        if (wx === "clear"){
-          for (i = 0; i < stars.length; i++){ p = stars[i];
-            ctx.globalAlpha = (.3+.7*Math.abs(Math.sin(t*.0006*p.s+p.p)))*.9;
-            ctx.fillStyle = "#eaf2ff";
-            ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,6.29); ctx.fill();
-          }
-          ctx.globalAlpha = 1;
-          if (!meteor && t >= nextMeteor){
-            var dir = Math.random()<.5?1:-1;
-            meteor = {x:rnd(W*.12,W*.88),y:rnd(H*.03,H*.34),vx:dir*rnd(5.5,8),vy:rnd(2.6,3.8),life:0,max:rnd(75,105)};
-          }
-          if (meteor){
-            meteor.x += meteor.vx; meteor.y += meteor.vy; meteor.life++;
-            var k = meteor.life/meteor.max;
-            if (k >= 1 || meteor.x < -200 || meteor.x > W+200){ meteor = null; nextMeteor = t + rnd(5000,11000); }
-            else {
-              var fade = Math.sin(Math.PI*k), spd = Math.hypot(meteor.vx,meteor.vy);
-              var tx = meteor.x-meteor.vx/spd*130, ty = meteor.y-meteor.vy/spd*130;
-              var g = ctx.createLinearGradient(tx,ty,meteor.x,meteor.y);
-              g.addColorStop(0,"rgba(190,242,255,0)");
-              g.addColorStop(1,"rgba(240,249,255,"+(.9*fade)+")");
-              ctx.strokeStyle = g; ctx.lineWidth = 2.4; ctx.lineCap = "round";
-              ctx.shadowColor = "rgba(165,243,252,.85)"; ctx.shadowBlur = 8;
-              ctx.beginPath(); ctx.moveTo(tx,ty); ctx.lineTo(meteor.x,meteor.y); ctx.stroke();
-              ctx.shadowBlur = 0;
-            }
-          }
-        }
-        if (clouds.length){
-          for (i = 0; i < clouds.length; i++){ p = clouds[i];
-            p.x += p.vx;
-            if (p.x < -p.r) p.x = W+p.r; if (p.x > W+p.r) p.x = -p.r;
-            var cg = ctx.createRadialGradient(p.x,p.y,0,p.x,p.y,p.r);
-            cg.addColorStop(0,"rgba(148,163,184,"+p.a+")");
-            cg.addColorStop(1,"rgba(148,163,184,0)");
-            ctx.fillStyle = cg;
-            ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,6.29); ctx.fill();
-          }
-        }
-        if (wx === "rain" || wx === "storm"){
-          for (i = 0; i < drops.length; i++){ p = drops[i];
-            if (p.slide){
-              p.vy = Math.min(p.vy + .012, rnd(.7,1.4));
-              p.y += p.vy; p.x += Math.sin(t*.002+p.r*7)*.25;
-              p.trail.push({x:p.x,y:p.y});
-              if (p.trail.length > 14) p.trail.shift();
-            }
-            for (var j = 0; j < p.trail.length; j++){
-              ctx.globalAlpha = (j/p.trail.length)*.38;
-              ctx.fillStyle = "#bae6fd";
-              ctx.beginPath(); ctx.arc(p.trail[j].x,p.trail[j].y,p.r*.55,0,6.29); ctx.fill();
-            }
-            var dg = ctx.createRadialGradient(p.x-p.r*.35,p.y-p.r*.4,p.r*.1,p.x,p.y,p.r*1.25);
-            dg.addColorStop(0,"rgba(255,255,255,.98)");
-            dg.addColorStop(.4,"rgba(186,230,253,.62)");
-            dg.addColorStop(1,"rgba(125,211,252,.28)");
-            ctx.globalAlpha = 1; ctx.fillStyle = dg;
-            ctx.shadowColor = "rgba(125,211,252,.75)"; ctx.shadowBlur = 7;
-            ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,6.29); ctx.fill();
-            ctx.shadowBlur = 0;
-            ctx.strokeStyle = "rgba(224,242,254,.65)"; ctx.lineWidth = 1;
-            ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,6.29); ctx.stroke();
-            ctx.fillStyle = "rgba(255,255,255,.95)";
-            ctx.beginPath(); ctx.arc(p.x-p.r*.34,p.y-p.r*.38,Math.max(1,p.r*.2),0,6.29); ctx.fill();
-            if (p.y > H+10) drops[i] = newDrop(false);
-          }
-          ctx.globalAlpha = 1;
-        }
-        if (wx === "snow"){
-          var wind = Math.sin(t/5200)*.35;
-          for (i = 0; i < flakes.length; i++){ p = flakes[i];
-            p.y += p.vy; p.x += Math.sin(t/900+p.ph)*p.sw*.45 + wind*.4;
-            if (p.y > H+8){ p.y = -8; p.x = rnd(0,W); }
-            if (p.x < -8) p.x = W+6; if (p.x > W+8) p.x = -6;
-            p.rot += p.vr;
-            ctx.globalAlpha = .72 + .28*Math.sin(t*.001+p.ph);
-            ctx.strokeStyle = "#f8fafc"; ctx.lineCap = "round";
-            ctx.lineWidth = Math.max(1.1, p.r*.16);
-            ctx.shadowColor = "rgba(226,232,240,.9)"; ctx.shadowBlur = 6;
-            ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(p.rot);
-            for (var a = 0; a < 6; a++){
-              ctx.rotate(Math.PI/3);
-              ctx.beginPath();
-              ctx.moveTo(0,0); ctx.lineTo(0,-p.r);
-              ctx.moveTo(0,-p.r*.55); ctx.lineTo(-p.r*.34,-p.r*.82);
-              ctx.moveTo(0,-p.r*.55); ctx.lineTo(p.r*.34,-p.r*.82);
-              ctx.moveTo(0,-p.r*.3); ctx.lineTo(-p.r*.24,-p.r*.52);
-              ctx.moveTo(0,-p.r*.3); ctx.lineTo(p.r*.24,-p.r*.52);
-              ctx.stroke();
-            }
-            ctx.restore();
-          }
-          ctx.shadowBlur = 0; ctx.globalAlpha = 1;
-        }
-        if (wx === "storm"){
-          if (t >= nextFlash){ flash = 1; nextFlash = t + rnd(7000,16000); }
-          if (flash > 0){
-            /* blesk v dálce: jemný záblesk nahoře, dvojité bliknutí */
-            var fa = flash * (Math.random()<.35 ? .35 : 1) * .20;
-            var fg = ctx.createRadialGradient(W*.72,-H*.1,0,W*.72,-H*.1,H*.95);
-            fg.addColorStop(0,"rgba(224,231,255,"+fa+")");
-            fg.addColorStop(.5,"rgba(165,180,252,"+(fa*.45)+")");
-            fg.addColorStop(1,"rgba(165,180,252,0)");
-            ctx.fillStyle = fg; ctx.fillRect(0,0,W,H);
-            flash -= .055;
-          }
-        }
-      }
-      requestAnimationFrame(frame);
-    }
-    requestAnimationFrame(frame);
+  function loadWeather(){
+    var forcedWx = params.get("weather");
+    if(forcedWx === "cloudy") forcedWx = "cloud";
+    if(forcedWx){ applyWeather(forcedWx); return; }
+    if(params.get("effect")) return; /* ?effect= náhled počasí přebíjí */
+    try {
+      var cached = JSON.parse(localStorage.getItem("wx-cz-v2") || "null");
+      if(cached && Date.now()-cached.t < 30*60*1000){ applyWeather(cached.wx); return; }
+    } catch(e) {}
+    var url = "https://api.open-meteo.com/v1/forecast"
+      + "?latitude=50.0755,49.1951,49.8209,49.7384,50.2092"
+      + "&longitude=14.4378,16.6068,18.2625,13.3736,15.8328"
+      + "&current=weather_code,is_day&timezone=Europe%2FPrague";
+    var ctrl = ("AbortController" in window) ? new AbortController() : null;
+    var timer = ctrl ? setTimeout(function(){ ctrl.abort(); }, 4000) : null;
+    fetch(url, ctrl ? {signal:ctrl.signal} : {})
+      .then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function(data){
+        if(timer) clearTimeout(timer);
+        var list = Array.isArray(data) ? data : [data], rows=[];
+        list.forEach(function(loc){
+          if(loc && loc.current && typeof loc.current.weather_code === "number")
+            rows.push({code:loc.current.weather_code, isDay:loc.current.is_day === 1});
+        });
+        if(!rows.length) return;
+        var wx = prevailing(rows);
+        try { localStorage.setItem("wx-cz-v2", JSON.stringify({t:Date.now(), wx:wx})); } catch(e) {}
+        applyWeather(wx);
+      })
+      .catch(function(){ if(timer) clearTimeout(timer); });
   }
-
-  if (forcedWx){ apply(forcedWx); return; }
-
-  /* průměr z celého Česka, ne poloha návštěvníka; cache 30 minut */
-  try {
-    var cached = JSON.parse(localStorage.getItem("wx-cz-v1") || "null");
-    if (cached && Date.now() - cached.t < 30*60*1000){ apply(cached.wx); return; }
-  } catch(e) {}
-  var url = "https://api.open-meteo.com/v1/forecast"
-    + "?latitude=50.0755,49.1951,49.8209,49.7384,50.2092"
-    + "&longitude=14.4378,16.6068,18.2625,13.3736,15.8328"
-    + "&current=weather_code&timezone=Europe%2FPrague";
-  var ctrl = ("AbortController" in window) ? new AbortController() : null;
-  var timer = ctrl ? setTimeout(function(){ ctrl.abort(); }, 4000) : null;
-  fetch(url, ctrl ? {signal: ctrl.signal} : {})
-    .then(function(r){ if (!r.ok) throw new Error(r.status); return r.json(); })
-    .then(function(data){
-      if (timer) clearTimeout(timer);
-      var list = Array.isArray(data) ? data : [data];
-      var codes = [];
-      list.forEach(function(loc){
-        if (loc && loc.current && typeof loc.current.weather_code === "number")
-          codes.push(loc.current.weather_code);
-      });
-      if (!codes.length) return; /* API selhalo: stránka běží jako dosud */
-      var wx = prevailing(codes);
-      try { localStorage.setItem("wx-cz-v1", JSON.stringify({t:Date.now(), wx:wx})); } catch(e) {}
-      apply(wx);
-    })
-    .catch(function(){ if (timer) clearTimeout(timer); });
+  function resizeAll(){ resize(); wresize(); }
+  window.addEventListener("resize", resizeAll);
+  resizeAll();
+  if(effect === "fireworks") nextLaunch = performance.now()+500;
+  if(reduced){ frame(performance.now()); wframe(performance.now()); }
+  else { requestAnimationFrame(frame); requestAnimationFrame(wframe); }
+  loadWeather();
 })();
 </script>
 </body>
