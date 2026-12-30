@@ -299,7 +299,7 @@ body[data-effect="clean"][data-weather="snow"] .lg-bg{background:radial-gradient
 <!-- effects-weather-v3: schválený náhled nahled-prehledu-liquid-glass nasazený live.
      Bujná sakura, počasí v pozadí za boxy, počasí mění téma, rozvětvený blesk,
      letní písník s nafukovacím míčem, déšť jen kapky na skle bez splash efektu,
-     sníh jako vločky, sluníčko. Počasí = průměr z celého Česka přes Open-Meteo.
+     sníh jako vločky, sluníčko. Počasí = Hradec Králové přes Open-Meteo (weather-hk-v1, Oskarova stránka).
      ?effect=fireworks|aurora|sakura|leaves|gradient|clean a
      ?weather=clear|sunny|cloud|rain|snow|storm; gradient nikdy automaticky.
      Denní aktualizace tenhle blok nesmí odstranit ani rozejít mezi stránkami. -->
@@ -1172,12 +1172,12 @@ body[data-effect="clean"][data-weather="snow"] .lg-bg{background:radial-gradient
     if(forcedWx){ applyWeather(forcedWx); return; }
     if(params.get("effect")) return; /* ?effect= náhled počasí přebíjí */
     try {
-      var cached = JSON.parse(localStorage.getItem("wx-cz-v2") || "null");
+      var cached = JSON.parse(localStorage.getItem("wx-hk-v1") || "null");
       if(cached && Date.now()-cached.t < 30*60*1000){ applyWeather(cached.wx); return; }
     } catch(e) {}
     var url = "https://api.open-meteo.com/v1/forecast"
-      + "?latitude=50.0755,49.1951,49.8209,49.7384,50.2092"
-      + "&longitude=14.4378,16.6068,18.2625,13.3736,15.8328"
+      + "?latitude=50.2092" /* Hradec Králové */
+      + "&longitude=15.8328"
       + "&current=weather_code,is_day&timezone=Europe%2FPrague";
     var ctrl = ("AbortController" in window) ? new AbortController() : null;
     var timer = ctrl ? setTimeout(function(){ ctrl.abort(); }, 4000) : null;
@@ -1192,7 +1192,7 @@ body[data-effect="clean"][data-weather="snow"] .lg-bg{background:radial-gradient
         });
         if(!rows.length) return;
         var wx = prevailing(rows);
-        try { localStorage.setItem("wx-cz-v2", JSON.stringify({t:Date.now(), wx:wx})); } catch(e) {}
+        try { localStorage.setItem("wx-hk-v1", JSON.stringify({t:Date.now(), wx:wx})); } catch(e) {}
         applyWeather(wx);
       })
       .catch(function(){ if(timer) clearTimeout(timer); });
