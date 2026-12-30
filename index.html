@@ -601,9 +601,14 @@
   .page-link.ideas-link{border-color:#4c3485;color:#fff;
     background:radial-gradient(130% 170% at 12% 0%,#5b21b6 0%,#2a1454 58%,#170d33 100%)}
   .page-link.ideas-link span{color:#d8ccff}
-  .page-link.ideas-link .page-arrow{background:#a855f7;color:#fff;
-    box-shadow:0 0 18px rgba(168,85,247,.55)}
-  @media (prefers-reduced-motion:reduce){.page-link{transition:none}.page-link:hover{transform:none}}
+  .page-link.ideas-link .page-arrow{width:clamp(38px,7vw,52px);height:clamp(38px,7vw,52px);
+    background:#a855f7;color:#fff;line-height:0;
+    box-shadow:0 0 22px rgba(168,85,247,.55);transition:transform .25s,background .2s}
+  .page-link.ideas-link .page-arrow svg{display:block;width:52%;height:52%}
+  .page-link.ideas-link:hover .page-arrow{transform:translateX(4px);background:#c026d3}
+  @media (prefers-reduced-motion:reduce){.page-link{transition:none}.page-link:hover{transform:none}
+    .page-link.ideas-link .page-arrow{transition:none}
+    .page-link.ideas-link:hover .page-arrow{transform:none}}
 
   /* Stránka Nápady a co zlepšit */
   .idea-form{display:grid;gap:14px;margin-top:16px}
@@ -735,7 +740,7 @@
     </a>
     <a class="page-link ideas-link" id="ideasJump" href="#napady">
       <span style="margin:0"><strong>Nápady a co zlepšit</strong><span>Napiš nápad na video, hosta, nebo co bys udělal/a líp</span></span>
-      <span class="page-arrow" aria-hidden="true" style="margin-top:0">→</span>
+      <span class="page-arrow" aria-hidden="true" style="margin-top:0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h12.5"/><path d="m12.5 6 6 6-6 6"/></svg></span>
     </a>
   </nav>
 
@@ -781,7 +786,8 @@
         <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="8000" aria-valuenow="19.2"><i style="width:0.7%;min-width:6px"></i></div>
       </div>
       <p class="small dim mt2">Ještě 7 980,8 h do 8 000 h.</p>
-      <p class="small dim mt2">Real views za posledních 365 dní: <strong>4 922</strong> (aktualizováno 30. 12. 2026).</p>
+      <!-- Denní aktualizace: řádek Real views zachovat a při stažení čísel z vidIQ aktualizovat hodnotu i datum. -->
+      <p class="small dim mt2">Real views za posledních 365 dní: <b>4 922</b> (aktualizováno 30. 12. 2026).</p>
       <div class="stairs" id="stairsHours"></div>
     </div>
   </section>
